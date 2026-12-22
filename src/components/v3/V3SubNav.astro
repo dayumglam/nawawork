@@ -1,0 +1,49 @@
+---
+import BrandMark from '../BrandMark.astro';
+
+interface Props {
+  active?: 'home' | 'how-it-works' | 'features' | 'use-cases';
+}
+
+const { active } = Astro.props;
+const links = [
+  { key: 'how-it-works', label: 'How it works', href: '/how-it-works', disabled: true },
+  { key: 'features', label: 'Features', href: '/features', disabled: true },
+  { key: 'use-cases', label: 'Use cases', href: '/use-cases', disabled: true },
+  { key: 'demo', label: 'Demo', href: '#demo', disabled: true },
+  { key: 'faq', label: 'FAQ', href: '/#faq', disabled: false },
+];
+---
+
+<header class="v3s-nav">
+  <div class="v3s-nav-inner">
+    <div class="v3s-nav-left">
+      <a href="/" class="v3-wordmark">
+        <BrandMark size={24} color="#FFFFFF" />
+        <span>nawa<span class="v3-wordmark-slash">/work</span></span>
+      </a>
+      <nav class="v3s-nav-links" aria-label="Primary navigation">
+        {links.map((l) => (
+          l.disabled ? (
+            <span class="v3-nav-link is-disabled" aria-disabled="true" title="Coming soon">
+              {l.label}
+            </span>
+          ) : (
+            <a
+              href={l.href}
+              class={`v3-nav-link${active === l.key ? ' is-current' : ''}`}
+              aria-current={active === l.key ? 'page' : undefined}
+            >
+              {l.label}
+            </a>
+          )
+        ))}
+      </nav>
+    </div>
+
+    <div class="v3s-nav-actions">
+      <a href="/#agen" class="v3s-nav-ghost">Overview</a>
+      <a href="#demo" class="v3-hero-btn-white">Request eval</a>
+    </div>
+  </div>
+</header>

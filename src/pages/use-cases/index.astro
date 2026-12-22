@@ -1,0 +1,156 @@
+---
+import V3Layout from '../../layouts/V3Layout.astro';
+import V3SubNav from '../../components/v3/V3SubNav.astro';
+import V3CtaFooter from '../../components/v3/V3CtaFooter.astro';
+import { USE_CASES, UC_CATEGORY_META } from '../../data/catalog';
+---
+
+<V3Layout
+  title="Use Cases | NawaWork"
+  description="12 real engineering and product situations solved by NawaWork workflows with transparent verification proof."
+>
+  <V3SubNav active="use-cases" />
+
+  <main id="main-content" class="v3-page">
+    <section id="top" class="v3s-hero">
+      <img src="/images/v3/cta-wave-halftone.png" alt="" aria-hidden="true" class="v3s-hero-bg" />
+      <div class="v3s-hero-inner">
+        <span class="v3-eyebrow v3-eyebrow-hero">
+          <span class="v3-eyebrow-label">12 Real Situations · 4 Categories</span>
+        </span>
+        <h1 class="v3s-hero-title">
+          12 real situations<br />
+          <span class="v3s-hero-muted">and how they are solved</span>
+        </h1>
+        <p class="v3s-hero-sub">
+          Pick a scenario matching your engineering goal to trace every connected NawaWork workflow step with tested metrics.
+        </p>
+        <div class="v3s-hero-actions">
+          <a href="#demo" class="v3-btn-primary">Request eval</a>
+          <a href="/features" class="v3-btn-ghost">Browse 21 features</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="v3s-sec" data-v3-tabs-root="use-cases">
+      <div class="v3-container">
+        <div class="v3s-tab-bar" role="tablist" aria-label="NawaWork use case categories">
+          {UC_CATEGORY_META.map((cat, idx) => {
+            const count = USE_CASES.filter((u) => u.category === cat.category).length;
+            return (
+              <button
+                type="button"
+                role="tab"
+                class="v3s-tab-btn"
+                id={`tab-${cat.id}`}
+                aria-controls={cat.id}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                tabindex={idx === 0 ? 0 : -1}
+                data-tab-target={cat.id}
+              >
+                <span class="v3s-tab-top">
+                  <span>{cat.kicker}</span>
+                  <span class="v3s-tab-count">{count}</span>
+                </span>
+                <span class="v3s-tab-title">{cat.titleEn}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {UC_CATEGORY_META.map((cat, idx) => {
+          const items = USE_CASES.filter((u) => u.category === cat.category);
+          const gridClass = items.length === 1 ? 'v3s-card-grid is-1col' : items.length === 2 ? 'v3s-card-grid is-2col' : 'v3s-card-grid';
+          return (
+            <div
+              id={cat.id}
+              role="tabpanel"
+              aria-labelledby={`tab-${cat.id}`}
+              hidden={idx !== 0}
+              data-tab-panel={cat.id}
+            >
+              <div class="v3s-panel-head">
+                <h2>{cat.titleEn}</h2>
+                <p>{cat.descEn}</p>
+              </div>
+
+              <div class={gridClass}>
+                {items.map((uc) => (
+                  <a href={`/use-cases/${uc.slug}`} class="v3-cobalt-card v3s-idx-card">
+                    <div>
+                      <div class="v3s-idx-top">
+                        <span class="v3s-kicker">{uc.en.audience}</span>
+                        <span class={`v3s-kicker ${uc.tested ? 'is-green' : 'is-amber'}`}>
+                          {uc.tested ? 'Tested' : 'Roadmap'}
+                        </span>
+                      </div>
+                      <h3>{uc.en.title}</h3>
+                      <p>{uc.en.problemText}</p>
+                    </div>
+                    <div class="v3s-idx-foot">
+                      <span>Open scenario</span>
+                      <span aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  </main>
+
+  <V3CtaFooter />
+</V3Layout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-v3-tabs-root="use-cases"]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tab-target]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-tab-panel]'));
+
+    const activate = (id: string, updateHash = false) => {
+      const safe = tabs.some((t) => t.dataset.tabTarget === id) ? id : tabs[0]?.dataset.tabTarget || '';
+      if (!safe) return;
+      tabs.forEach((b) => {
+        const on = b.dataset.tabTarget === safe;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.tabPanel !== safe;
+      });
+      if (updateHash && window.location.hash !== `#${safe}`) {
+        history.replaceState(null, '', `#${safe}`);
+      }
+    };
+
+    const sync = () => {
+      const h = window.location.hash.replace('#', '').toLowerCase();
+      if (h && tabs.some((t) => t.dataset.tabTarget === h)) activate(h, false);
+    };
+
+    sync();
+    window.addEventListener('hashchange', sync);
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => btn.dataset.tabTarget && activate(btn.dataset.tabTarget, true));
+      btn.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = tabs.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          const t = tabs[next];
+          if (t?.dataset.tabTarget) {
+            activate(t.dataset.tabTarget, true);
+            t.focus();
+          }
+        }
+      });
+    });
+  }
+</script>

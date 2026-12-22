@@ -1,0 +1,4535 @@
+[
+  {
+    "slug": "requirements",
+    "num": 1,
+    "part": "A",
+    "enFile": "feature-requirements.html",
+    "idFile": "fitur-requirement.html",
+    "en": {
+      "metaFn": "FEATURE 01",
+      "metaPart": "Part A · From document to backlog",
+      "eyebrow": "Requirement analysis",
+      "title": "Find the gaps before anyone writes code",
+      "lead": "The Analyst agent reads your requirement and flags what is unclear.",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Engineers discussing software architecture in a meeting room"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Ambiguity surfaces mid-build: rework, delays, unhappy clients.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Gaps become questions on day one, not change requests in month two.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Upload",
+          "desc": "PDF, Word or plain text, up to 5 MB."
+        },
+        {
+          "title": "Analyse",
+          "desc": "Runs on its own for a few minutes."
+        },
+        {
+          "title": "Track progress",
+          "desc": "Received, Analysed, Questions, Draft."
+        },
+        {
+          "title": "Get the output",
+          "desc": "Sections, open questions, draft stories and test cases."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Requirement v1",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "Draft"
+        },
+        "rows": [
+          {
+            "label": "Received",
+            "sub": "10-section document",
+            "badge": {
+              "variant": "b-g",
+              "text": "✓"
+            }
+          },
+          {
+            "label": "Analysed",
+            "badge": {
+              "variant": "b-g",
+              "text": "✓"
+            }
+          },
+          {
+            "label": "Questions",
+            "sub": "7 open questions",
+            "badge": {
+              "variant": "b-o",
+              "text": "7"
+            }
+          },
+          {
+            "label": "Draft",
+            "sub": "13 stories · 50 test cases",
+            "badge": {
+              "variant": "b-b",
+              "text": "ready for review"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Nothing reaches your tracker until your team pushes it.",
+        "Upload new versions (v1, v1.1) and keep the history."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "10",
+          "label": "document sections read"
+        },
+        {
+          "value": "7",
+          "label": "open questions found"
+        },
+        {
+          "value": "13",
+          "label": "stories with 50 test cases"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "GOVERNANCE · SOFTWARE HOUSES AND VENDORS",
+          "title": "Settle scope before the project starts",
+          "summary": "Client documents are full of assumptions. Gaps appear mid-build and trigger scope disputes."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "SPEED · BUSINESS UNITS AND PRODUCT TEAMS",
+          "title": "Go from document to a working app, backend and frontend",
+          "summary": "You need a new app but have no time to set up repos, CI and structure from scratch."
+        }
+      ],
+      "prev": null,
+      "next": {
+        "slug": "client-questions",
+        "label": "Next →",
+        "title": "Client questions & decisions"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 01",
+      "metaPart": "Bagian A · Dari dokumen ke backlog",
+      "eyebrow": "Analisis requirement",
+      "title": "Temukan celah sebelum kode ditulis",
+      "lead": "Agen Analyst membaca requirement dan menandai bagian yang belum jelas.",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Tim engineer mendiskusikan arsitektur perangkat lunak di ruang rapat"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Ambiguitas baru ketahuan di tengah build: rework, mundur, klien kecewa.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Celah jadi pertanyaan di hari pertama, bukan change request di bulan kedua.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Unggah",
+          "desc": "PDF, Word, atau teks, sampai 5 MB."
+        },
+        {
+          "title": "Analisis",
+          "desc": "Berjalan sendiri selama beberapa menit."
+        },
+        {
+          "title": "Pantau progres",
+          "desc": "Received, Analysed, Questions, Draft."
+        },
+        {
+          "title": "Terima hasilnya",
+          "desc": "Section, pertanyaan terbuka, draft story, dan test case."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Requirement v1",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "Draft"
+        },
+        "rows": [
+          {
+            "label": "Received",
+            "sub": "dokumen 10 section",
+            "badge": {
+              "variant": "b-g",
+              "text": "✓"
+            }
+          },
+          {
+            "label": "Analysed",
+            "badge": {
+              "variant": "b-g",
+              "text": "✓"
+            }
+          },
+          {
+            "label": "Questions",
+            "sub": "7 pertanyaan terbuka",
+            "badge": {
+              "variant": "b-o",
+              "text": "7"
+            }
+          },
+          {
+            "label": "Draft",
+            "sub": "13 story · 50 test case",
+            "badge": {
+              "variant": "b-b",
+              "text": "siap ditinjau"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Tidak ada yang masuk tracker sebelum tim mendorongnya.",
+        "Unggah versi baru (v1, v1.1) dan simpan riwayatnya."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "10",
+          "label": "section dokumen dibaca"
+        },
+        {
+          "value": "7",
+          "label": "pertanyaan terbuka ditemukan"
+        },
+        {
+          "value": "13",
+          "label": "story dengan 50 test case"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "TATA KELOLA · SOFTWARE HOUSE DAN VENDOR",
+          "title": "Sepakati scope sebelum proyek berjalan",
+          "summary": "Dokumen klien penuh asumsi. Celah muncul di tengah build dan memicu sengketa scope."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "KECEPATAN · UNIT BISNIS DAN TIM PRODUK",
+          "title": "Dari dokumen ke aplikasi jadi, backend dan frontend",
+          "summary": "Butuh aplikasi baru tapi tidak sempat menyiapkan repo, CI, dan struktur dari awal."
+        }
+      ],
+      "prev": null,
+      "next": {
+        "slug": "client-questions",
+        "label": "Berikutnya →",
+        "title": "Pertanyaan klien & keputusan"
+      }
+    }
+  },
+  {
+    "slug": "client-questions",
+    "num": 2,
+    "part": "A",
+    "enFile": "feature-client-questions.html",
+    "idFile": "fitur-pertanyaan.html",
+    "en": {
+      "metaFn": "FEATURE 02",
+      "metaPart": "Part A · From document to backlog",
+      "eyebrow": "Client questions & decisions",
+      "title": "Every gap becomes a question with a suggested answer",
+      "lead": "Answers are logged as numbered decisions that agents follow.",
+      "photo": {
+        "base": "diskusi-tim",
+        "alt": "A team reviewing code together at a shared desk"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Clarifications get lost in email and chat. No one remembers what was agreed.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "One decision register your team, client and agents all share.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Sorted by type",
+          "desc": "Gap, assumption, or not testable."
+        },
+        {
+          "title": "Suggested answers",
+          "desc": "Your team confirms or edits."
+        },
+        {
+          "title": "Share with the client",
+          "desc": "Copy, or send a link. No account needed."
+        },
+        {
+          "title": "Logged as decisions",
+          "desc": "D-nn, with who decided and when."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Questions to client",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "7 open"
+        },
+        "rows": [],
+        "questionBoxes": [
+          {
+            "tag": "gap",
+            "code": "Q-02",
+            "question": "How long can a book be borrowed?",
+            "suggestedLabel": "Suggested:",
+            "suggestedValue": "14 days, one renewal"
+          },
+          {
+            "tag": "not testable",
+            "code": "Q-05",
+            "question": "“Search must be fast.” How fast?",
+            "suggestedLabel": "Suggested:",
+            "suggestedValue": "under 1 second for 10,000 books"
+          }
+        ],
+        "footNote": "Illustrative questions. Share with client sits in the right panel."
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Stories waiting on an open question cannot be pushed.",
+        "Decisions flow into stories, tickets and agent plans."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "15",
+          "label": "decisions logged on one requirement"
+        },
+        {
+          "value": "4",
+          "label": "stories held until the client answered"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "GOVERNANCE · SOFTWARE HOUSES AND VENDORS",
+          "title": "Settle scope before the project starts",
+          "summary": "Client documents are full of assumptions. Gaps appear mid-build and trigger scope disputes."
+        },
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        }
+      ],
+      "prev": {
+        "slug": "requirements",
+        "label": "← Previous",
+        "title": "Requirement analysis"
+      },
+      "next": {
+        "slug": "backlog",
+        "label": "Next →",
+        "title": "Backlog & story drafts"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 02",
+      "metaPart": "Bagian A · Dari dokumen ke backlog",
+      "eyebrow": "Pertanyaan klien & keputusan",
+      "title": "Setiap celah jadi pertanyaan lengkap dengan usulan jawaban",
+      "lead": "Jawaban tercatat sebagai keputusan bernomor yang diikuti agen.",
+      "photo": {
+        "base": "diskusi-tim",
+        "alt": "Tim berdiskusi di meja kerja sambil meninjau kode"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Klarifikasi tercecer di email dan chat. Tidak ada yang ingat kesepakatannya.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Satu register keputusan untuk tim, klien, dan agen.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Dikelompokkan",
+          "desc": "Gap, assumption, atau not testable."
+        },
+        {
+          "title": "Usulan jawaban",
+          "desc": "Tim tinggal konfirmasi atau ubah."
+        },
+        {
+          "title": "Kirim ke klien",
+          "desc": "Salin, atau kirim tautan. Tanpa akun."
+        },
+        {
+          "title": "Tercatat jadi keputusan",
+          "desc": "D-nn, lengkap dengan pemutus dan tanggal."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Questions to client",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "7 terbuka"
+        },
+        "rows": [],
+        "questionBoxes": [
+          {
+            "tag": "gap",
+            "code": "Q-02",
+            "question": "Berapa lama batas peminjaman buku?",
+            "suggestedLabel": "Usulan:",
+            "suggestedValue": "14 hari, bisa diperpanjang sekali"
+          },
+          {
+            "tag": "not testable",
+            "code": "Q-05",
+            "question": "“Pencarian harus cepat.” Berapa batas waktunya?",
+            "suggestedLabel": "Usulan:",
+            "suggestedValue": "di bawah 1 detik untuk 10.000 buku"
+          }
+        ],
+        "footNote": "Contoh ilustrasi pertanyaan. Tautan Share with client tersedia di panel kanan."
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Story yang menunggu pertanyaan terbuka tidak bisa didorong.",
+        "Keputusan ikut ke story, tiket, dan plan agen."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "15",
+          "label": "keputusan tercatat di satu requirement"
+        },
+        {
+          "value": "4",
+          "label": "story tertahan sampai klien menjawab"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "TATA KELOLA · SOFTWARE HOUSE DAN VENDOR",
+          "title": "Sepakati scope sebelum proyek berjalan",
+          "summary": "Dokumen klien penuh asumsi. Celah muncul di tengah build dan memicu sengketa scope."
+        },
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        }
+      ],
+      "prev": {
+        "slug": "requirements",
+        "label": "← Sebelumnya",
+        "title": "Analisis requirement"
+      },
+      "next": {
+        "slug": "backlog",
+        "label": "Berikutnya →",
+        "title": "Draft backlog & story"
+      }
+    }
+  },
+  {
+    "slug": "backlog",
+    "num": 3,
+    "part": "A",
+    "enFile": "feature-backlog.html",
+    "idFile": "fitur-backlog.html",
+    "en": {
+      "metaFn": "FEATURE 03",
+      "metaPart": "Part A · From document to backlog",
+      "eyebrow": "Backlog & story drafts",
+      "title": "A ready-to-build backlog in minutes, not days",
+      "lead": "Stories per epic with Given/When/Then, test cases, repo and size.",
+      "photo": {
+        "base": "pair-review",
+        "alt": "Two colleagues reviewing work on a laptop"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Splitting a document into tickets takes days, and criteria have holes.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Every story traces back to its paragraph and decisions.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Grouped by epic",
+          "desc": "In the Draft backlog tab."
+        },
+        {
+          "title": "Complete stories",
+          "desc": "Source, criteria, test cases, repo, S/M/L size."
+        },
+        {
+          "title": "Pick and push",
+          "desc": "Select stories, send them to your tracker."
+        },
+        {
+          "title": "Start right away",
+          "desc": "Push and start, with or without Linear."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Draft backlog",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "13 stories"
+        },
+        "rows": [
+          {
+            "label": "S-01 · Search books by title",
+            "sub": "Given/When/Then · TC-01–TC-04 · backend · S",
+            "badge": {
+              "variant": "b-g",
+              "text": "Ready to push"
+            }
+          },
+          {
+            "label": "S-04 · Renew a loan",
+            "sub": "waiting for client answer · M",
+            "badge": {
+              "variant": "b-d",
+              "text": "Waits on Q-02"
+            }
+          },
+          {
+            "label": "S-07 · Loan history page",
+            "sub": "frontend · TC-21–TC-25 · M",
+            "badge": {
+              "variant": "b-g",
+              "text": "Ready to push"
+            }
+          }
+        ],
+        "footNote": "Add 2 and start · Push 2 to Linear"
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Your team picks which stories go, and when.",
+        "Add and start asks for confirmation first."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "10",
+          "label": "stories from one small document"
+        },
+        {
+          "value": "37",
+          "label": "test cases from the same document"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "GOVERNANCE · SOFTWARE HOUSES AND VENDORS",
+          "title": "Settle scope before the project starts",
+          "summary": "Client documents are full of assumptions. Gaps appear mid-build and trigger scope disputes."
+        },
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        },
+        {
+          "slug": "no-tracker",
+          "kicker": "SPEED · SMALL TEAMS",
+          "title": "Start today, even without a tracker",
+          "summary": "Your team has no tidy tracker, or does not want another tool."
+        }
+      ],
+      "prev": {
+        "slug": "client-questions",
+        "label": "← Previous",
+        "title": "Client questions & decisions"
+      },
+      "next": {
+        "slug": "tickets",
+        "label": "Next →",
+        "title": "Three ways to create tickets"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 03",
+      "metaPart": "Bagian A · Dari dokumen ke backlog",
+      "eyebrow": "Draft backlog & story",
+      "title": "Backlog siap kerja dalam hitungan menit, bukan hari",
+      "lead": "Story per epic dengan Given/When/Then, test case, repo, dan ukuran.",
+      "photo": {
+        "base": "pair-review",
+        "alt": "Dua rekan meninjau pekerjaan bersama di laptop"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Memecah dokumen jadi tiket butuh berhari-hari, dan kriterianya bolong.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Setiap story terlacak ke paragraf dan keputusannya.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Per epic",
+          "desc": "Di tab Draft backlog."
+        },
+        {
+          "title": "Story lengkap",
+          "desc": "Sumber, kriteria, test case, repo, ukuran S/M/L."
+        },
+        {
+          "title": "Pilih dan dorong",
+          "desc": "Centang story, kirim ke tracker."
+        },
+        {
+          "title": "Langsung mulai",
+          "desc": "Push and start, dengan atau tanpa Linear."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Draft backlog",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "13 story"
+        },
+        "rows": [
+          {
+            "label": "S-01 · Cari buku berdasarkan judul",
+            "sub": "Given/When/Then · TC-01–TC-04 · backend · S",
+            "badge": {
+              "variant": "b-g",
+              "text": "Ready to push"
+            }
+          },
+          {
+            "label": "S-04 · Perpanjang peminjaman",
+            "sub": "menunggu jawaban klien · M",
+            "badge": {
+              "variant": "b-d",
+              "text": "Waits on Q-02"
+            }
+          },
+          {
+            "label": "S-07 · Halaman riwayat pinjam",
+            "sub": "frontend · TC-21–TC-25 · M",
+            "badge": {
+              "variant": "b-g",
+              "text": "Ready to push"
+            }
+          }
+        ],
+        "footNote": "Add 2 and start · Push 2 to Linear"
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Tim memilih story mana yang dikirim dan kapan.",
+        "Add and start meminta konfirmasi dulu."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "10",
+          "label": "story dari satu dokumen kecil"
+        },
+        {
+          "value": "37",
+          "label": "test case dari dokumen yang sama"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "TATA KELOLA · SOFTWARE HOUSE DAN VENDOR",
+          "title": "Sepakati scope sebelum proyek berjalan",
+          "summary": "Dokumen klien penuh asumsi. Celah muncul di tengah build dan memicu sengketa scope."
+        },
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        },
+        {
+          "slug": "no-tracker",
+          "kicker": "KECEPATAN · TIM KECIL",
+          "title": "Mulai hari ini, bahkan tanpa tracker",
+          "summary": "Tim belum punya tracker yang rapi, atau tidak ingin menambah tool."
+        }
+      ],
+      "prev": {
+        "slug": "client-questions",
+        "label": "← Sebelumnya",
+        "title": "Pertanyaan klien & keputusan"
+      },
+      "next": {
+        "slug": "tickets",
+        "label": "Berikutnya →",
+        "title": "Tiga jalan membuat tiket"
+      }
+    }
+  },
+  {
+    "slug": "tickets",
+    "num": 4,
+    "part": "B",
+    "enFile": "feature-tickets.html",
+    "idFile": "fitur-tiket.html",
+    "en": {
+      "metaFn": "FEATURE 04",
+      "metaPart": "Part B · From ticket to staging",
+      "eyebrow": "Three ways to create tickets",
+      "title": "Every request lands in one place",
+      "lead": "From a requirement, by hand, or automatically from your tools.",
+      "photo": {
+        "base": "rayakan-rilis",
+        "alt": "A team celebrating a success in the office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Requests arrive from everywhere and get lost on the way.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "One queue, sorted by the Triage agent.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "From requirements",
+          "desc": "Pushed stories become tickets."
+        },
+        {
+          "title": "By hand",
+          "desc": "One-line title, what changes, how to check."
+        },
+        {
+          "title": "Automatically",
+          "desc": "From Slack, Linear or new Sentry errors."
+        },
+        {
+          "title": "You choose the pace",
+          "desc": "Start now, or add to backlog."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "New ticket",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Project",
+            "sub": "test app"
+          },
+          {
+            "label": "Story",
+            "sub": "S-01 · test cases follow the ticket",
+            "badge": {
+              "variant": "b-b",
+              "text": "linked"
+            }
+          },
+          {
+            "label": "What happens next",
+            "badge": {
+              "variant": "b-o",
+              "text": "Start now"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Triage sorts incoming tickets.",
+        "Sentry tickets are capped per hour."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "84",
+          "label": "tickets created during testing"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "SPEED · APPLICATION OPERATIONS TEAMS",
+          "title": "Turn new errors into fix tickets automatically",
+          "summary": "New errors pile up in monitoring until someone reports them."
+        }
+      ],
+      "prev": {
+        "slug": "backlog",
+        "label": "← Previous",
+        "title": "Backlog & story drafts"
+      },
+      "next": {
+        "slug": "plan-approval",
+        "label": "Next →",
+        "title": "Plan first, team approves"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 04",
+      "metaPart": "Bagian B · Dari tiket ke staging",
+      "eyebrow": "Tiga jalan membuat tiket",
+      "title": "Semua permintaan masuk ke satu tempat",
+      "lead": "Dari requirement, manual, atau otomatis dari tool Anda.",
+      "photo": {
+        "base": "rayakan-rilis",
+        "alt": "Tim merayakan keberhasilan bersama di kantor"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Permintaan datang dari mana-mana dan hilang di tengah jalan.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Satu antrean, dipilah oleh agen Triage.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Dari requirement",
+          "desc": "Story yang didorong jadi tiket."
+        },
+        {
+          "title": "Manual",
+          "desc": "Judul satu baris, apa yang berubah, cara mengecek."
+        },
+        {
+          "title": "Otomatis",
+          "desc": "Dari Slack, Linear, atau error baru di Sentry."
+        },
+        {
+          "title": "Anda atur tempo",
+          "desc": "Start now, atau masuk backlog."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "New ticket",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Project",
+            "sub": "aplikasi uji"
+          },
+          {
+            "label": "Story",
+            "sub": "S-01 · test case ikut ke tiket",
+            "badge": {
+              "variant": "b-b",
+              "text": "terhubung"
+            }
+          },
+          {
+            "label": "What happens next",
+            "badge": {
+              "variant": "b-o",
+              "text": "Start now"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Triage memilah tiket yang masuk.",
+        "Tiket dari Sentry dibatasi per jam."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "84",
+          "label": "tiket dibuat selama pengujian"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "KECEPATAN · TIM OPERASIONAL APLIKASI",
+          "title": "Ubah error baru jadi tiket perbaikan otomatis",
+          "summary": "Error baru menumpuk di monitoring sampai ada yang melapor."
+        }
+      ],
+      "prev": {
+        "slug": "backlog",
+        "label": "← Sebelumnya",
+        "title": "Draft backlog & story"
+      },
+      "next": {
+        "slug": "plan-approval",
+        "label": "Berikutnya →",
+        "title": "Plan dulu, tim menyetujui"
+      }
+    }
+  },
+  {
+    "slug": "plan-approval",
+    "num": 5,
+    "part": "B",
+    "enFile": "feature-plan-approval.html",
+    "idFile": "fitur-plan.html",
+    "en": {
+      "metaFn": "FEATURE 05",
+      "metaPart": "Part B · From ticket to staging",
+      "eyebrow": "Plan first, team approves",
+      "title": "No code until your team approves the plan",
+      "lead": "The Planner reads every repository and writes a technical plan.",
+      "photo": {
+        "base": "kantor-kolaborasi",
+        "alt": "A team working in an open-plan office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "AI jumps straight to code, and it is not what you meant.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "You see files, tests and risks before a single line is written.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Detailed plan",
+          "desc": "Steps per file, tests, risks."
+        },
+        {
+          "title": "Waits for you",
+          "desc": "Status: Waiting for plan approval."
+        },
+        {
+          "title": "Your call",
+          "desc": "Approve, request changes (up to 3 rounds), or cancel."
+        },
+        {
+          "title": "Stop anytime",
+          "desc": "Stop ticket while the plan is being written."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Plan · S-01",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "Waiting for approval"
+        },
+        "rows": [
+          {
+            "label": "Change api/books.py",
+            "sub": "add search endpoint"
+          },
+          {
+            "label": "New test tests/test_books_search.py",
+            "sub": "4 test cases"
+          },
+          {
+            "label": "Risk",
+            "sub": "no title index yet",
+            "badge": {
+              "variant": "b-o",
+              "text": "low"
+            }
+          }
+        ],
+        "footNote": "Request changes · Approve plan"
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Plan approval is a human decision, unless Autopilot is on.",
+        "Revision limits are set per workspace."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "29 s",
+          "label": "to the first plan"
+        },
+        {
+          "value": "3",
+          "label": "revision rounds max"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        },
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        }
+      ],
+      "prev": {
+        "slug": "tickets",
+        "label": "← Previous",
+        "title": "Three ways to create tickets"
+      },
+      "next": {
+        "slug": "test-first-build",
+        "label": "Next →",
+        "title": "Test-first build"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 05",
+      "metaPart": "Bagian B · Dari tiket ke staging",
+      "eyebrow": "Plan dulu, tim menyetujui",
+      "title": "Tidak ada kode sebelum tim menyetujui plan",
+      "lead": "Planner membaca semua repository dan menulis rencana teknis.",
+      "photo": {
+        "base": "kantor-kolaborasi",
+        "alt": "Tim bekerja dan berdiskusi di ruang kerja terbuka"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "AI langsung menulis kode, dan hasilnya bukan yang dimaksud.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Anda melihat file, tes, dan risiko sebelum satu baris pun ditulis.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Plan rinci",
+          "desc": "Langkah per file, tes, risiko."
+        },
+        {
+          "title": "Menunggu Anda",
+          "desc": "Status: Waiting for plan approval."
+        },
+        {
+          "title": "Keputusan Anda",
+          "desc": "Approve, minta revisi (sampai 3 putaran), atau batal."
+        },
+        {
+          "title": "Hentikan kapan saja",
+          "desc": "Stop ticket saat plan dibuat."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Plan · S-01",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "Waiting for approval"
+        },
+        "rows": [
+          {
+            "label": "Ubah api/books.py",
+            "sub": "tambah endpoint pencarian"
+          },
+          {
+            "label": "Tes baru tests/test_books_search.py",
+            "sub": "4 kasus uji"
+          },
+          {
+            "label": "Risiko",
+            "sub": "indeks judul belum ada",
+            "badge": {
+              "variant": "b-o",
+              "text": "rendah"
+            }
+          }
+        ],
+        "footNote": "Request changes · Approve plan"
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Persetujuan plan adalah keputusan manusia, kecuali Autopilot aktif.",
+        "Batas revisi diatur per workspace."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "29 s",
+          "label": "sampai plan pertama"
+        },
+        {
+          "value": "3",
+          "label": "putaran revisi maksimal"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        },
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        }
+      ],
+      "prev": {
+        "slug": "tickets",
+        "label": "← Sebelumnya",
+        "title": "Tiga jalan membuat tiket"
+      },
+      "next": {
+        "slug": "test-first-build",
+        "label": "Berikutnya →",
+        "title": "Build dengan tes dulu"
+      }
+    }
+  },
+  {
+    "slug": "test-first-build",
+    "num": 6,
+    "part": "B",
+    "enFile": "feature-test-first-build.html",
+    "idFile": "fitur-build.html",
+    "en": {
+      "metaFn": "FEATURE 06",
+      "metaPart": "Part B · From ticket to staging",
+      "eyebrow": "Test-first build",
+      "title": "Tests fail first. Then code makes them pass.",
+      "lead": "The Builder must prove RED to GREEN on every ticket.",
+      "photo": {
+        "base": "agen-workspace",
+        "alt": "An engineer monitoring an AI agent workflow on a laptop"
+      },
+      "problemLabel": "The problem",
+      "problemText": "AI code with no tests. Who dares to merge it?",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Every change ships with proof that the tests mean something.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Separate branch",
+          "desc": "Work starts after plan approval."
+        },
+        {
+          "title": "RED",
+          "desc": "Tests are written first and must fail."
+        },
+        {
+          "title": "GREEN",
+          "desc": "Code is written until they pass."
+        },
+        {
+          "title": "Pull request",
+          "desc": "Opened with the RED→GREEN proof."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Build · S-01",
+        "headerBadge": {
+          "variant": "b-b",
+          "text": "Builder"
+        },
+        "rows": [],
+        "terminal": [
+          {
+            "tone": "default",
+            "text": "$ pytest tests/test_books_search.py"
+          },
+          {
+            "tone": "red",
+            "text": "✗ 4 failed · tests written first (RED)"
+          },
+          {
+            "tone": "amber",
+            "text": "… writing code"
+          },
+          {
+            "tone": "green",
+            "text": "✓ 4 passed · code makes tests pass (GREEN)"
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Main branch is untouched during the build.",
+        "Secret scanning rejects work that contains credentials."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "RED→GREEN",
+          "label": "proven on the first ticket"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "QUALITY · ENGINEERING LEADS",
+          "title": "Merge AI code with confidence",
+          "summary": "You want AI, but you will not merge code with unclear tests that is hard to review."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "SPEED · BUSINESS UNITS AND PRODUCT TEAMS",
+          "title": "Go from document to a working app, backend and frontend",
+          "summary": "You need a new app but have no time to set up repos, CI and structure from scratch."
+        }
+      ],
+      "prev": {
+        "slug": "plan-approval",
+        "label": "← Previous",
+        "title": "Plan first, team approves"
+      },
+      "next": {
+        "slug": "review-and-release",
+        "label": "Next →",
+        "title": "AI review, CI, staging release"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 06",
+      "metaPart": "Bagian B · Dari tiket ke staging",
+      "eyebrow": "Build dengan tes dulu",
+      "title": "Tes gagal dulu. Baru kode membuatnya lulus.",
+      "lead": "Builder wajib membuktikan RED ke GREEN di setiap tiket.",
+      "photo": {
+        "base": "agen-workspace",
+        "alt": "Engineer memantau alur kerja agen AI di laptop"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Kode AI tanpa tes. Siapa yang berani merge?",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Setiap perubahan datang dengan bukti bahwa tesnya bermakna.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Branch terpisah",
+          "desc": "Kerja dimulai setelah plan disetujui."
+        },
+        {
+          "title": "RED",
+          "desc": "Tes ditulis dulu dan harus gagal."
+        },
+        {
+          "title": "GREEN",
+          "desc": "Kode ditulis sampai tes lulus."
+        },
+        {
+          "title": "Pull request",
+          "desc": "Dibuka dengan bukti RED→GREEN."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Build · S-01",
+        "headerBadge": {
+          "variant": "b-b",
+          "text": "Builder"
+        },
+        "rows": [],
+        "terminal": [
+          {
+            "tone": "default",
+            "text": "$ pytest tests/test_books_search.py"
+          },
+          {
+            "tone": "red",
+            "text": "✗ 4 failed · tes ditulis dulu (RED)"
+          },
+          {
+            "tone": "amber",
+            "text": "… menulis kode"
+          },
+          {
+            "tone": "green",
+            "text": "✓ 4 passed · kode membuat tes lulus (GREEN)"
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Main branch tidak tersentuh selama build.",
+        "Pemindaian rahasia menolak hasil yang memuat kredensial."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "RED→GREEN",
+          "label": "terbukti di tiket pertama"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "KUALITAS · ENGINEERING LEAD",
+          "title": "Merge kode AI dengan yakin",
+          "summary": "Ingin memakai AI, tapi ragu merge kode yang tesnya tidak jelas dan sulit di-review."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "KECEPATAN · UNIT BISNIS DAN TIM PRODUK",
+          "title": "Dari dokumen ke aplikasi jadi, backend dan frontend",
+          "summary": "Butuh aplikasi baru tapi tidak sempat menyiapkan repo, CI, dan struktur dari awal."
+        }
+      ],
+      "prev": {
+        "slug": "plan-approval",
+        "label": "← Sebelumnya",
+        "title": "Plan dulu, tim menyetujui"
+      },
+      "next": {
+        "slug": "review-and-release",
+        "label": "Berikutnya →",
+        "title": "Review AI, CI, rilis staging"
+      }
+    }
+  },
+  {
+    "slug": "review-and-release",
+    "num": 7,
+    "part": "B",
+    "enFile": "feature-review-and-release.html",
+    "idFile": "fitur-review.html",
+    "en": {
+      "metaFn": "FEATURE 07",
+      "metaPart": "Part B · From ticket to staging",
+      "eyebrow": "AI review, CI, staging release",
+      "title": "Ready-to-review pull requests. One click to staging.",
+      "lead": "CI and the Reviewer agent check every PR. Your team decides when it ships.",
+      "photo": {
+        "base": "foto-tim",
+        "alt": "Group photo of a whole team in the office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Manual reviews pile up and standards slip under deadlines.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "One panel: diff, CI, test proof, AI verdict and cost.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Checked",
+          "desc": "CI runs, the Reviewer gives a verdict."
+        },
+        {
+          "title": "Summarised",
+          "desc": "Repo, changes, CI, tests-first proof, cost so far."
+        },
+        {
+          "title": "Released",
+          "desc": "Deploy to staging, merge after all checks pass."
+        },
+        {
+          "title": "Done",
+          "desc": "Ticket closes once staging is healthy."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Pull request · #1",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "Awaiting review"
+        },
+        "rows": [
+          {
+            "label": "CI",
+            "sub": "lint, typecheck, unit test",
+            "badge": {
+              "variant": "b-g",
+              "text": "✓ passed"
+            }
+          },
+          {
+            "label": "Tests written first",
+            "badge": {
+              "variant": "b-g",
+              "text": "✓"
+            }
+          },
+          {
+            "label": "Review AI",
+            "sub": "Reviewer",
+            "badge": {
+              "variant": "b-b",
+              "text": "Approve with notes"
+            }
+          },
+          {
+            "label": "Cost so far",
+            "badge": {
+              "variant": "b-d",
+              "text": "$0.65"
+            }
+          }
+        ],
+        "footNote": "Release to staging"
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Request changes or close the PR at any time.",
+        "Platform mode: staging first. Legacy mode: merge, then your deploy."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "$0.65",
+          "label": "first ticket, plan to review"
+        },
+        {
+          "value": "+174 −4",
+          "label": "lines in that pull request"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "QUALITY · ENGINEERING LEADS",
+          "title": "Merge AI code with confidence",
+          "summary": "You want AI, but you will not merge code with unclear tests that is hard to review."
+        },
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        }
+      ],
+      "prev": {
+        "slug": "test-first-build",
+        "label": "← Previous",
+        "title": "Test-first build"
+      },
+      "next": {
+        "slug": "safe-failures",
+        "label": "Next →",
+        "title": "Safe, visible failures"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 07",
+      "metaPart": "Bagian B · Dari tiket ke staging",
+      "eyebrow": "Review AI, CI, rilis staging",
+      "title": "Pull request siap review. Satu klik ke staging.",
+      "lead": "CI dan agen Reviewer memeriksa setiap PR. Tim memutuskan kapan rilis.",
+      "photo": {
+        "base": "foto-tim",
+        "alt": "Foto bersama satu tim di kantor"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Review manual menumpuk dan standar terlewat saat dikejar tenggat.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Satu panel: perubahan, CI, bukti tes, verdict AI, dan biaya.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Diperiksa",
+          "desc": "CI berjalan, Reviewer memberi verdict."
+        },
+        {
+          "title": "Dirangkum",
+          "desc": "Repo, perubahan, CI, bukti tes dulu, biaya."
+        },
+        {
+          "title": "Dirilis",
+          "desc": "Deploy ke staging, merge setelah semua cek lolos."
+        },
+        {
+          "title": "Selesai",
+          "desc": "Tiket selesai setelah staging sehat."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Pull request · #1",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "Awaiting review"
+        },
+        "rows": [
+          {
+            "label": "CI",
+            "sub": "lint, typecheck, unit test",
+            "badge": {
+              "variant": "b-g",
+              "text": "✓ lolos"
+            }
+          },
+          {
+            "label": "Tests written first",
+            "badge": {
+              "variant": "b-g",
+              "text": "✓"
+            }
+          },
+          {
+            "label": "Review AI",
+            "sub": "Reviewer",
+            "badge": {
+              "variant": "b-b",
+              "text": "Approve with notes"
+            }
+          },
+          {
+            "label": "Biaya sejauh ini",
+            "badge": {
+              "variant": "b-d",
+              "text": "$0,65"
+            }
+          }
+        ],
+        "footNote": "Release to staging"
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Minta revisi atau tutup PR kapan saja.",
+        "Mode Platform: staging dulu. Mode Legacy: merge, lalu deploy repo."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "$0.65",
+          "label": "tiket pertama, dari plan sampai review"
+        },
+        {
+          "value": "+174 −4",
+          "label": "baris di pull request itu"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "KUALITAS · ENGINEERING LEAD",
+          "title": "Merge kode AI dengan yakin",
+          "summary": "Ingin memakai AI, tapi ragu merge kode yang tesnya tidak jelas dan sulit di-review."
+        },
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        }
+      ],
+      "prev": {
+        "slug": "test-first-build",
+        "label": "← Sebelumnya",
+        "title": "Build dengan tes dulu"
+      },
+      "next": {
+        "slug": "safe-failures",
+        "label": "Berikutnya →",
+        "title": "Kegagalan yang aman"
+      }
+    }
+  },
+  {
+    "slug": "safe-failures",
+    "num": 8,
+    "part": "B",
+    "enFile": "feature-safe-failures.html",
+    "idFile": "fitur-gagal.html",
+    "en": {
+      "metaFn": "FEATURE 08",
+      "metaPart": "Part B · From ticket to staging",
+      "eyebrow": "Safe, visible failures",
+      "title": "When an agent fails, nothing breaks",
+      "lead": "Failed tickets stop at their stage and wait for you in Needs you.",
+      "photo": {
+        "base": "ruang-kerja",
+        "alt": "An open, bright team workspace"
+      },
+      "problemLabel": "The problem",
+      "problemText": "If the AI fails, who knows? What broke?",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Nothing is ever merged silently.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Flagged",
+          "desc": "Failed · your move, shown on Home."
+        },
+        {
+          "title": "Explained",
+          "desc": "Which stage, which step, and what is safe."
+        },
+        {
+          "title": "Costed",
+          "desc": "Cost so far is shown."
+        },
+        {
+          "title": "You decide",
+          "desc": "Retry (max 3), open the log, or close."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Ticket · Failed · your move",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Stopped at Build",
+            "sub": "old test returns 401 after the auth change",
+            "badge": {
+              "variant": "b-r",
+              "text": "stopped"
+            }
+          },
+          {
+            "label": "What is safe",
+            "sub": "main unchanged, nothing merged",
+            "badge": {
+              "variant": "b-g",
+              "text": "safe"
+            }
+          },
+          {
+            "label": "Cost so far",
+            "badge": {
+              "variant": "b-d",
+              "text": "$1.27"
+            }
+          }
+        ],
+        "footNote": "Retry build (1 of 3) · Open agent log · Close ticket"
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Retry reuses the same plan.",
+        "Repeat failures can be replaced by a clearer ticket."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "5 of 84",
+          "label": "tickets failed, were replaced and finished"
+        },
+        {
+          "value": "0",
+          "label": "changes merged from failed tickets"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        },
+        {
+          "slug": "ai-code-quality",
+          "kicker": "QUALITY · ENGINEERING LEADS",
+          "title": "Merge AI code with confidence",
+          "summary": "You want AI, but you will not merge code with unclear tests that is hard to review."
+        }
+      ],
+      "prev": {
+        "slug": "review-and-release",
+        "label": "← Previous",
+        "title": "AI review, CI, staging release"
+      },
+      "next": {
+        "slug": "autopilot",
+        "label": "Next →",
+        "title": "Autopilot & release modes"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 08",
+      "metaPart": "Bagian B · Dari tiket ke staging",
+      "eyebrow": "Kegagalan yang aman",
+      "title": "Saat agen gagal, tidak ada yang rusak",
+      "lead": "Tiket gagal berhenti di tahapnya dan menunggu di Needs you.",
+      "photo": {
+        "base": "ruang-kerja",
+        "alt": "Suasana ruang kerja tim yang terbuka"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Kalau AI gagal, siapa yang tahu? Apa yang rusak?",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Tidak ada yang ter-merge diam-diam.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Ditandai",
+          "desc": "Failed · your move, tampil di Home."
+        },
+        {
+          "title": "Dijelaskan",
+          "desc": "Tahap mana, langkah mana, dan apa yang aman."
+        },
+        {
+          "title": "Ada biayanya",
+          "desc": "Biaya sejauh ini ditampilkan."
+        },
+        {
+          "title": "Anda memutuskan",
+          "desc": "Ulangi (maks. 3), buka log, atau tutup."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Tiket · Failed · your move",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Stopped at Build",
+            "sub": "tes lama mengembalikan 401 setelah perubahan autentikasi",
+            "badge": {
+              "variant": "b-r",
+              "text": "berhenti"
+            }
+          },
+          {
+            "label": "What is safe",
+            "sub": "main branch tidak berubah, tidak ada yang ter-merge",
+            "badge": {
+              "variant": "b-g",
+              "text": "aman"
+            }
+          },
+          {
+            "label": "Cost so far",
+            "badge": {
+              "variant": "b-d",
+              "text": "$1,27"
+            }
+          }
+        ],
+        "footNote": "Retry build (1 of 3) · Open agent log · Close ticket"
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Retry memakai plan yang sama.",
+        "Tiket yang gagal berulang bisa diganti tiket yang lebih jelas."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "5 of 84",
+          "label": "tiket gagal, diganti, lalu selesai"
+        },
+        {
+          "value": "0",
+          "label": "perubahan ter-merge dari tiket gagal"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        },
+        {
+          "slug": "ai-code-quality",
+          "kicker": "KUALITAS · ENGINEERING LEAD",
+          "title": "Merge kode AI dengan yakin",
+          "summary": "Ingin memakai AI, tapi ragu merge kode yang tesnya tidak jelas dan sulit di-review."
+        }
+      ],
+      "prev": {
+        "slug": "review-and-release",
+        "label": "← Sebelumnya",
+        "title": "Review AI, CI, rilis staging"
+      },
+      "next": {
+        "slug": "autopilot",
+        "label": "Berikutnya →",
+        "title": "Autopilot & mode rilis"
+      }
+    }
+  },
+  {
+    "slug": "autopilot",
+    "num": 9,
+    "part": "B",
+    "enFile": "feature-autopilot.html",
+    "idFile": "fitur-autopilot.html",
+    "en": {
+      "metaFn": "FEATURE 09",
+      "metaPart": "Part B · From ticket to staging",
+      "eyebrow": "Autopilot & release modes",
+      "title": "Routine tickets run themselves. Production stays yours.",
+      "lead": "Autopilot approves plans and releases to staging when CI is green.",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Engineers discussing software architecture in a meeting room"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Afraid of AI acting alone, but doing everything by hand is slow.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Speed on routine work, people on everything that matters.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Open settings",
+          "desc": "Project page, Release & approvals."
+        },
+        {
+          "title": "Turn it on",
+          "desc": "Tick Autopilot for suitable projects."
+        },
+        {
+          "title": "Let it run",
+          "desc": "Plan approval and staging release on green CI."
+        },
+        {
+          "title": "Pick a mode",
+          "desc": "Platform or Legacy, to match your deploys."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Release & approvals",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Release mode",
+            "sub": "staging first, merge after checks",
+            "badge": {
+              "variant": "b-d",
+              "text": "Platform"
+            }
+          },
+          {
+            "label": "Autopilot",
+            "sub": "auto plan and staging release on green CI",
+            "badge": {
+              "variant": "b-g",
+              "text": "On"
+            }
+          },
+          {
+            "label": "Acceptance on staging",
+            "badge": {
+              "variant": "b-d",
+              "text": "Off"
+            }
+          },
+          {
+            "label": "Production release by NawaWork",
+            "badge": {
+              "variant": "b-d",
+              "text": "Off"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Autopilot never accepts staging work or releases to production.",
+        "Set per project, so sensitive projects stay manual."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "~5 min",
+          "label": "simple endpoint on Autopilot"
+        },
+        {
+          "value": "$0.42",
+          "label": "cost of that ticket"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        }
+      ],
+      "prev": {
+        "slug": "safe-failures",
+        "label": "← Previous",
+        "title": "Safe, visible failures"
+      },
+      "next": {
+        "slug": "production-release",
+        "label": "Next →",
+        "title": "Staging acceptance & production"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 09",
+      "metaPart": "Bagian B · Dari tiket ke staging",
+      "eyebrow": "Autopilot & mode rilis",
+      "title": "Tiket rutin jalan sendiri. Produksi tetap milik Anda.",
+      "lead": "Autopilot menyetujui plan dan merilis ke staging saat CI hijau.",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Tim engineer mendiskusikan arsitektur perangkat lunak di ruang rapat"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Takut AI berjalan sendiri, tapi semuanya manual itu lambat.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Cepat untuk pekerjaan rutin, manusia untuk yang penting.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Buka pengaturan",
+          "desc": "Halaman project, Release & approvals."
+        },
+        {
+          "title": "Nyalakan",
+          "desc": "Centang Autopilot untuk proyek yang cocok."
+        },
+        {
+          "title": "Biarkan berjalan",
+          "desc": "Approve plan dan rilis staging saat CI hijau."
+        },
+        {
+          "title": "Pilih mode",
+          "desc": "Platform atau Legacy, sesuai cara deploy."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Release & approvals",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Release mode",
+            "sub": "staging dulu, merge setelah lolos",
+            "badge": {
+              "variant": "b-d",
+              "text": "Platform"
+            }
+          },
+          {
+            "label": "Autopilot",
+            "sub": "plan dan rilis staging otomatis saat CI hijau",
+            "badge": {
+              "variant": "b-g",
+              "text": "On"
+            }
+          },
+          {
+            "label": "Acceptance on staging",
+            "badge": {
+              "variant": "b-d",
+              "text": "Off"
+            }
+          },
+          {
+            "label": "Production release by NawaWork",
+            "badge": {
+              "variant": "b-d",
+              "text": "Off"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Autopilot tidak pernah menerima hasil staging atau rilis ke produksi.",
+        "Diatur per proyek, jadi proyek sensitif tetap manual."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "~5 min",
+          "label": "endpoint sederhana dengan Autopilot"
+        },
+        {
+          "value": "$0.42",
+          "label": "biaya tiket tersebut"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        }
+      ],
+      "prev": {
+        "slug": "safe-failures",
+        "label": "← Sebelumnya",
+        "title": "Kegagalan yang aman"
+      },
+      "next": {
+        "slug": "production-release",
+        "label": "Berikutnya →",
+        "title": "Acceptance staging & produksi"
+      }
+    }
+  },
+  {
+    "slug": "production-release",
+    "num": 10,
+    "part": "B",
+    "enFile": "feature-production-release.html",
+    "idFile": "fitur-produksi.html",
+    "en": {
+      "metaFn": "FEATURE 10",
+      "metaPart": "Part B · From ticket to staging",
+      "eyebrow": "Staging acceptance & production",
+      "title": "Ship to production exactly what passed staging",
+      "lead": "Require acceptance on staging, then promote the same image.",
+      "photo": {
+        "base": "diskusi-tim",
+        "alt": "A team reviewing code together at a shared desk"
+      },
+      "problemLabel": "The problem",
+      "problemText": "What passed staging is not always what reaches production.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Same build, accepted by a person, promoted with one action.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Acceptance on staging",
+          "desc": "A team lead accepts or rejects each ticket."
+        },
+        {
+          "title": "Rejections teach",
+          "desc": "They become lessons for the next ticket."
+        },
+        {
+          "title": "Releases page",
+          "desc": "Shows what is on staging but not in production."
+        },
+        {
+          "title": "Promote",
+          "desc": "Same image to production, every repo tagged."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Releases",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "On staging, not in production",
+            "badge": {
+              "variant": "b-o",
+              "text": "24 tickets"
+            }
+          },
+          {
+            "label": "Acceptance on staging",
+            "sub": "team lead accepts or rejects",
+            "badge": {
+              "variant": "b-d",
+              "text": "optional"
+            }
+          },
+          {
+            "label": "Promote to production",
+            "sub": "same image as staging",
+            "badge": {
+              "variant": "b-d",
+              "text": "team lead"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Only team leads or admins can release to production.",
+        "Both are off by default and enabled per project."
+      ],
+      "controlNote": "Available in the product, not yet used in the December 2026 test.",
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "24",
+          "label": "tickets waiting on staging in one test app"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        }
+      ],
+      "prev": {
+        "slug": "autopilot",
+        "label": "← Previous",
+        "title": "Autopilot & release modes"
+      },
+      "next": {
+        "slug": "agents",
+        "label": "Next →",
+        "title": "Six agents & live office"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 10",
+      "metaPart": "Bagian B · Dari tiket ke staging",
+      "eyebrow": "Acceptance staging & produksi",
+      "title": "Rilis ke produksi persis yang lolos di staging",
+      "lead": "Wajibkan acceptance di staging, lalu promosikan image yang sama.",
+      "photo": {
+        "base": "diskusi-tim",
+        "alt": "Tim berdiskusi di meja kerja sambil meninjau kode"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Yang lolos staging belum tentu yang naik ke produksi.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Build yang sama, diterima manusia, dipromosikan sekali jalan.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Acceptance di staging",
+          "desc": "Team lead menerima atau menolak tiap tiket."
+        },
+        {
+          "title": "Penolakan jadi pelajaran",
+          "desc": "Dipakai untuk tiket berikutnya."
+        },
+        {
+          "title": "Halaman Releases",
+          "desc": "Menampilkan yang di staging tapi belum di produksi."
+        },
+        {
+          "title": "Promosikan",
+          "desc": "Image yang sama ke produksi, tiap repo ditandai."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Releases",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "On staging, not in production",
+            "badge": {
+              "variant": "b-o",
+              "text": "24 tiket"
+            }
+          },
+          {
+            "label": "Acceptance on staging",
+            "sub": "team lead menerima atau menolak",
+            "badge": {
+              "variant": "b-d",
+              "text": "opsional"
+            }
+          },
+          {
+            "label": "Promote to production",
+            "sub": "image sama dengan staging",
+            "badge": {
+              "variant": "b-d",
+              "text": "team lead"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Hanya team lead atau admin yang bisa rilis ke produksi.",
+        "Keduanya mati secara default dan dinyalakan per proyek."
+      ],
+      "controlNote": "Tersedia di produk, belum dipakai pada pengujian Desember 2026.",
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "24",
+          "label": "tiket menunggu di staging pada satu aplikasi uji"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        }
+      ],
+      "prev": {
+        "slug": "autopilot",
+        "label": "← Sebelumnya",
+        "title": "Autopilot & mode rilis"
+      },
+      "next": {
+        "slug": "agents",
+        "label": "Berikutnya →",
+        "title": "Enam agen & live office"
+      }
+    }
+  },
+  {
+    "slug": "agents",
+    "num": 11,
+    "part": "C",
+    "enFile": "feature-agents.html",
+    "idFile": "fitur-agen.html",
+    "en": {
+      "metaFn": "FEATURE 11",
+      "metaPart": "Part C · Agents that know your context",
+      "eyebrow": "Six agents & live office",
+      "title": "Six agents. One team you can watch at work.",
+      "lead": "Each agent owns one stage. The live office shows who is doing what.",
+      "photo": {
+        "base": "pair-review",
+        "alt": "Two colleagues reviewing work on a laptop"
+      },
+      "problemLabel": "The problem",
+      "problemText": "AI feels like a black box. No one knows what it is doing.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Every agent, every task, visible in real time.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Read and plan",
+          "desc": "Analyst, Triage, Planner."
+        },
+        {
+          "title": "Build and check",
+          "desc": "Builder, Reviewer, Fixer."
+        },
+        {
+          "title": "Watch live",
+          "desc": "Work, In progress, switch List / Office."
+        },
+        {
+          "title": "One summary",
+          "desc": "Home: Needs you, Working now, Releases, Updates."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": null,
+      "agentTiles": [
+        {
+          "name": "Analyst",
+          "desc": "Reads requirements, drafts questions and stories."
+        },
+        {
+          "name": "Triage",
+          "desc": "Sorts incoming tickets from every source."
+        },
+        {
+          "name": "Planner",
+          "desc": "Reads every repo and writes the plan."
+        },
+        {
+          "name": "Builder",
+          "desc": "Writes tests first, then the code."
+        },
+        {
+          "name": "Reviewer",
+          "desc": "Checks every pull request and gives a verdict."
+        },
+        {
+          "name": "Fixer",
+          "desc": "Repairs red CI within set attempts."
+        }
+      ],
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Each agent is versioned: instructions, model, effort, budget, style.",
+        "Add up to 6 custom agents per project."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "6",
+          "label": "core agents per project"
+        },
+        {
+          "value": "375",
+          "label": "agent runs during testing"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "QUALITY · ENGINEERING LEADS",
+          "title": "Merge AI code with confidence",
+          "summary": "You want AI, but you will not merge code with unclear tests that is hard to review."
+        }
+      ],
+      "prev": {
+        "slug": "production-release",
+        "label": "← Previous",
+        "title": "Staging acceptance & production"
+      },
+      "next": {
+        "slug": "project-knowledge",
+        "label": "Next →",
+        "title": "Project knowledge"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 11",
+      "metaPart": "Bagian C · Agen yang paham konteks",
+      "eyebrow": "Enam agen & live office",
+      "title": "Enam agen. Satu tim yang bisa Anda lihat bekerja.",
+      "lead": "Tiap agen memegang satu tahap. Live office menunjukkan siapa mengerjakan apa.",
+      "photo": {
+        "base": "pair-review",
+        "alt": "Dua rekan meninjau pekerjaan bersama di laptop"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "AI terasa seperti kotak hitam. Tidak ada yang tahu apa yang dikerjakan.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Setiap agen dan tugasnya terlihat secara langsung.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Baca dan rencanakan",
+          "desc": "Analyst, Triage, Planner."
+        },
+        {
+          "title": "Bangun dan periksa",
+          "desc": "Builder, Reviewer, Fixer."
+        },
+        {
+          "title": "Lihat langsung",
+          "desc": "Work, In progress, pindah List / Office."
+        },
+        {
+          "title": "Satu ringkasan",
+          "desc": "Home: Needs you, Working now, Releases, Updates."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": null,
+      "agentTiles": [
+        {
+          "name": "Analyst",
+          "desc": "Membaca requirement, menyusun pertanyaan dan story."
+        },
+        {
+          "name": "Triage",
+          "desc": "Memilah tiket masuk dari berbagai sumber."
+        },
+        {
+          "name": "Planner",
+          "desc": "Membaca semua repo dan menulis rencana."
+        },
+        {
+          "name": "Builder",
+          "desc": "Menulis tes dulu, lalu kodenya."
+        },
+        {
+          "name": "Reviewer",
+          "desc": "Memeriksa setiap pull request dan memberi verdict."
+        },
+        {
+          "name": "Fixer",
+          "desc": "Memperbaiki CI merah dalam batas percobaan."
+        }
+      ],
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Tiap agen berversi: instruksi, model, effort, budget, gaya.",
+        "Tambah sampai 6 agen kustom per proyek."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "6",
+          "label": "agen inti per proyek"
+        },
+        {
+          "value": "375",
+          "label": "run agen selama pengujian"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "KUALITAS · ENGINEERING LEAD",
+          "title": "Merge kode AI dengan yakin",
+          "summary": "Ingin memakai AI, tapi ragu merge kode yang tesnya tidak jelas dan sulit di-review."
+        }
+      ],
+      "prev": {
+        "slug": "production-release",
+        "label": "← Sebelumnya",
+        "title": "Acceptance staging & produksi"
+      },
+      "next": {
+        "slug": "project-knowledge",
+        "label": "Berikutnya →",
+        "title": "Project knowledge"
+      }
+    }
+  },
+  {
+    "slug": "project-knowledge",
+    "num": 12,
+    "part": "C",
+    "enFile": "feature-project-knowledge.html",
+    "idFile": "fitur-knowledge.html",
+    "en": {
+      "metaFn": "FEATURE 12",
+      "metaPart": "Part C · Agents that know your context",
+      "eyebrow": "Project knowledge",
+      "title": "Agents know your project before they read the code",
+      "lead": "Requirements, decisions, docs and terms, loaded at the start of every ticket.",
+      "photo": {
+        "base": "rayakan-rilis",
+        "alt": "A team celebrating a success in the office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Every AI session starts from zero. Decisions get forgotten.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Context that stays current, because it ships with the code.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Stored per repo",
+          "desc": "Living docs, decision register, glossary."
+        },
+        {
+          "title": "Always current",
+          "desc": "Updated in the same PR as the code."
+        },
+        {
+          "title": "Health score",
+          "desc": "Context health shows what is missing."
+        },
+        {
+          "title": "Read first",
+          "desc": "Agents load it at the start of each ticket."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Knowledge",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Context health",
+            "badge": {
+              "variant": "b-o",
+              "text": "77/100"
+            }
+          },
+          {
+            "label": "Living docs",
+            "sub": "updated with the code",
+            "badge": {
+              "variant": "b-g",
+              "text": "in sync"
+            }
+          },
+          {
+            "label": "Glossary",
+            "badge": {
+              "variant": "b-d",
+              "text": "22 terms"
+            }
+          },
+          {
+            "label": "Decisions",
+            "badge": {
+              "variant": "b-d",
+              "text": "46"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Your team can see and tidy what agents know."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "77/100",
+          "label": "Context health score"
+        },
+        {
+          "value": "46",
+          "label": "decisions synced"
+        },
+        {
+          "value": "22",
+          "label": "glossary terms"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "knowledge-retention",
+          "kicker": "QUALITY · TEAMS WITH CHANGING MEMBERS",
+          "title": "Keep project knowledge when people move on",
+          "summary": "When a member or vendor leaves, context and past decisions leave too."
+        }
+      ],
+      "prev": {
+        "slug": "agents",
+        "label": "← Previous",
+        "title": "Six agents & live office"
+      },
+      "next": {
+        "slug": "project-memory",
+        "label": "Next →",
+        "title": "Project memory & context graph"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 12",
+      "metaPart": "Bagian C · Agen yang paham konteks",
+      "eyebrow": "Project knowledge",
+      "title": "Agen paham proyek sebelum membaca kode",
+      "lead": "Requirement, keputusan, dokumen, dan istilah dimuat di awal tiap tiket.",
+      "photo": {
+        "base": "rayakan-rilis",
+        "alt": "Tim merayakan keberhasilan bersama di kantor"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Setiap sesi AI mulai dari nol. Keputusan terlupakan.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Konteks selalu terbaru karena ikut bersama kodenya.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Tersimpan per repo",
+          "desc": "Living docs, register keputusan, glossary."
+        },
+        {
+          "title": "Selalu terbaru",
+          "desc": "Diperbarui di PR yang sama dengan kode."
+        },
+        {
+          "title": "Skor kesehatan",
+          "desc": "Context health menunjukkan yang kurang."
+        },
+        {
+          "title": "Dibaca duluan",
+          "desc": "Agen memuatnya di awal tiap tiket."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Knowledge",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Context health",
+            "badge": {
+              "variant": "b-o",
+              "text": "77/100"
+            }
+          },
+          {
+            "label": "Living docs",
+            "sub": "diperbarui bersama kode",
+            "badge": {
+              "variant": "b-g",
+              "text": "sinkron"
+            }
+          },
+          {
+            "label": "Glossary",
+            "badge": {
+              "variant": "b-d",
+              "text": "22 istilah"
+            }
+          },
+          {
+            "label": "Decisions",
+            "badge": {
+              "variant": "b-d",
+              "text": "46"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Tim bisa melihat dan merapikan yang diketahui agen."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "77/100",
+          "label": "skor Context health"
+        },
+        {
+          "value": "46",
+          "label": "keputusan tersinkron"
+        },
+        {
+          "value": "22",
+          "label": "istilah di glossary"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "knowledge-retention",
+          "kicker": "KUALITAS · TIM DENGAN PERGANTIAN ANGGOTA",
+          "title": "Pengetahuan proyek tetap ada saat orang berganti",
+          "summary": "Saat anggota atau vendor berganti, konteks dan keputusan lama ikut hilang."
+        }
+      ],
+      "prev": {
+        "slug": "agents",
+        "label": "← Sebelumnya",
+        "title": "Enam agen & live office"
+      },
+      "next": {
+        "slug": "project-memory",
+        "label": "Berikutnya →",
+        "title": "Project memory & context graph"
+      }
+    }
+  },
+  {
+    "slug": "project-memory",
+    "num": 13,
+    "part": "C",
+    "enFile": "feature-project-memory.html",
+    "idFile": "fitur-memory.html",
+    "en": {
+      "metaFn": "FEATURE 13",
+      "metaPart": "Part C · Agents that know your context",
+      "eyebrow": "Project memory & context graph",
+      "title": "Correct an agent once. It remembers.",
+      "lead": "Reviews, revision requests and rejections become lessons. Everything links in one map.",
+      "photo": {
+        "base": "kantor-kolaborasi",
+        "alt": "A team working in an open-plan office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Teams correct the AI for the same thing, ticket after ticket.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Fewer repeat mistakes, and a full map of what touched what.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Lessons captured",
+          "desc": "From reviews, revisions and staging rejections."
+        },
+        {
+          "title": "Lessons applied",
+          "desc": "Relevant ones go to every new ticket."
+        },
+        {
+          "title": "Context graph",
+          "desc": "Requirements, decisions, tickets, PRs, docs, linked."
+        },
+        {
+          "title": "Exact record",
+          "desc": "Each ticket keeps the context and skill versions used."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Project memory",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Lesson from review",
+            "sub": "use pagination on every list endpoint",
+            "badge": {
+              "variant": "b-b",
+              "text": "applied"
+            }
+          },
+          {
+            "label": "Lesson from plan revision",
+            "sub": "never change schema without a migration",
+            "badge": {
+              "variant": "b-b",
+              "text": "applied"
+            }
+          },
+          {
+            "label": "Ticket #12 record",
+            "sub": "context + skill v3 saved",
+            "badge": {
+              "variant": "b-d",
+              "text": "audit"
+            }
+          }
+        ],
+        "footNote": "Illustrative memory content."
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Per-ticket records stay auditable after rules change."
+      ],
+      "proofHeading": "",
+      "proofMetrics": [],
+      "proofFoot": "",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "knowledge-retention",
+          "kicker": "QUALITY · TEAMS WITH CHANGING MEMBERS",
+          "title": "Keep project knowledge when people move on",
+          "summary": "When a member or vendor leaves, context and past decisions leave too."
+        },
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        }
+      ],
+      "prev": {
+        "slug": "project-knowledge",
+        "label": "← Previous",
+        "title": "Project knowledge"
+      },
+      "next": {
+        "slug": "skills",
+        "label": "Next →",
+        "title": "Skills: team standards"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 13",
+      "metaPart": "Bagian C · Agen yang paham konteks",
+      "eyebrow": "Project memory & context graph",
+      "title": "Koreksi agen sekali. Ia akan ingat.",
+      "lead": "Review, permintaan revisi, dan penolakan jadi pelajaran. Semua terhubung dalam satu peta.",
+      "photo": {
+        "base": "kantor-kolaborasi",
+        "alt": "Tim bekerja dan berdiskusi di ruang kerja terbuka"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Tim terus mengoreksi AI untuk hal yang sama, tiket demi tiket.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Lebih sedikit kesalahan berulang, plus peta lengkap keterkaitannya.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Pelajaran dicatat",
+          "desc": "Dari review, revisi, dan penolakan staging."
+        },
+        {
+          "title": "Pelajaran dipakai",
+          "desc": "Yang relevan masuk ke tiap tiket baru."
+        },
+        {
+          "title": "Context graph",
+          "desc": "Requirement, keputusan, tiket, PR, dokumen terhubung."
+        },
+        {
+          "title": "Catatan persis",
+          "desc": "Tiap tiket menyimpan konteks dan versi skill yang dipakai."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Project memory",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Pelajaran dari review",
+            "sub": "gunakan pagination di semua endpoint daftar",
+            "badge": {
+              "variant": "b-b",
+              "text": "dipakai"
+            }
+          },
+          {
+            "label": "Pelajaran dari revisi plan",
+            "sub": "jangan ubah skema tanpa migrasi",
+            "badge": {
+              "variant": "b-b",
+              "text": "dipakai"
+            }
+          },
+          {
+            "label": "Catatan tiket #12",
+            "sub": "konteks + skill v3 tersimpan",
+            "badge": {
+              "variant": "b-d",
+              "text": "audit"
+            }
+          }
+        ],
+        "footNote": "Contoh ilustrasi isi memory."
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Catatan per tiket tetap bisa diaudit walau aturan berubah."
+      ],
+      "proofHeading": "",
+      "proofMetrics": [],
+      "proofFoot": "",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "knowledge-retention",
+          "kicker": "KUALITAS · TIM DENGAN PERGANTIAN ANGGOTA",
+          "title": "Pengetahuan proyek tetap ada saat orang berganti",
+          "summary": "Saat anggota atau vendor berganti, konteks dan keputusan lama ikut hilang."
+        },
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        }
+      ],
+      "prev": {
+        "slug": "project-knowledge",
+        "label": "← Sebelumnya",
+        "title": "Project knowledge"
+      },
+      "next": {
+        "slug": "skills",
+        "label": "Berikutnya →",
+        "title": "Skills: standar tim"
+      }
+    }
+  },
+  {
+    "slug": "skills",
+    "num": 14,
+    "part": "C",
+    "enFile": "feature-skills.html",
+    "idFile": "fitur-skills.html",
+    "en": {
+      "metaFn": "FEATURE 14",
+      "metaPart": "Part C · Agents that know your context",
+      "eyebrow": "Skills: team standards",
+      "title": "Write your team's standards once. Agents follow them.",
+      "lead": "Versioned skills, tested and approved, loaded only when needed.",
+      "photo": {
+        "base": "agen-workspace",
+        "alt": "An engineer monitoring an AI agent workflow on a laptop"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Standards live in a wiki nobody reads. Everyone prompts AI their own way.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "One standard, applied the same way on every ticket.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Add",
+          "desc": "Nawatech starter pack, upload, or found in a repo."
+        },
+        {
+          "title": "Check",
+          "desc": "Automatic checks on name, size and shell commands."
+        },
+        {
+          "title": "Trial",
+          "desc": "Replayed on old merged tickets. No PR, no staging."
+        },
+        {
+          "title": "Approve and use",
+          "desc": "Admin approves each version, then enable per project."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Skill · api-conventions v3",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "awaiting approval"
+        },
+        "rows": [],
+        "chain": [
+          {
+            "text": "Add",
+            "on": true
+          },
+          {
+            "text": "Check",
+            "on": true
+          },
+          {
+            "text": "Trial",
+            "on": true
+          },
+          {
+            "text": "Approve",
+            "on": false
+          },
+          {
+            "text": "Use",
+            "on": false
+          }
+        ],
+        "footNote": "Illustrative skill name."
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Roll back a version at any time.",
+        "Approvals are recorded in the audit log.",
+        "About 100 tokens per skill until it is actually needed."
+      ],
+      "controlNote": "Available in the product, not yet used in the December 2026 test.",
+      "proofHeading": "",
+      "proofMetrics": [],
+      "proofFoot": "",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "code-standards",
+          "kicker": "QUALITY · TEAMS WORKING WITH SEVERAL VENDORS",
+          "title": "One code standard, enforced across every team",
+          "summary": "Several teams or vendors work on one system, each with their own style."
+        }
+      ],
+      "prev": {
+        "slug": "project-memory",
+        "label": "← Previous",
+        "title": "Project memory & context graph"
+      },
+      "next": {
+        "slug": "multi-repo",
+        "label": "Next →",
+        "title": "Multi-repo & golden path"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 14",
+      "metaPart": "Bagian C · Agen yang paham konteks",
+      "eyebrow": "Skills: standar tim",
+      "title": "Tulis standar tim sekali. Agen mengikutinya.",
+      "lead": "Skill berversi, diuji dan disetujui, dimuat hanya saat dibutuhkan.",
+      "photo": {
+        "base": "agen-workspace",
+        "alt": "Engineer memantau alur kerja agen AI di laptop"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Standar ada di wiki yang jarang dibaca. Tiap orang memberi prompt dengan caranya sendiri.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Satu standar, diterapkan sama di setiap tiket.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Tambah",
+          "desc": "Starter pack Nawatech, unggahan, atau dari repo."
+        },
+        {
+          "title": "Periksa",
+          "desc": "Cek otomatis untuk nama, ukuran, dan perintah shell."
+        },
+        {
+          "title": "Uji coba",
+          "desc": "Diputar ulang di tiket lama. Tanpa PR, tanpa staging."
+        },
+        {
+          "title": "Setujui dan pakai",
+          "desc": "Admin menyetujui tiap versi, lalu aktif per proyek."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Skill · api-conventions v3",
+        "headerBadge": {
+          "variant": "b-o",
+          "text": "menunggu persetujuan"
+        },
+        "rows": [],
+        "chain": [
+          {
+            "text": "Add",
+            "on": true
+          },
+          {
+            "text": "Check",
+            "on": true
+          },
+          {
+            "text": "Trial",
+            "on": true
+          },
+          {
+            "text": "Approve",
+            "on": false
+          },
+          {
+            "text": "Use",
+            "on": false
+          }
+        ],
+        "footNote": "Contoh ilustrasi nama skill."
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Kembalikan versi kapan saja.",
+        "Persetujuan tercatat di audit log.",
+        "Sekitar 100 token per skill sampai benar-benar dibutuhkan."
+      ],
+      "controlNote": "Tersedia di produk, belum dipakai pada pengujian Desember 2026.",
+      "proofHeading": "",
+      "proofMetrics": [],
+      "proofFoot": "",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "code-standards",
+          "kicker": "KUALITAS · TIM DENGAN BANYAK VENDOR",
+          "title": "Satu standar kode, ditegakkan di semua tim",
+          "summary": "Beberapa tim atau vendor mengerjakan satu sistem dengan gaya berbeda."
+        }
+      ],
+      "prev": {
+        "slug": "project-memory",
+        "label": "← Sebelumnya",
+        "title": "Project memory & context graph"
+      },
+      "next": {
+        "slug": "multi-repo",
+        "label": "Berikutnya →",
+        "title": "Multi-repo & golden path"
+      }
+    }
+  },
+  {
+    "slug": "multi-repo",
+    "num": 15,
+    "part": "C",
+    "enFile": "feature-multi-repo.html",
+    "idFile": "fitur-multirepo.html",
+    "en": {
+      "metaFn": "FEATURE 15",
+      "metaPart": "Part C · Agents that know your context",
+      "eyebrow": "Multi-repo & golden path",
+      "title": "Backend and frontend in one plan, released in order",
+      "lead": "One plan reads every repo. New repos start from a ready template.",
+      "photo": {
+        "base": "foto-tim",
+        "alt": "Group photo of a whole team in the office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Real products span backend and frontend. Most AI tools see one repo at a time.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Changes across repos stay consistent and ship in the right order.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "4-step wizard",
+          "desc": "Name, repos and roles, chat and tracker, review."
+        },
+        {
+          "title": "One plan",
+          "desc": "Only repos the plan touches get a branch and PR."
+        },
+        {
+          "title": "Ordered release",
+          "desc": "Backend first, then frontend."
+        },
+        {
+          "title": "Golden path",
+          "desc": "FastAPI or React templates with tests, CI, Dockerfile."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Repositories",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "api",
+            "sub": "Backend · FastAPI · main",
+            "badge": {
+              "variant": "b-g",
+              "text": "tests pass"
+            }
+          },
+          {
+            "label": "web",
+            "sub": "Frontend · React · main",
+            "badge": {
+              "variant": "b-g",
+              "text": "tests pass"
+            }
+          },
+          {
+            "label": "Release order",
+            "sub": "api → web",
+            "badge": {
+              "variant": "b-d",
+              "text": "in order"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Your team sets release order and base branches.",
+        "Connections are checked before the project is created."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "3",
+          "label": "apps built from scratch, each backend + frontend"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "new-internal-app",
+          "kicker": "SPEED · BUSINESS UNITS AND PRODUCT TEAMS",
+          "title": "Go from document to a working app, backend and frontend",
+          "summary": "You need a new app but have no time to set up repos, CI and structure from scratch."
+        }
+      ],
+      "prev": {
+        "slug": "skills",
+        "label": "← Previous",
+        "title": "Skills: team standards"
+      },
+      "next": {
+        "slug": "quality-gates",
+        "label": "Next →",
+        "title": "Add-on quality gates"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 15",
+      "metaPart": "Bagian C · Agen yang paham konteks",
+      "eyebrow": "Multi-repo & golden path",
+      "title": "Backend dan frontend dalam satu plan, dirilis berurutan",
+      "lead": "Satu plan membaca semua repo. Repo baru mulai dari template siap pakai.",
+      "photo": {
+        "base": "foto-tim",
+        "alt": "Foto bersama satu tim di kantor"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Produk nyata terdiri dari backend dan frontend. Kebanyakan tool AI hanya melihat satu repo.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Perubahan lintas repo tetap konsisten dan rilis dengan urutan benar.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Wizard 4 langkah",
+          "desc": "Nama, repo dan perannya, chat dan tracker, review."
+        },
+        {
+          "title": "Satu plan",
+          "desc": "Hanya repo yang disentuh plan yang dapat branch dan PR."
+        },
+        {
+          "title": "Rilis berurutan",
+          "desc": "Backend dulu, lalu frontend."
+        },
+        {
+          "title": "Golden path",
+          "desc": "Template FastAPI atau React dengan tes, CI, Dockerfile."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Repositories",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "api",
+            "sub": "Backend · FastAPI · main",
+            "badge": {
+              "variant": "b-g",
+              "text": "tes lolos"
+            }
+          },
+          {
+            "label": "web",
+            "sub": "Frontend · React · main",
+            "badge": {
+              "variant": "b-g",
+              "text": "tes lolos"
+            }
+          },
+          {
+            "label": "Urutan rilis",
+            "sub": "api → web",
+            "badge": {
+              "variant": "b-d",
+              "text": "berurutan"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Tim menentukan urutan rilis dan base branch.",
+        "Koneksi diperiksa sebelum project dibuat."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "3",
+          "label": "aplikasi dibangun dari nol, masing-masing backend + frontend"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "new-internal-app",
+          "kicker": "KECEPATAN · UNIT BISNIS DAN TIM PRODUK",
+          "title": "Dari dokumen ke aplikasi jadi, backend dan frontend",
+          "summary": "Butuh aplikasi baru tapi tidak sempat menyiapkan repo, CI, dan struktur dari awal."
+        }
+      ],
+      "prev": {
+        "slug": "skills",
+        "label": "← Sebelumnya",
+        "title": "Skills: standar tim"
+      },
+      "next": {
+        "slug": "quality-gates",
+        "label": "Berikutnya →",
+        "title": "Quality gates tambahan"
+      }
+    }
+  },
+  {
+    "slug": "quality-gates",
+    "num": 16,
+    "part": "C",
+    "enFile": "feature-quality-gates.html",
+    "idFile": "fitur-gates.html",
+    "en": {
+      "metaFn": "FEATURE 16",
+      "metaPart": "Part C · Agents that know your context",
+      "eyebrow": "Add-on quality gates",
+      "title": "Add the checks your team needs, project by project",
+      "lead": "Extra reviewers, CI auto-fix, security scans and error-to-ticket.",
+      "photo": {
+        "base": "ruang-kerja",
+        "alt": "An open, bright team workspace"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Under deadline pressure, standards and security checks get skipped.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Checks that run every time, without anyone remembering to.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Checker",
+          "desc": "A custom agent reviews every PR against your rules."
+        },
+        {
+          "title": "CI auto-fix",
+          "desc": "The Fixer repairs red CI within set attempts."
+        },
+        {
+          "title": "ZAP scan",
+          "desc": "Optional security scan on staging after each release."
+        },
+        {
+          "title": "Sentry",
+          "desc": "New staging errors open tickets, capped per hour."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Quality gates",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Checker · CONTRIBUTING",
+            "sub": "reviews every PR",
+            "badge": {
+              "variant": "b-b",
+              "text": "on"
+            }
+          },
+          {
+            "label": "CI auto-fix",
+            "sub": "Fixer, max attempts per workspace",
+            "badge": {
+              "variant": "b-b",
+              "text": "on"
+            }
+          },
+          {
+            "label": "ZAP baseline scan",
+            "sub": "after staging release",
+            "badge": {
+              "variant": "b-d",
+              "text": "optional"
+            }
+          },
+          {
+            "label": "Sentry → ticket",
+            "sub": "capped per hour",
+            "badge": {
+              "variant": "b-d",
+              "text": "optional"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Each gate is turned on per project.",
+        "Admins set retry and ticket limits."
+      ],
+      "proofHeading": "",
+      "proofMetrics": [],
+      "proofFoot": "",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "code-standards",
+          "kicker": "QUALITY · TEAMS WORKING WITH SEVERAL VENDORS",
+          "title": "One code standard, enforced across every team",
+          "summary": "Several teams or vendors work on one system, each with their own style."
+        },
+        {
+          "slug": "fix-red-ci",
+          "kicker": "SPEED · ENGINEERING LEADS",
+          "title": "Fix red CI without waiting for a developer",
+          "summary": "Builds fail on small things like lint or a test tweak, and block the release."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "SPEED · APPLICATION OPERATIONS TEAMS",
+          "title": "Turn new errors into fix tickets automatically",
+          "summary": "New errors pile up in monitoring until someone reports them."
+        }
+      ],
+      "prev": {
+        "slug": "multi-repo",
+        "label": "← Previous",
+        "title": "Multi-repo & golden path"
+      },
+      "next": {
+        "slug": "traceability",
+        "label": "Next →",
+        "title": "Paragraph-to-release trace"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 16",
+      "metaPart": "Bagian C · Agen yang paham konteks",
+      "eyebrow": "Quality gates tambahan",
+      "title": "Tambah cek yang tim butuhkan, per proyek",
+      "lead": "Reviewer tambahan, auto-fix CI, pemindaian keamanan, dan error jadi tiket.",
+      "photo": {
+        "base": "ruang-kerja",
+        "alt": "Suasana ruang kerja tim yang terbuka"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Saat dikejar tenggat, standar dan cek keamanan dilewati.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Cek yang selalu berjalan, tanpa perlu diingat.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Checker",
+          "desc": "Agen kustom me-review tiap PR sesuai aturan tim."
+        },
+        {
+          "title": "Auto-fix CI",
+          "desc": "Fixer memperbaiki CI merah dalam batas percobaan."
+        },
+        {
+          "title": "ZAP scan",
+          "desc": "Pemindaian keamanan opsional di staging setiap rilis."
+        },
+        {
+          "title": "Sentry",
+          "desc": "Error baru di staging membuka tiket, dibatasi per jam."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Quality gates",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Checker · CONTRIBUTING",
+            "sub": "ikut review setiap PR",
+            "badge": {
+              "variant": "b-b",
+              "text": "aktif"
+            }
+          },
+          {
+            "label": "CI auto-fix",
+            "sub": "Fixer, maks. percobaan per workspace",
+            "badge": {
+              "variant": "b-b",
+              "text": "aktif"
+            }
+          },
+          {
+            "label": "ZAP baseline scan",
+            "sub": "setelah rilis staging",
+            "badge": {
+              "variant": "b-d",
+              "text": "opsional"
+            }
+          },
+          {
+            "label": "Sentry → tiket",
+            "sub": "dibatasi per jam",
+            "badge": {
+              "variant": "b-d",
+              "text": "opsional"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Tiap gate dinyalakan per proyek.",
+        "Admin mengatur batas percobaan dan tiket."
+      ],
+      "proofHeading": "",
+      "proofMetrics": [],
+      "proofFoot": "",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "code-standards",
+          "kicker": "KUALITAS · TIM DENGAN BANYAK VENDOR",
+          "title": "Satu standar kode, ditegakkan di semua tim",
+          "summary": "Beberapa tim atau vendor mengerjakan satu sistem dengan gaya berbeda."
+        },
+        {
+          "slug": "fix-red-ci",
+          "kicker": "KECEPATAN · ENGINEERING LEAD",
+          "title": "Perbaiki CI merah tanpa menunggu developer",
+          "summary": "Build gagal karena hal kecil seperti lint atau tes, lalu menahan rilis."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "KECEPATAN · TIM OPERASIONAL APLIKASI",
+          "title": "Ubah error baru jadi tiket perbaikan otomatis",
+          "summary": "Error baru menumpuk di monitoring sampai ada yang melapor."
+        }
+      ],
+      "prev": {
+        "slug": "multi-repo",
+        "label": "← Sebelumnya",
+        "title": "Multi-repo & golden path"
+      },
+      "next": {
+        "slug": "traceability",
+        "label": "Berikutnya →",
+        "title": "Trace paragraf sampai rilis"
+      }
+    }
+  },
+  {
+    "slug": "traceability",
+    "num": 17,
+    "part": "D",
+    "enFile": "feature-traceability.html",
+    "idFile": "fitur-trace.html",
+    "en": {
+      "metaFn": "FEATURE 17",
+      "metaPart": "Part D · Control and visibility",
+      "eyebrow": "Paragraph-to-release trace",
+      "title": "Trace every paragraph to a tested release",
+      "lead": "Requirement to story, test case, ticket and staging. Honest numbers included.",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Engineers discussing software architecture in a meeting room"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Which requirements are done? Which are really tested?",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "One view that answers both, with proof per test case.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Open Trace",
+          "desc": "On the requirement page."
+        },
+        {
+          "title": "See the summary",
+          "desc": "Stories on staging, test cases proven."
+        },
+        {
+          "title": "Check each test",
+          "desc": "Proven, proven (mocked), or not yet."
+        },
+        {
+          "title": "Follow the thread",
+          "desc": "From one paragraph to its release."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Trace · requirement v1.1",
+        "headerBadge": {
+          "variant": "b-g",
+          "text": "10/10 on staging"
+        },
+        "rows": [],
+        "chain": [
+          {
+            "text": "§2.1 Paragraph",
+            "on": true
+          },
+          {
+            "text": "S-03",
+            "on": true
+          },
+          {
+            "text": "TC-11",
+            "on": true
+          },
+          {
+            "text": "Ticket #27",
+            "on": true
+          },
+          {
+            "text": "Staging",
+            "on": true
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Use trace data in client or auditor reports."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "10/10",
+          "label": "stories on staging"
+        },
+        {
+          "value": "4 + 28",
+          "label": "of 37 test cases proven (real + mocked)"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        },
+        {
+          "slug": "clarify-requirements",
+          "kicker": "GOVERNANCE · SOFTWARE HOUSES AND VENDORS",
+          "title": "Settle scope before the project starts",
+          "summary": "Client documents are full of assumptions. Gaps appear mid-build and trigger scope disputes."
+        }
+      ],
+      "prev": {
+        "slug": "quality-gates",
+        "label": "← Previous",
+        "title": "Add-on quality gates"
+      },
+      "next": {
+        "slug": "cost-control",
+        "label": "Next →",
+        "title": "Cost control per ticket"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 17",
+      "metaPart": "Bagian D · Kendali dan visibilitas",
+      "eyebrow": "Trace paragraf sampai rilis",
+      "title": "Telusuri setiap paragraf sampai rilis yang teruji",
+      "lead": "Requirement ke story, test case, tiket, dan staging. Angkanya jujur.",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Tim engineer mendiskusikan arsitektur perangkat lunak di ruang rapat"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Requirement mana yang selesai? Mana yang benar-benar teruji?",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Satu tampilan yang menjawab keduanya, dengan bukti per test case.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Buka Trace",
+          "desc": "Di halaman requirement."
+        },
+        {
+          "title": "Lihat ringkasan",
+          "desc": "Story di staging, test case terbukti."
+        },
+        {
+          "title": "Cek tiap tes",
+          "desc": "Proven, proven (mocked), atau belum."
+        },
+        {
+          "title": "Telusuri",
+          "desc": "Dari satu paragraf sampai rilisnya."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Trace · requirement v1.1",
+        "headerBadge": {
+          "variant": "b-g",
+          "text": "10/10 di staging"
+        },
+        "rows": [],
+        "chain": [
+          {
+            "text": "§2.1 Paragraf",
+            "on": true
+          },
+          {
+            "text": "S-03",
+            "on": true
+          },
+          {
+            "text": "TC-11",
+            "on": true
+          },
+          {
+            "text": "Tiket #27",
+            "on": true
+          },
+          {
+            "text": "Staging",
+            "on": true
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Pakai data trace untuk laporan ke klien atau auditor."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "10/10",
+          "label": "story sudah di staging"
+        },
+        {
+          "value": "4 + 28",
+          "label": "dari 37 test case terbukti (asli + mock)"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        },
+        {
+          "slug": "clarify-requirements",
+          "kicker": "TATA KELOLA · SOFTWARE HOUSE DAN VENDOR",
+          "title": "Sepakati scope sebelum proyek berjalan",
+          "summary": "Dokumen klien penuh asumsi. Celah muncul di tengah build dan memicu sengketa scope."
+        }
+      ],
+      "prev": {
+        "slug": "quality-gates",
+        "label": "← Sebelumnya",
+        "title": "Quality gates tambahan"
+      },
+      "next": {
+        "slug": "cost-control",
+        "label": "Berikutnya →",
+        "title": "Biaya per tiket"
+      }
+    }
+  },
+  {
+    "slug": "cost-control",
+    "num": 18,
+    "part": "D",
+    "enFile": "feature-cost-control.html",
+    "idFile": "fitur-biaya.html",
+    "en": {
+      "metaFn": "FEATURE 18",
+      "metaPart": "Part D · Control and visibility",
+      "eyebrow": "Cost control per ticket",
+      "title": "AI spend you can see and cap, down to each ticket",
+      "lead": "Monthly budgets with a warning at 90% and a stop at 100%.",
+      "photo": {
+        "base": "diskusi-tim",
+        "alt": "A team reviewing code together at a shared desk"
+      },
+      "problemLabel": "The problem",
+      "problemText": "AI bills can balloon without anyone noticing.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "No surprises: every run has a price tag.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Set budgets",
+          "desc": "Per workspace and per project."
+        },
+        {
+          "title": "Guardrails",
+          "desc": "90%: alert on Home and Slack. 100%: new runs stop."
+        },
+        {
+          "title": "Per-ticket detail",
+          "desc": "Stage, model, tokens, cache, time, cost."
+        },
+        {
+          "title": "Usage insights",
+          "desc": "Per day, model, stage, priciest tickets."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Token usage · ticket #1",
+        "headerBadge": {
+          "variant": "b-d",
+          "text": "$0.65"
+        },
+        "rows": [],
+        "bars": [
+          {
+            "label": "Plan",
+            "width": "25%",
+            "value": "$0.09"
+          },
+          {
+            "label": "Implementation",
+            "width": "100%",
+            "value": "$0.36"
+          },
+          {
+            "label": "Review",
+            "width": "56%",
+            "value": "$0.20"
+          }
+        ],
+        "footNote": "Cache saved about $1.46 on this ticket."
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Set per-ticket caps and a model per stage.",
+        "Workspaces can lower platform limits, never raise them."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "$79.65",
+          "label": "for 375 agent runs"
+        },
+        {
+          "value": "~$1",
+          "label": "average per ticket"
+        },
+        {
+          "value": "~70%",
+          "label": "saved by caching"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "ai-budget",
+          "kicker": "COST · PROJECT MANAGERS AND FINANCE",
+          "title": "Keep AI cost inside each project's budget",
+          "summary": "AI cost is hard to predict and hard to tie to a project, yet projects are billed per contract."
+        }
+      ],
+      "prev": {
+        "slug": "traceability",
+        "label": "← Previous",
+        "title": "Paragraph-to-release trace"
+      },
+      "next": {
+        "slug": "dora-metrics",
+        "label": "Next →",
+        "title": "Delivery metrics (DORA)"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 18",
+      "metaPart": "Bagian D · Kendali dan visibilitas",
+      "eyebrow": "Biaya per tiket",
+      "title": "Biaya AI yang terlihat dan terkendali, sampai per tiket",
+      "lead": "Budget bulanan dengan peringatan di 90% dan berhenti di 100%.",
+      "photo": {
+        "base": "diskusi-tim",
+        "alt": "Tim berdiskusi di meja kerja sambil meninjau kode"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Tagihan AI bisa membengkak tanpa ada yang sadar.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Tanpa kejutan: setiap run ada harganya.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Atur budget",
+          "desc": "Per workspace dan per proyek."
+        },
+        {
+          "title": "Pengaman",
+          "desc": "90%: peringatan di Home dan Slack. 100%: run baru berhenti."
+        },
+        {
+          "title": "Rincian per tiket",
+          "desc": "Tahap, model, token, cache, durasi, biaya."
+        },
+        {
+          "title": "Insight pemakaian",
+          "desc": "Per hari, model, tahap, tiket termahal."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Token usage · tiket #1",
+        "headerBadge": {
+          "variant": "b-d",
+          "text": "$0,65"
+        },
+        "rows": [],
+        "bars": [
+          {
+            "label": "Plan",
+            "width": "25%",
+            "value": "$0,09"
+          },
+          {
+            "label": "Implementasi",
+            "width": "100%",
+            "value": "$0,36"
+          },
+          {
+            "label": "Review",
+            "width": "56%",
+            "value": "$0,20"
+          }
+        ],
+        "footNote": "Cache menghemat sekitar $1,46 pada tiket ini."
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Atur batas per tiket dan model per tahap.",
+        "Workspace boleh menurunkan batas platform, tidak menaikkan."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "$79.65",
+          "label": "untuk 375 run agen"
+        },
+        {
+          "value": "~$1",
+          "label": "rata-rata per tiket"
+        },
+        {
+          "value": "~70%",
+          "label": "hemat berkat cache"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "ai-budget",
+          "kicker": "BIAYA · MANAJER PROYEK DAN FINANCE",
+          "title": "Jaga biaya AI di dalam budget tiap proyek",
+          "summary": "Biaya AI sulit diprediksi dan sulit dikaitkan ke proyek, padahal proyek dihitung per kontrak."
+        }
+      ],
+      "prev": {
+        "slug": "traceability",
+        "label": "← Sebelumnya",
+        "title": "Trace paragraf sampai rilis"
+      },
+      "next": {
+        "slug": "dora-metrics",
+        "label": "Berikutnya →",
+        "title": "Metrik delivery (DORA)"
+      }
+    }
+  },
+  {
+    "slug": "dora-metrics",
+    "num": 19,
+    "part": "D",
+    "enFile": "feature-dora-metrics.html",
+    "idFile": "fitur-dora.html",
+    "en": {
+      "metaFn": "FEATURE 19",
+      "metaPart": "Part D · Control and visibility",
+      "eyebrow": "Delivery metrics (DORA)",
+      "title": "Delivery metrics your leadership understands",
+      "lead": "Four DORA metrics per project, each rated Low to Elite.",
+      "photo": {
+        "base": "pair-review",
+        "alt": "Two colleagues reviewing work on a laptop"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Is delivery actually improving? No one can answer with numbers.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "A clear answer, per project and per period.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Deploys per week",
+          "desc": "How often changes reach staging."
+        },
+        {
+          "title": "Lead time",
+          "desc": "From ticket to deploy."
+        },
+        {
+          "title": "Change failure rate",
+          "desc": "How often releases fail."
+        },
+        {
+          "title": "Time to restore",
+          "desc": "Recovery time, for Sentry tickets."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Delivery · 30 days",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Deploys per week",
+            "badge": {
+              "variant": "b-o",
+              "text": "5.6 · High"
+            }
+          },
+          {
+            "label": "Lead time",
+            "badge": {
+              "variant": "b-g",
+              "text": "1.6 h · Elite"
+            }
+          },
+          {
+            "label": "Change failure rate",
+            "badge": {
+              "variant": "b-g",
+              "text": "0% · Elite"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Filter by period and project.",
+        "Per-project table and ticket counts by status."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "5.6",
+          "label": "deploys per week (High)"
+        },
+        {
+          "value": "1.6 h",
+          "label": "lead time (Elite)"
+        },
+        {
+          "value": "0%",
+          "label": "change failure rate (Elite)"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "delivery-reporting",
+          "kicker": "GOVERNANCE · CIOS AND HEADS OF IT",
+          "title": "Show leadership that delivery is improving",
+          "summary": "Leadership asks if AI improved delivery, but the data is scattered."
+        }
+      ],
+      "prev": {
+        "slug": "cost-control",
+        "label": "← Previous",
+        "title": "Cost control per ticket"
+      },
+      "next": {
+        "slug": "roles-and-audit",
+        "label": "Next →",
+        "title": "Roles, notifications & audit"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 19",
+      "metaPart": "Bagian D · Kendali dan visibilitas",
+      "eyebrow": "Metrik delivery (DORA)",
+      "title": "Metrik delivery yang dipahami pimpinan",
+      "lead": "Empat metrik DORA per proyek, dinilai Low sampai Elite.",
+      "photo": {
+        "base": "pair-review",
+        "alt": "Dua rekan meninjau pekerjaan bersama di laptop"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Apakah delivery membaik? Tidak ada yang bisa menjawab dengan angka.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Jawaban jelas, per proyek dan per periode.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Deploy per minggu",
+          "desc": "Seberapa sering perubahan sampai staging."
+        },
+        {
+          "title": "Lead time",
+          "desc": "Dari tiket sampai deploy."
+        },
+        {
+          "title": "Change failure rate",
+          "desc": "Seberapa sering rilis gagal."
+        },
+        {
+          "title": "Time to restore",
+          "desc": "Waktu pemulihan, untuk tiket Sentry."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Delivery · 30 hari",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Deploys per week",
+            "badge": {
+              "variant": "b-o",
+              "text": "5,6 · High"
+            }
+          },
+          {
+            "label": "Lead time",
+            "badge": {
+              "variant": "b-g",
+              "text": "1,6 jam · Elite"
+            }
+          },
+          {
+            "label": "Change failure rate",
+            "badge": {
+              "variant": "b-g",
+              "text": "0% · Elite"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Filter per periode dan proyek.",
+        "Tabel per proyek dan jumlah tiket per status."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "5.6",
+          "label": "deploy per minggu (High)"
+        },
+        {
+          "value": "1.6 h",
+          "label": "lead time (Elite)"
+        },
+        {
+          "value": "0%",
+          "label": "change failure rate (Elite)"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "delivery-reporting",
+          "kicker": "TATA KELOLA · CIO DAN KEPALA IT",
+          "title": "Tunjukkan ke pimpinan bahwa delivery membaik",
+          "summary": "Pimpinan bertanya apakah AI memperbaiki delivery, tapi datanya tersebar."
+        }
+      ],
+      "prev": {
+        "slug": "cost-control",
+        "label": "← Sebelumnya",
+        "title": "Biaya per tiket"
+      },
+      "next": {
+        "slug": "roles-and-audit",
+        "label": "Berikutnya →",
+        "title": "Peran, notifikasi & audit"
+      }
+    }
+  },
+  {
+    "slug": "roles-and-audit",
+    "num": 20,
+    "part": "D",
+    "enFile": "feature-roles-and-audit.html",
+    "idFile": "fitur-peran.html",
+    "en": {
+      "metaFn": "FEATURE 20",
+      "metaPart": "Part D · Control and visibility",
+      "eyebrow": "Roles, notifications & audit",
+      "title": "The right decision reaches the right person",
+      "lead": "Everyone sees and decides according to their role.",
+      "photo": {
+        "base": "rayakan-rilis",
+        "alt": "A team celebrating a success in the office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Approvals get scattered. No one knows who decided what.",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Clear roles, clear alerts, a full audit log.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Clear roles",
+          "desc": "Admin, team lead, engineer, each with set rights."
+        },
+        {
+          "title": "Invite",
+          "desc": "Work email, role and project."
+        },
+        {
+          "title": "Two alert types",
+          "desc": "Needs you, and For your information."
+        },
+        {
+          "title": "Your channels",
+          "desc": "In app, email, and Slack DM."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Needs you",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Plan ready to approve",
+            "sub": "ticket #31",
+            "badge": {
+              "variant": "b-o",
+              "text": "Approve"
+            }
+          },
+          {
+            "label": "PR ready to release",
+            "sub": "ticket #29",
+            "badge": {
+              "variant": "b-o",
+              "text": "Release"
+            }
+          },
+          {
+            "label": "Run paused by budget",
+            "sub": "project A",
+            "badge": {
+              "variant": "b-r",
+              "text": "Budget"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "Invites and audit log live under Members.",
+        "Nawatech platform admins manage models and limits."
+      ],
+      "proofHeading": "",
+      "proofMetrics": [],
+      "proofFoot": "",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        }
+      ],
+      "prev": {
+        "slug": "dora-metrics",
+        "label": "← Previous",
+        "title": "Delivery metrics (DORA)"
+      },
+      "next": {
+        "slug": "models-and-data",
+        "label": "Next →",
+        "title": "Models & data in your cloud"
+      }
+    },
+    "id": {
+      "metaFn": "FITUR 20",
+      "metaPart": "Bagian D · Kendali dan visibilitas",
+      "eyebrow": "Peran, notifikasi & audit",
+      "title": "Keputusan yang tepat sampai ke orang yang tepat",
+      "lead": "Setiap orang melihat dan memutuskan sesuai perannya.",
+      "photo": {
+        "base": "rayakan-rilis",
+        "alt": "Tim merayakan keberhasilan bersama di kantor"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Persetujuan tercecer. Tidak jelas siapa memutuskan apa.",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Peran jelas, notifikasi jelas, audit log lengkap.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Peran jelas",
+          "desc": "Admin, team lead, engineer, dengan wewenang masing-masing."
+        },
+        {
+          "title": "Undang",
+          "desc": "Email kerja, peran, dan proyek."
+        },
+        {
+          "title": "Dua jenis notifikasi",
+          "desc": "Needs you, dan For your information."
+        },
+        {
+          "title": "Kanal pilihan",
+          "desc": "In app, email, dan Slack DM."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Needs you",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Plan siap disetujui",
+            "sub": "tiket #31",
+            "badge": {
+              "variant": "b-o",
+              "text": "Approve"
+            }
+          },
+          {
+            "label": "PR siap rilis",
+            "sub": "tiket #29",
+            "badge": {
+              "variant": "b-o",
+              "text": "Release"
+            }
+          },
+          {
+            "label": "Run dijeda budget",
+            "sub": "proyek A",
+            "badge": {
+              "variant": "b-r",
+              "text": "Budget"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Invites dan audit log ada di Members.",
+        "Platform admin Nawatech mengatur model dan batas."
+      ],
+      "proofHeading": "",
+      "proofMetrics": [],
+      "proofFoot": "",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        }
+      ],
+      "prev": {
+        "slug": "dora-metrics",
+        "label": "← Sebelumnya",
+        "title": "Metrik delivery (DORA)"
+      },
+      "next": {
+        "slug": "models-and-data",
+        "label": "Berikutnya →",
+        "title": "Model & data di cloud Anda"
+      }
+    }
+  },
+  {
+    "slug": "models-and-data",
+    "num": 21,
+    "part": "D",
+    "enFile": "feature-models-and-data.html",
+    "idFile": "fitur-data.html",
+    "en": {
+      "metaFn": "FEATURE 21",
+      "metaPart": "Part D · Control and visibility",
+      "eyebrow": "Models & data in your cloud",
+      "title": "Run models in your own cloud account",
+      "lead": "Anthropic API or your Amazon Bedrock. Keys are never shown to the workspace.",
+      "photo": {
+        "base": "kantor-kolaborasi",
+        "alt": "A team working in an open-plan office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "What about our code and data? Where does the model run?",
+      "outcomeLabel": "The outcome",
+      "outcomeText": "Your region, your account, your keys.",
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Choose a provider",
+          "desc": "Anthropic API or Amazon Bedrock, per workspace."
+        },
+        {
+          "title": "Jakarta region",
+          "desc": "Tested on Bedrock ap-southeast-3 with Claude Opus and Sonnet."
+        },
+        {
+          "title": "Tune per stage",
+          "desc": "Model, effort and escalation model."
+        },
+        {
+          "title": "Encrypted",
+          "desc": "Credentials stored encrypted, never shown again."
+        }
+      ],
+      "screenHeading": "On screen",
+      "screen": {
+        "headerTitle": "Model provider",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Provider",
+            "badge": {
+              "variant": "b-d",
+              "text": "Amazon Bedrock"
+            }
+          },
+          {
+            "label": "Region",
+            "sub": "Jakarta",
+            "badge": {
+              "variant": "b-d",
+              "text": "ap-southeast-3"
+            }
+          },
+          {
+            "label": "Opus tier / other tiers",
+            "badge": {
+              "variant": "b-b",
+              "text": "Opus · Sonnet"
+            }
+          },
+          {
+            "label": "Keys",
+            "sub": "stay on the platform",
+            "badge": {
+              "variant": "b-g",
+              "text": "hidden"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Your team stays in control",
+      "controlPoints": [
+        "A Health page monitors bots, egress, staging, builds and model APIs.",
+        "Builds run isolated (gVisor)."
+      ],
+      "proofHeading": "Proof from testing",
+      "proofMetrics": [
+        {
+          "value": "ap-southeast-3",
+          "label": "Bedrock region used in testing"
+        }
+      ],
+      "proofFoot": "From NawaWork testing on three apps built from scratch, 1–3 Dec 2026.",
+      "relatedHeading": "Use cases built on this feature",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        }
+      ],
+      "prev": {
+        "slug": "roles-and-audit",
+        "label": "← Previous",
+        "title": "Roles, notifications & audit"
+      },
+      "next": null
+    },
+    "id": {
+      "metaFn": "FITUR 21",
+      "metaPart": "Bagian D · Kendali dan visibilitas",
+      "eyebrow": "Model & data di cloud Anda",
+      "title": "Jalankan model di akun cloud Anda sendiri",
+      "lead": "Anthropic API atau Amazon Bedrock milik Anda. Kunci tidak pernah tampil.",
+      "photo": {
+        "base": "kantor-kolaborasi",
+        "alt": "Tim bekerja dan berdiskusi di ruang kerja terbuka"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Bagaimana dengan kode dan data kami? Di mana model berjalan?",
+      "outcomeLabel": "Hasilnya",
+      "outcomeText": "Region Anda, akun Anda, kunci Anda.",
+      "stepsHeading": "Cara kerjanya",
+      "steps": [
+        {
+          "title": "Pilih penyedia",
+          "desc": "Anthropic API atau Amazon Bedrock, per workspace."
+        },
+        {
+          "title": "Region Jakarta",
+          "desc": "Diuji di Bedrock ap-southeast-3 dengan Claude Opus dan Sonnet."
+        },
+        {
+          "title": "Atur per tahap",
+          "desc": "Model, effort, dan model eskalasi."
+        },
+        {
+          "title": "Terenkripsi",
+          "desc": "Kredensial disimpan terenkripsi, tidak ditampilkan lagi."
+        }
+      ],
+      "screenHeading": "Di layar",
+      "screen": {
+        "headerTitle": "Model provider",
+        "headerBadge": null,
+        "rows": [
+          {
+            "label": "Provider",
+            "badge": {
+              "variant": "b-d",
+              "text": "Amazon Bedrock"
+            }
+          },
+          {
+            "label": "Region",
+            "sub": "Jakarta",
+            "badge": {
+              "variant": "b-d",
+              "text": "ap-southeast-3"
+            }
+          },
+          {
+            "label": "Tier Opus / tier lain",
+            "badge": {
+              "variant": "b-b",
+              "text": "Opus · Sonnet"
+            }
+          },
+          {
+            "label": "Kunci",
+            "sub": "tetap di platform",
+            "badge": {
+              "variant": "b-g",
+              "text": "tersembunyi"
+            }
+          }
+        ]
+      },
+      "agentTiles": null,
+      "controlHeading": "Tetap di tangan tim",
+      "controlPoints": [
+        "Halaman Health memantau bot, egress, staging, build, dan API model.",
+        "Build berjalan terisolasi (gVisor)."
+      ],
+      "proofHeading": "Bukti dari pengujian",
+      "proofMetrics": [
+        {
+          "value": "ap-southeast-3",
+          "label": "region Bedrock saat pengujian"
+        }
+      ],
+      "proofFoot": "Dari pengujian NawaWork pada tiga aplikasi yang dibangun dari nol, 1–3 Des 2026.",
+      "relatedHeading": "Use case yang memakai fitur ini",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        }
+      ],
+      "prev": {
+        "slug": "roles-and-audit",
+        "label": "← Sebelumnya",
+        "title": "Peran, notifikasi & audit"
+      },
+      "next": null
+    }
+  }
+]

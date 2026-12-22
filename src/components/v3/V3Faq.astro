@@ -1,0 +1,96 @@
+---
+const faqs = [
+  {
+    q: 'Does NawaWork ever push directly to our main branch?',
+    a: 'No. Every task runs inside an ephemeral container and a dedicated temporary branch. Changes only appear as a pull request after all 4 verification gates pass.',
+    open: true,
+  },
+  {
+    q: 'Can we bring our own API keys or route through a private VPC model?',
+    a: 'Yes. NawaWork supports AWS Bedrock (Jakarta), private VPC runners, and BYOK routing across frontier or self-hosted OpenAI-compatible endpoints without locking you into one vendor.',
+    open: false,
+  },
+  {
+    q: 'Which verification checks run before a pull request is opened?',
+    a: 'Four automated gates run in sequence before every PR opens: lint and format, strict typecheck, RED → GREEN TDD regression tests, and pre-PR secret scanning.',
+    open: false,
+  },
+  {
+    q: 'How are code retention and secret scanning handled?',
+    a: 'Environment variables, secrets, and SSH keys are excluded from agent prompts. Every diff hunk is scanned for credential patterns before a PR is opened, and repositories can stay inside your private VPC.',
+    open: false,
+  },
+  {
+    q: 'How quickly can an engineering team start its first sandbox trial?',
+    a: 'A managed Cloud Sandbox pilot takes around 15 minutes to connect with GitHub or GitLab so your team can inspect real diff quality and gate logs right away.',
+    open: false,
+  },
+  {
+    q: 'How does an initial technical evaluation with Nawatech work?',
+    a: 'Start with a 15-minute architecture walkthrough. We scope a real ticket from your backlog, verify repository rules and write bounds, and run it through the isolated pipeline.',
+    open: false,
+  },
+];
+---
+
+<section id="faq" class="v3-band">
+  <div class="v3-container v3-faq-grid">
+    <div class="v3-faq-left">
+      <div class="v3-faq-copy">
+        <span class="v3-eyebrow"><span class="v3-eyebrow-label">FAQ</span></span>
+        <h2 class="v3-h2-alur">
+          What engineering<br />
+          leads ask before a pilot
+        </h2>
+        <p class="v3-alur-body">
+          Direct answers on branch isolation, BYOK routing, CI verification, and how pilots start.
+        </p>
+      </div>
+
+      <div class="v3-faq-cta-frame">
+        <img src="/images/v3/faq-blue-halftone.png" alt="" aria-hidden="true" loading="lazy" />
+        <div class="v3-faq-cta-inner">
+          <div>
+            <h3>Still evaluating fit?</h3>
+            <p>A 15-minute call covers the rest.</p>
+          </div>
+          <a href="#demo" class="v3-btn-primary">Book a walkthrough &nbsp;→</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="v3-faq-list" data-v3-faq>
+      {faqs.map((item, idx) => (
+        <div class={`v3-faq-item${item.open ? ' is-open' : ''}`}>
+          <button
+            type="button"
+            class="v3-faq-trigger"
+            aria-expanded={item.open ? 'true' : 'false'}
+            aria-controls={`v3-faq-panel-${idx}`}
+          >
+            <span>{item.q}</span>
+            <span class="v3-faq-icon" aria-hidden="true"></span>
+          </button>
+          <div id={`v3-faq-panel-${idx}`} class="v3-faq-panel" role="region">
+            <p class="v3-faq-answer">{item.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const faqRoot = document.querySelector('[data-v3-faq]');
+  if (faqRoot) {
+    faqRoot.querySelectorAll<HTMLButtonElement>('.v3-faq-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.v3-faq-item');
+        if (!item) return;
+        const willOpen = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+  }
+</script>

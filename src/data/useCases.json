@@ -1,0 +1,1576 @@
+[
+  {
+    "slug": "ai-budget",
+    "category": "Cost",
+    "tested": true,
+    "enFile": "use-case-ai-budget.html",
+    "idFile": "use-case-anggaran.html",
+    "en": {
+      "category": "Cost",
+      "status": {
+        "variant": "b-g",
+        "text": "Tested in December 2026"
+      },
+      "audience": "For: Project managers and finance",
+      "title": "Keep AI cost inside each project's budget",
+      "photo": {
+        "base": "pair-review",
+        "alt": "Two colleagues reviewing work on a laptop"
+      },
+      "problemLabel": "The problem",
+      "problemText": "AI cost is hard to predict and hard to tie to a project, yet projects are billed per contract.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "A budget per project: warn at 90%, stop at 100%",
+        "Cost visible per ticket and per stage",
+        "Tested: about $1 per ticket on average"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "cost-control",
+          "title": "AI spend you can see and cap, down to each ticket",
+          "desc": "Monthly budgets with a warning at 90% and a stop at 100%.",
+          "cta": "Cost control per ticket →"
+        },
+        {
+          "featureSlug": "dora-metrics",
+          "title": "Delivery metrics your leadership understands",
+          "desc": "Four DORA metrics per project, each rated Low to Elite.",
+          "cta": "Delivery metrics (DORA) →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "GOVERNANCE · SOFTWARE HOUSES AND VENDORS",
+          "title": "Settle scope before the project starts",
+          "summary": "Client documents are full of assumptions. Gaps appear mid-build and trigger scope disputes."
+        },
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "SPEED · BUSINESS UNITS AND PRODUCT TEAMS",
+          "title": "Go from document to a working app, backend and frontend",
+          "summary": "You need a new app but have no time to set up repos, CI and structure from scratch."
+        }
+      ]
+    },
+    "id": {
+      "category": "Biaya",
+      "status": {
+        "variant": "b-g",
+        "text": "Teruji pada pengujian Desember 2026"
+      },
+      "audience": "Untuk: Manajer proyek dan finance",
+      "title": "Jaga biaya AI di dalam budget tiap proyek",
+      "photo": {
+        "base": "pair-review",
+        "alt": "Dua rekan meninjau pekerjaan bersama di laptop"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Biaya AI sulit diprediksi dan sulit dikaitkan ke proyek, padahal proyek dihitung per kontrak.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Budget per proyek: peringatan 90%, berhenti 100%",
+        "Biaya terlihat per tiket dan per tahap",
+        "Teruji: rata-rata sekitar $1 per tiket"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "cost-control",
+          "title": "Biaya AI yang terlihat dan terkendali, sampai per tiket",
+          "desc": "Budget bulanan dengan peringatan di 90% dan berhenti di 100%.",
+          "cta": "Biaya per tiket →"
+        },
+        {
+          "featureSlug": "dora-metrics",
+          "title": "Metrik delivery yang dipahami pimpinan",
+          "desc": "Empat metrik DORA per proyek, dinilai Low sampai Elite.",
+          "cta": "Metrik delivery (DORA) →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "TATA KELOLA · SOFTWARE HOUSE DAN VENDOR",
+          "title": "Sepakati scope sebelum proyek berjalan",
+          "summary": "Dokumen klien penuh asumsi. Celah muncul di tengah build dan memicu sengketa scope."
+        },
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "KECEPATAN · UNIT BISNIS DAN TIM PRODUK",
+          "title": "Dari dokumen ke aplikasi jadi, backend dan frontend",
+          "summary": "Butuh aplikasi baru tapi tidak sempat menyiapkan repo, CI, dan struktur dari awal."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ai-code-quality",
+    "category": "Quality",
+    "tested": true,
+    "enFile": "use-case-ai-code-quality.html",
+    "idFile": "use-case-kualitas.html",
+    "en": {
+      "category": "Quality",
+      "status": {
+        "variant": "b-g",
+        "text": "Tested in December 2026"
+      },
+      "audience": "For: Engineering leads",
+      "title": "Merge AI code with confidence",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Engineers discussing software architecture in a meeting room"
+      },
+      "problemLabel": "The problem",
+      "problemText": "You want AI, but you will not merge code with unclear tests that is hard to review.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "Tests written first on every change",
+        "CI results and an AI verdict on every PR",
+        "Failures stop without touching main"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "test-first-build",
+          "title": "Tests fail first. Then code makes them pass.",
+          "desc": "The Builder must prove RED to GREEN on every ticket.",
+          "cta": "Test-first build →"
+        },
+        {
+          "featureSlug": "review-and-release",
+          "title": "Ready-to-review pull requests. One click to staging.",
+          "desc": "CI and the Reviewer agent check every PR. Your team decides when it ships.",
+          "cta": "AI review, CI, staging release →"
+        },
+        {
+          "featureSlug": "safe-failures",
+          "title": "When an agent fails, nothing breaks",
+          "desc": "Failed tickets stop at their stage and wait for you in Needs you.",
+          "cta": "Safe, visible failures →"
+        },
+        {
+          "featureSlug": "agents",
+          "title": "Six agents. One team you can watch at work.",
+          "desc": "Each agent owns one stage. The live office shows who is doing what.",
+          "cta": "Six agents & live office →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "knowledge-retention",
+          "kicker": "QUALITY · TEAMS WITH CHANGING MEMBERS",
+          "title": "Keep project knowledge when people move on",
+          "summary": "When a member or vendor leaves, context and past decisions leave too."
+        },
+        {
+          "slug": "code-standards",
+          "kicker": "QUALITY · TEAMS WORKING WITH SEVERAL VENDORS",
+          "title": "One code standard, enforced across every team",
+          "summary": "Several teams or vendors work on one system, each with their own style."
+        }
+      ]
+    },
+    "id": {
+      "category": "Kualitas",
+      "status": {
+        "variant": "b-g",
+        "text": "Teruji pada pengujian Desember 2026"
+      },
+      "audience": "Untuk: Engineering lead",
+      "title": "Merge kode AI dengan yakin",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Tim engineer mendiskusikan arsitektur perangkat lunak di ruang rapat"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Ingin memakai AI, tapi ragu merge kode yang tesnya tidak jelas dan sulit di-review.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Tes ditulis dulu di setiap perubahan",
+        "Hasil CI dan verdict AI di setiap PR",
+        "Kegagalan berhenti tanpa menyentuh main"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "test-first-build",
+          "title": "Tes gagal dulu. Baru kode membuatnya lulus.",
+          "desc": "Builder wajib membuktikan RED ke GREEN di setiap tiket.",
+          "cta": "Build dengan tes dulu →"
+        },
+        {
+          "featureSlug": "review-and-release",
+          "title": "Pull request siap review. Satu klik ke staging.",
+          "desc": "CI dan agen Reviewer memeriksa setiap PR. Tim memutuskan kapan rilis.",
+          "cta": "Review AI, CI, rilis staging →"
+        },
+        {
+          "featureSlug": "safe-failures",
+          "title": "Saat agen gagal, tidak ada yang rusak",
+          "desc": "Tiket gagal berhenti di tahapnya dan menunggu di Needs you.",
+          "cta": "Kegagalan yang aman →"
+        },
+        {
+          "featureSlug": "agents",
+          "title": "Enam agen. Satu tim yang bisa Anda lihat bekerja.",
+          "desc": "Tiap agen memegang satu tahap. Live office menunjukkan siapa mengerjakan apa.",
+          "cta": "Enam agen & live office →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "knowledge-retention",
+          "kicker": "KUALITAS · TIM DENGAN PERGANTIAN ANGGOTA",
+          "title": "Pengetahuan proyek tetap ada saat orang berganti",
+          "summary": "Saat anggota atau vendor berganti, konteks dan keputusan lama ikut hilang."
+        },
+        {
+          "slug": "code-standards",
+          "kicker": "KUALITAS · TIM DENGAN BANYAK VENDOR",
+          "title": "Satu standar kode, ditegakkan di semua tim",
+          "summary": "Beberapa tim atau vendor mengerjakan satu sistem dengan gaya berbeda."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "audit-trail",
+    "category": "Governance",
+    "tested": true,
+    "enFile": "use-case-audit-trail.html",
+    "idFile": "use-case-audit.html",
+    "en": {
+      "category": "Governance",
+      "status": {
+        "variant": "b-g",
+        "text": "Tested in December 2026"
+      },
+      "audience": "For: Regulated companies, procurement and auditors",
+      "title": "Answer every auditor question with a record",
+      "photo": {
+        "base": "diskusi-tim",
+        "alt": "A team reviewing code together at a shared desk"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Every system change must show who approved it, which requirement it serves and how it was tested.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "Decisions, plan approvals and releases are recorded",
+        "Production releases by team leads only",
+        "Models can run in your own cloud"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "client-questions",
+          "title": "Every gap becomes a question with a suggested answer",
+          "desc": "Answers are logged as numbered decisions that agents follow.",
+          "cta": "Client questions & decisions →"
+        },
+        {
+          "featureSlug": "plan-approval",
+          "title": "No code until your team approves the plan",
+          "desc": "The Planner reads every repository and writes a technical plan.",
+          "cta": "Plan first, team approves →"
+        },
+        {
+          "featureSlug": "traceability",
+          "title": "Trace every paragraph to a tested release",
+          "desc": "Requirement to story, test case, ticket and staging. Honest numbers included.",
+          "cta": "Paragraph-to-release trace →"
+        },
+        {
+          "featureSlug": "roles-and-audit",
+          "title": "The right decision reaches the right person",
+          "desc": "Everyone sees and decides according to their role.",
+          "cta": "Roles, notifications & audit →"
+        },
+        {
+          "featureSlug": "models-and-data",
+          "title": "Run models in your own cloud account",
+          "desc": "Anthropic API or your Amazon Bedrock. Keys are never shown to the workspace.",
+          "cta": "Models & data in your cloud →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "GOVERNANCE · SOFTWARE HOUSES AND VENDORS",
+          "title": "Settle scope before the project starts",
+          "summary": "Client documents are full of assumptions. Gaps appear mid-build and trigger scope disputes."
+        },
+        {
+          "slug": "delivery-reporting",
+          "kicker": "GOVERNANCE · CIOS AND HEADS OF IT",
+          "title": "Show leadership that delivery is improving",
+          "summary": "Leadership asks if AI improved delivery, but the data is scattered."
+        }
+      ]
+    },
+    "id": {
+      "category": "Tata kelola",
+      "status": {
+        "variant": "b-g",
+        "text": "Teruji pada pengujian Desember 2026"
+      },
+      "audience": "Untuk: Perusahaan teregulasi, procurement, dan auditor",
+      "title": "Jawab setiap pertanyaan auditor dengan catatan",
+      "photo": {
+        "base": "diskusi-tim",
+        "alt": "Tim berdiskusi di meja kerja sambil meninjau kode"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Keputusan, persetujuan plan, dan rilis tercatat",
+        "Rilis produksi hanya oleh team lead",
+        "Model bisa berjalan di cloud milik Anda"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "client-questions",
+          "title": "Setiap celah jadi pertanyaan lengkap dengan usulan jawaban",
+          "desc": "Jawaban tercatat sebagai keputusan bernomor yang diikuti agen.",
+          "cta": "Pertanyaan klien & keputusan →"
+        },
+        {
+          "featureSlug": "plan-approval",
+          "title": "Tidak ada kode sebelum tim menyetujui plan",
+          "desc": "Planner membaca semua repository dan menulis rencana teknis.",
+          "cta": "Plan dulu, tim menyetujui →"
+        },
+        {
+          "featureSlug": "traceability",
+          "title": "Telusuri setiap paragraf sampai rilis yang teruji",
+          "desc": "Requirement ke story, test case, tiket, dan staging. Angkanya jujur.",
+          "cta": "Trace paragraf sampai rilis →"
+        },
+        {
+          "featureSlug": "roles-and-audit",
+          "title": "Keputusan yang tepat sampai ke orang yang tepat",
+          "desc": "Setiap orang melihat dan memutuskan sesuai perannya.",
+          "cta": "Peran, notifikasi & audit →"
+        },
+        {
+          "featureSlug": "models-and-data",
+          "title": "Jalankan model di akun cloud Anda sendiri",
+          "desc": "Anthropic API atau Amazon Bedrock milik Anda. Kunci tidak pernah tampil.",
+          "cta": "Model & data di cloud Anda →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "TATA KELOLA · SOFTWARE HOUSE DAN VENDOR",
+          "title": "Sepakati scope sebelum proyek berjalan",
+          "summary": "Dokumen klien penuh asumsi. Celah muncul di tengah build dan memicu sengketa scope."
+        },
+        {
+          "slug": "delivery-reporting",
+          "kicker": "TATA KELOLA · CIO DAN KEPALA IT",
+          "title": "Tunjukkan ke pimpinan bahwa delivery membaik",
+          "summary": "Pimpinan bertanya apakah AI memperbaiki delivery, tapi datanya tersebar."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "clarify-requirements",
+    "category": "Governance",
+    "tested": true,
+    "enFile": "use-case-clarify-requirements.html",
+    "idFile": "use-case-vendor.html",
+    "en": {
+      "category": "Governance",
+      "status": {
+        "variant": "b-g",
+        "text": "Tested in December 2026"
+      },
+      "audience": "For: Software houses and vendors",
+      "title": "Settle scope before the project starts",
+      "photo": {
+        "base": "agen-workspace",
+        "alt": "An engineer monitoring an AI agent workflow on a laptop"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Client documents are full of assumptions. Gaps appear mid-build and trigger scope disputes.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "Gaps surface early, with suggested answers",
+        "Client answers become numbered decisions",
+        "Every paragraph traces to its release"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "requirements",
+          "title": "Find the gaps before anyone writes code",
+          "desc": "The Analyst agent reads your requirement and flags what is unclear.",
+          "cta": "Requirement analysis →"
+        },
+        {
+          "featureSlug": "client-questions",
+          "title": "Every gap becomes a question with a suggested answer",
+          "desc": "Answers are logged as numbered decisions that agents follow.",
+          "cta": "Client questions & decisions →"
+        },
+        {
+          "featureSlug": "backlog",
+          "title": "A ready-to-build backlog in minutes, not days",
+          "desc": "Stories per epic with Given/When/Then, test cases, repo and size.",
+          "cta": "Backlog & story drafts →"
+        },
+        {
+          "featureSlug": "traceability",
+          "title": "Trace every paragraph to a tested release",
+          "desc": "Requirement to story, test case, ticket and staging. Honest numbers included.",
+          "cta": "Paragraph-to-release trace →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        },
+        {
+          "slug": "delivery-reporting",
+          "kicker": "GOVERNANCE · CIOS AND HEADS OF IT",
+          "title": "Show leadership that delivery is improving",
+          "summary": "Leadership asks if AI improved delivery, but the data is scattered."
+        }
+      ]
+    },
+    "id": {
+      "category": "Tata kelola",
+      "status": {
+        "variant": "b-g",
+        "text": "Teruji pada pengujian Desember 2026"
+      },
+      "audience": "Untuk: Software house dan vendor",
+      "title": "Sepakati scope sebelum proyek berjalan",
+      "photo": {
+        "base": "agen-workspace",
+        "alt": "Engineer memantau alur kerja agen AI di laptop"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Dokumen klien penuh asumsi. Celah muncul di tengah build dan memicu sengketa scope.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Celah terungkap di awal, dengan usulan jawaban",
+        "Jawaban klien jadi keputusan bernomor",
+        "Setiap paragraf terlacak sampai rilis"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "requirements",
+          "title": "Temukan celah sebelum kode ditulis",
+          "desc": "Agen Analyst membaca requirement dan menandai bagian yang belum jelas.",
+          "cta": "Analisis requirement →"
+        },
+        {
+          "featureSlug": "client-questions",
+          "title": "Setiap celah jadi pertanyaan lengkap dengan usulan jawaban",
+          "desc": "Jawaban tercatat sebagai keputusan bernomor yang diikuti agen.",
+          "cta": "Pertanyaan klien & keputusan →"
+        },
+        {
+          "featureSlug": "backlog",
+          "title": "Backlog siap kerja dalam hitungan menit, bukan hari",
+          "desc": "Story per epic dengan Given/When/Then, test case, repo, dan ukuran.",
+          "cta": "Draft backlog & story →"
+        },
+        {
+          "featureSlug": "traceability",
+          "title": "Telusuri setiap paragraf sampai rilis yang teruji",
+          "desc": "Requirement ke story, test case, tiket, dan staging. Angkanya jujur.",
+          "cta": "Trace paragraf sampai rilis →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        },
+        {
+          "slug": "delivery-reporting",
+          "kicker": "TATA KELOLA · CIO DAN KEPALA IT",
+          "title": "Tunjukkan ke pimpinan bahwa delivery membaik",
+          "summary": "Pimpinan bertanya apakah AI memperbaiki delivery, tapi datanya tersebar."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "code-standards",
+    "category": "Quality",
+    "tested": false,
+    "enFile": "use-case-code-standards.html",
+    "idFile": "use-case-standar.html",
+    "en": {
+      "category": "Quality",
+      "status": {
+        "variant": "b-d",
+        "text": "Available in the product, not yet tested"
+      },
+      "audience": "For: Teams working with several vendors",
+      "title": "One code standard, enforced across every team",
+      "photo": {
+        "base": "agen-workspace",
+        "alt": "An engineer monitoring an AI agent workflow on a laptop"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Several teams or vendors work on one system, each with their own style.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "Standards written once as tested, approved skills",
+        "A checker enforces them on every pull request"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "skills",
+          "title": "Write your team's standards once. Agents follow them.",
+          "desc": "Versioned skills, tested and approved, loaded only when needed.",
+          "cta": "Skills: team standards →"
+        },
+        {
+          "featureSlug": "quality-gates",
+          "title": "Add the checks your team needs, project by project",
+          "desc": "Extra reviewers, CI auto-fix, security scans and error-to-ticket.",
+          "cta": "Add-on quality gates →"
+        },
+        {
+          "featureSlug": "agents",
+          "title": "Six agents. One team you can watch at work.",
+          "desc": "Each agent owns one stage. The live office shows who is doing what.",
+          "cta": "Six agents & live office →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "QUALITY · ENGINEERING LEADS",
+          "title": "Merge AI code with confidence",
+          "summary": "You want AI, but you will not merge code with unclear tests that is hard to review."
+        },
+        {
+          "slug": "knowledge-retention",
+          "kicker": "QUALITY · TEAMS WITH CHANGING MEMBERS",
+          "title": "Keep project knowledge when people move on",
+          "summary": "When a member or vendor leaves, context and past decisions leave too."
+        }
+      ]
+    },
+    "id": {
+      "category": "Kualitas",
+      "status": {
+        "variant": "b-d",
+        "text": "Tersedia di produk, belum diuji"
+      },
+      "audience": "Untuk: Tim dengan banyak vendor",
+      "title": "Satu standar kode, ditegakkan di semua tim",
+      "photo": {
+        "base": "agen-workspace",
+        "alt": "Engineer memantau alur kerja agen AI di laptop"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Beberapa tim atau vendor mengerjakan satu sistem dengan gaya berbeda.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Standar ditulis sekali sebagai skill yang diuji dan disetujui",
+        "Checker menegakkannya di setiap pull request"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "skills",
+          "title": "Tulis standar tim sekali. Agen mengikutinya.",
+          "desc": "Skill berversi, diuji dan disetujui, dimuat hanya saat dibutuhkan.",
+          "cta": "Skills: standar tim →"
+        },
+        {
+          "featureSlug": "quality-gates",
+          "title": "Tambah cek yang tim butuhkan, per proyek",
+          "desc": "Reviewer tambahan, auto-fix CI, pemindaian keamanan, dan error jadi tiket.",
+          "cta": "Quality gates tambahan →"
+        },
+        {
+          "featureSlug": "agents",
+          "title": "Enam agen. Satu tim yang bisa Anda lihat bekerja.",
+          "desc": "Tiap agen memegang satu tahap. Live office menunjukkan siapa mengerjakan apa.",
+          "cta": "Enam agen & live office →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "KUALITAS · ENGINEERING LEAD",
+          "title": "Merge kode AI dengan yakin",
+          "summary": "Ingin memakai AI, tapi ragu merge kode yang tesnya tidak jelas dan sulit di-review."
+        },
+        {
+          "slug": "knowledge-retention",
+          "kicker": "KUALITAS · TIM DENGAN PERGANTIAN ANGGOTA",
+          "title": "Pengetahuan proyek tetap ada saat orang berganti",
+          "summary": "Saat anggota atau vendor berganti, konteks dan keputusan lama ikut hilang."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "delivery-reporting",
+    "category": "Governance",
+    "tested": true,
+    "enFile": "use-case-delivery-reporting.html",
+    "idFile": "use-case-laporan.html",
+    "en": {
+      "category": "Governance",
+      "status": {
+        "variant": "b-g",
+        "text": "Tested in December 2026"
+      },
+      "audience": "For: CIOs and heads of IT",
+      "title": "Show leadership that delivery is improving",
+      "photo": {
+        "base": "rayakan-rilis",
+        "alt": "A team celebrating a success in the office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Leadership asks if AI improved delivery, but the data is scattered.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "Four DORA metrics per project, Low to Elite",
+        "Cost and requirement status in the same place"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "dora-metrics",
+          "title": "Delivery metrics your leadership understands",
+          "desc": "Four DORA metrics per project, each rated Low to Elite.",
+          "cta": "Delivery metrics (DORA) →"
+        },
+        {
+          "featureSlug": "cost-control",
+          "title": "AI spend you can see and cap, down to each ticket",
+          "desc": "Monthly budgets with a warning at 90% and a stop at 100%.",
+          "cta": "Cost control per ticket →"
+        },
+        {
+          "featureSlug": "traceability",
+          "title": "Trace every paragraph to a tested release",
+          "desc": "Requirement to story, test case, ticket and staging. Honest numbers included.",
+          "cta": "Paragraph-to-release trace →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "GOVERNANCE · SOFTWARE HOUSES AND VENDORS",
+          "title": "Settle scope before the project starts",
+          "summary": "Client documents are full of assumptions. Gaps appear mid-build and trigger scope disputes."
+        },
+        {
+          "slug": "audit-trail",
+          "kicker": "GOVERNANCE · REGULATED COMPANIES, PROCUREMENT AND AUDITORS",
+          "title": "Answer every auditor question with a record",
+          "summary": "Every system change must show who approved it, which requirement it serves and how it was tested."
+        }
+      ]
+    },
+    "id": {
+      "category": "Tata kelola",
+      "status": {
+        "variant": "b-g",
+        "text": "Teruji pada pengujian Desember 2026"
+      },
+      "audience": "Untuk: CIO dan kepala IT",
+      "title": "Tunjukkan ke pimpinan bahwa delivery membaik",
+      "photo": {
+        "base": "rayakan-rilis",
+        "alt": "Tim merayakan keberhasilan bersama di kantor"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Pimpinan bertanya apakah AI memperbaiki delivery, tapi datanya tersebar.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Empat metrik DORA per proyek, Low sampai Elite",
+        "Biaya dan status requirement di tempat yang sama"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "dora-metrics",
+          "title": "Metrik delivery yang dipahami pimpinan",
+          "desc": "Empat metrik DORA per proyek, dinilai Low sampai Elite.",
+          "cta": "Metrik delivery (DORA) →"
+        },
+        {
+          "featureSlug": "cost-control",
+          "title": "Biaya AI yang terlihat dan terkendali, sampai per tiket",
+          "desc": "Budget bulanan dengan peringatan di 90% dan berhenti di 100%.",
+          "cta": "Biaya per tiket →"
+        },
+        {
+          "featureSlug": "traceability",
+          "title": "Telusuri setiap paragraf sampai rilis yang teruji",
+          "desc": "Requirement ke story, test case, tiket, dan staging. Angkanya jujur.",
+          "cta": "Trace paragraf sampai rilis →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "clarify-requirements",
+          "kicker": "TATA KELOLA · SOFTWARE HOUSE DAN VENDOR",
+          "title": "Sepakati scope sebelum proyek berjalan",
+          "summary": "Dokumen klien penuh asumsi. Celah muncul di tengah build dan memicu sengketa scope."
+        },
+        {
+          "slug": "audit-trail",
+          "kicker": "TATA KELOLA · PERUSAHAAN TEREGULASI, PROCUREMENT, DAN AUDITOR",
+          "title": "Jawab setiap pertanyaan auditor dengan catatan",
+          "summary": "Setiap perubahan harus jelas: siapa yang menyetujui, requirement apa, dan diuji dengan apa."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "errors-to-tickets",
+    "category": "Speed",
+    "tested": false,
+    "enFile": "use-case-errors-to-tickets.html",
+    "idFile": "use-case-sentry.html",
+    "en": {
+      "category": "Speed",
+      "status": {
+        "variant": "b-d",
+        "text": "Available in the product, not yet tested"
+      },
+      "audience": "For: Application operations teams",
+      "title": "Turn new errors into fix tickets automatically",
+      "photo": {
+        "base": "foto-tim",
+        "alt": "Group photo of a whole team in the office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "New errors pile up in monitoring until someone reports them.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "New Sentry errors open tickets, capped per hour",
+        "Fixes go through plan and review like any ticket",
+        "Time to restore is measured"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "tickets",
+          "title": "Every request lands in one place",
+          "desc": "From a requirement, by hand, or automatically from your tools.",
+          "cta": "Three ways to create tickets →"
+        },
+        {
+          "featureSlug": "quality-gates",
+          "title": "Add the checks your team needs, project by project",
+          "desc": "Extra reviewers, CI auto-fix, security scans and error-to-ticket.",
+          "cta": "Add-on quality gates →"
+        },
+        {
+          "featureSlug": "plan-approval",
+          "title": "No code until your team approves the plan",
+          "desc": "The Planner reads every repository and writes a technical plan.",
+          "cta": "Plan first, team approves →"
+        },
+        {
+          "featureSlug": "dora-metrics",
+          "title": "Delivery metrics your leadership understands",
+          "desc": "Four DORA metrics per project, each rated Low to Elite.",
+          "cta": "Delivery metrics (DORA) →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "SPEED · BUSINESS UNITS AND PRODUCT TEAMS",
+          "title": "Go from document to a working app, backend and frontend",
+          "summary": "You need a new app but have no time to set up repos, CI and structure from scratch."
+        },
+        {
+          "slug": "fix-red-ci",
+          "kicker": "SPEED · ENGINEERING LEADS",
+          "title": "Fix red CI without waiting for a developer",
+          "summary": "Builds fail on small things like lint or a test tweak, and block the release."
+        }
+      ]
+    },
+    "id": {
+      "category": "Kecepatan",
+      "status": {
+        "variant": "b-d",
+        "text": "Tersedia di produk, belum diuji"
+      },
+      "audience": "Untuk: Tim operasional aplikasi",
+      "title": "Ubah error baru jadi tiket perbaikan otomatis",
+      "photo": {
+        "base": "foto-tim",
+        "alt": "Foto bersama satu tim di kantor"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Error baru menumpuk di monitoring sampai ada yang melapor.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Error baru dari Sentry membuka tiket, dibatasi per jam",
+        "Perbaikan lewat plan dan review seperti tiket lain",
+        "Time to restore ikut terukur"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "tickets",
+          "title": "Semua permintaan masuk ke satu tempat",
+          "desc": "Dari requirement, manual, atau otomatis dari tool Anda.",
+          "cta": "Tiga jalan membuat tiket →"
+        },
+        {
+          "featureSlug": "quality-gates",
+          "title": "Tambah cek yang tim butuhkan, per proyek",
+          "desc": "Reviewer tambahan, auto-fix CI, pemindaian keamanan, dan error jadi tiket.",
+          "cta": "Quality gates tambahan →"
+        },
+        {
+          "featureSlug": "plan-approval",
+          "title": "Tidak ada kode sebelum tim menyetujui plan",
+          "desc": "Planner membaca semua repository dan menulis rencana teknis.",
+          "cta": "Plan dulu, tim menyetujui →"
+        },
+        {
+          "featureSlug": "dora-metrics",
+          "title": "Metrik delivery yang dipahami pimpinan",
+          "desc": "Empat metrik DORA per proyek, dinilai Low sampai Elite.",
+          "cta": "Metrik delivery (DORA) →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "KECEPATAN · UNIT BISNIS DAN TIM PRODUK",
+          "title": "Dari dokumen ke aplikasi jadi, backend dan frontend",
+          "summary": "Butuh aplikasi baru tapi tidak sempat menyiapkan repo, CI, dan struktur dari awal."
+        },
+        {
+          "slug": "fix-red-ci",
+          "kicker": "KECEPATAN · ENGINEERING LEAD",
+          "title": "Perbaiki CI merah tanpa menunggu developer",
+          "summary": "Build gagal karena hal kecil seperti lint atau tes, lalu menahan rilis."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fix-red-ci",
+    "category": "Speed",
+    "tested": false,
+    "enFile": "use-case-fix-red-ci.html",
+    "idFile": "use-case-ci.html",
+    "en": {
+      "category": "Speed",
+      "status": {
+        "variant": "b-d",
+        "text": "Available in the product, not yet tested"
+      },
+      "audience": "For: Engineering leads",
+      "title": "Fix red CI without waiting for a developer",
+      "photo": {
+        "base": "ruang-kerja",
+        "alt": "An open, bright team workspace"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Builds fail on small things like lint or a test tweak, and block the release.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "The Fixer repairs red CI within admin-set attempts",
+        "Auto-fix results are reported to the team"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "quality-gates",
+          "title": "Add the checks your team needs, project by project",
+          "desc": "Extra reviewers, CI auto-fix, security scans and error-to-ticket.",
+          "cta": "Add-on quality gates →"
+        },
+        {
+          "featureSlug": "review-and-release",
+          "title": "Ready-to-review pull requests. One click to staging.",
+          "desc": "CI and the Reviewer agent check every PR. Your team decides when it ships.",
+          "cta": "AI review, CI, staging release →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "SPEED · BUSINESS UNITS AND PRODUCT TEAMS",
+          "title": "Go from document to a working app, backend and frontend",
+          "summary": "You need a new app but have no time to set up repos, CI and structure from scratch."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "SPEED · APPLICATION OPERATIONS TEAMS",
+          "title": "Turn new errors into fix tickets automatically",
+          "summary": "New errors pile up in monitoring until someone reports them."
+        }
+      ]
+    },
+    "id": {
+      "category": "Kecepatan",
+      "status": {
+        "variant": "b-d",
+        "text": "Tersedia di produk, belum diuji"
+      },
+      "audience": "Untuk: Engineering lead",
+      "title": "Perbaiki CI merah tanpa menunggu developer",
+      "photo": {
+        "base": "ruang-kerja",
+        "alt": "Suasana ruang kerja tim yang terbuka"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Build gagal karena hal kecil seperti lint atau tes, lalu menahan rilis.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Fixer memperbaiki CI merah dalam batas percobaan",
+        "Hasil auto-fix dilaporkan ke tim"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "quality-gates",
+          "title": "Tambah cek yang tim butuhkan, per proyek",
+          "desc": "Reviewer tambahan, auto-fix CI, pemindaian keamanan, dan error jadi tiket.",
+          "cta": "Quality gates tambahan →"
+        },
+        {
+          "featureSlug": "review-and-release",
+          "title": "Pull request siap review. Satu klik ke staging.",
+          "desc": "CI dan agen Reviewer memeriksa setiap PR. Tim memutuskan kapan rilis.",
+          "cta": "Review AI, CI, rilis staging →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "KECEPATAN · UNIT BISNIS DAN TIM PRODUK",
+          "title": "Dari dokumen ke aplikasi jadi, backend dan frontend",
+          "summary": "Butuh aplikasi baru tapi tidak sempat menyiapkan repo, CI, dan struktur dari awal."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "KECEPATAN · TIM OPERASIONAL APLIKASI",
+          "title": "Ubah error baru jadi tiket perbaikan otomatis",
+          "summary": "Error baru menumpuk di monitoring sampai ada yang melapor."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "knowledge-retention",
+    "category": "Quality",
+    "tested": true,
+    "enFile": "use-case-knowledge-retention.html",
+    "idFile": "use-case-onboarding.html",
+    "en": {
+      "category": "Quality",
+      "status": {
+        "variant": "b-g",
+        "text": "Tested in December 2026"
+      },
+      "audience": "For: Teams with changing members",
+      "title": "Keep project knowledge when people move on",
+      "photo": {
+        "base": "kantor-kolaborasi",
+        "alt": "A team working in an open-plan office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "When a member or vendor leaves, context and past decisions leave too.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "Living docs, decisions and glossary stay with the project",
+        "Review lessons are reused on every new ticket"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "project-knowledge",
+          "title": "Agents know your project before they read the code",
+          "desc": "Requirements, decisions, docs and terms, loaded at the start of every ticket.",
+          "cta": "Project knowledge →"
+        },
+        {
+          "featureSlug": "project-memory",
+          "title": "Correct an agent once. It remembers.",
+          "desc": "Reviews, revision requests and rejections become lessons. Everything links in one map.",
+          "cta": "Project memory & context graph →"
+        },
+        {
+          "featureSlug": "client-questions",
+          "title": "Every gap becomes a question with a suggested answer",
+          "desc": "Answers are logged as numbered decisions that agents follow.",
+          "cta": "Client questions & decisions →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "QUALITY · ENGINEERING LEADS",
+          "title": "Merge AI code with confidence",
+          "summary": "You want AI, but you will not merge code with unclear tests that is hard to review."
+        },
+        {
+          "slug": "code-standards",
+          "kicker": "QUALITY · TEAMS WORKING WITH SEVERAL VENDORS",
+          "title": "One code standard, enforced across every team",
+          "summary": "Several teams or vendors work on one system, each with their own style."
+        }
+      ]
+    },
+    "id": {
+      "category": "Kualitas",
+      "status": {
+        "variant": "b-g",
+        "text": "Teruji pada pengujian Desember 2026"
+      },
+      "audience": "Untuk: Tim dengan pergantian anggota",
+      "title": "Pengetahuan proyek tetap ada saat orang berganti",
+      "photo": {
+        "base": "kantor-kolaborasi",
+        "alt": "Tim bekerja dan berdiskusi di ruang kerja terbuka"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Saat anggota atau vendor berganti, konteks dan keputusan lama ikut hilang.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Living docs, keputusan, dan glossary tetap di proyek",
+        "Pelajaran dari review dipakai di tiap tiket baru"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "project-knowledge",
+          "title": "Agen paham proyek sebelum membaca kode",
+          "desc": "Requirement, keputusan, dokumen, dan istilah dimuat di awal tiap tiket.",
+          "cta": "Project knowledge →"
+        },
+        {
+          "featureSlug": "project-memory",
+          "title": "Koreksi agen sekali. Ia akan ingat.",
+          "desc": "Review, permintaan revisi, dan penolakan jadi pelajaran. Semua terhubung dalam satu peta.",
+          "cta": "Project memory & context graph →"
+        },
+        {
+          "featureSlug": "client-questions",
+          "title": "Setiap celah jadi pertanyaan lengkap dengan usulan jawaban",
+          "desc": "Jawaban tercatat sebagai keputusan bernomor yang diikuti agen.",
+          "cta": "Pertanyaan klien & keputusan →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "ai-code-quality",
+          "kicker": "KUALITAS · ENGINEERING LEAD",
+          "title": "Merge kode AI dengan yakin",
+          "summary": "Ingin memakai AI, tapi ragu merge kode yang tesnya tidak jelas dan sulit di-review."
+        },
+        {
+          "slug": "code-standards",
+          "kicker": "KUALITAS · TIM DENGAN BANYAK VENDOR",
+          "title": "Satu standar kode, ditegakkan di semua tim",
+          "summary": "Beberapa tim atau vendor mengerjakan satu sistem dengan gaya berbeda."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "new-internal-app",
+    "category": "Speed",
+    "tested": true,
+    "enFile": "use-case-new-internal-app.html",
+    "idFile": "use-case-mvp.html",
+    "en": {
+      "category": "Speed",
+      "status": {
+        "variant": "b-g",
+        "text": "Tested in December 2026"
+      },
+      "audience": "For: Business units and product teams",
+      "title": "Go from document to a working app, backend and frontend",
+      "photo": {
+        "base": "ruang-kerja",
+        "alt": "An open, bright team workspace"
+      },
+      "problemLabel": "The problem",
+      "problemText": "You need a new app but have no time to set up repos, CI and structure from scratch.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "Repos start from a golden path with tests, CI and Dockerfile",
+        "Requirements become stories, built through to staging",
+        "Tested: three apps built this way"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "multi-repo",
+          "title": "Backend and frontend in one plan, released in order",
+          "desc": "One plan reads every repo. New repos start from a ready template.",
+          "cta": "Multi-repo & golden path →"
+        },
+        {
+          "featureSlug": "requirements",
+          "title": "Find the gaps before anyone writes code",
+          "desc": "The Analyst agent reads your requirement and flags what is unclear.",
+          "cta": "Requirement analysis →"
+        },
+        {
+          "featureSlug": "backlog",
+          "title": "A ready-to-build backlog in minutes, not days",
+          "desc": "Stories per epic with Given/When/Then, test cases, repo and size.",
+          "cta": "Backlog & story drafts →"
+        },
+        {
+          "featureSlug": "test-first-build",
+          "title": "Tests fail first. Then code makes them pass.",
+          "desc": "The Builder must prove RED to GREEN on every ticket.",
+          "cta": "Test-first build →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "SPEED · APPLICATION OPERATIONS TEAMS",
+          "title": "Turn new errors into fix tickets automatically",
+          "summary": "New errors pile up in monitoring until someone reports them."
+        },
+        {
+          "slug": "fix-red-ci",
+          "kicker": "SPEED · ENGINEERING LEADS",
+          "title": "Fix red CI without waiting for a developer",
+          "summary": "Builds fail on small things like lint or a test tweak, and block the release."
+        }
+      ]
+    },
+    "id": {
+      "category": "Kecepatan",
+      "status": {
+        "variant": "b-g",
+        "text": "Teruji pada pengujian Desember 2026"
+      },
+      "audience": "Untuk: Unit bisnis dan tim produk",
+      "title": "Dari dokumen ke aplikasi jadi, backend dan frontend",
+      "photo": {
+        "base": "ruang-kerja",
+        "alt": "Suasana ruang kerja tim yang terbuka"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Butuh aplikasi baru tapi tidak sempat menyiapkan repo, CI, dan struktur dari awal.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Repo mulai dari golden path dengan tes, CI, dan Dockerfile",
+        "Requirement jadi story, dikerjakan sampai staging",
+        "Teruji: tiga aplikasi dibangun dengan cara ini"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "multi-repo",
+          "title": "Backend dan frontend dalam satu plan, dirilis berurutan",
+          "desc": "Satu plan membaca semua repo. Repo baru mulai dari template siap pakai.",
+          "cta": "Multi-repo & golden path →"
+        },
+        {
+          "featureSlug": "requirements",
+          "title": "Temukan celah sebelum kode ditulis",
+          "desc": "Agen Analyst membaca requirement dan menandai bagian yang belum jelas.",
+          "cta": "Analisis requirement →"
+        },
+        {
+          "featureSlug": "backlog",
+          "title": "Backlog siap kerja dalam hitungan menit, bukan hari",
+          "desc": "Story per epic dengan Given/When/Then, test case, repo, dan ukuran.",
+          "cta": "Draft backlog & story →"
+        },
+        {
+          "featureSlug": "test-first-build",
+          "title": "Tes gagal dulu. Baru kode membuatnya lulus.",
+          "desc": "Builder wajib membuktikan RED ke GREEN di setiap tiket.",
+          "cta": "Build dengan tes dulu →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "KECEPATAN · TIM OPERASIONAL APLIKASI",
+          "title": "Ubah error baru jadi tiket perbaikan otomatis",
+          "summary": "Error baru menumpuk di monitoring sampai ada yang melapor."
+        },
+        {
+          "slug": "fix-red-ci",
+          "kicker": "KECEPATAN · ENGINEERING LEAD",
+          "title": "Perbaiki CI merah tanpa menunggu developer",
+          "summary": "Build gagal karena hal kecil seperti lint atau tes, lalu menahan rilis."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "no-tracker",
+    "category": "Speed",
+    "tested": true,
+    "enFile": "use-case-no-tracker.html",
+    "idFile": "use-case-tanpa-tracker.html",
+    "en": {
+      "category": "Speed",
+      "status": {
+        "variant": "b-g",
+        "text": "Tested in December 2026"
+      },
+      "audience": "For: Small teams",
+      "title": "Start today, even without a tracker",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Engineers discussing software architecture in a meeting room"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Your team has no tidy tracker, or does not want another tool.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "Stories go straight to NawaWork's built-in backlog",
+        "Connect Linear any time"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "backlog",
+          "title": "A ready-to-build backlog in minutes, not days",
+          "desc": "Stories per epic with Given/When/Then, test cases, repo and size.",
+          "cta": "Backlog & story drafts →"
+        },
+        {
+          "featureSlug": "tickets",
+          "title": "Every request lands in one place",
+          "desc": "From a requirement, by hand, or automatically from your tools.",
+          "cta": "Three ways to create tickets →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "SPEED · INTERNAL IT TEAMS",
+          "title": "Clear the small requests your team never gets to",
+          "summary": "Small asks like a new endpoint or a report change keep slipping behind big projects."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "SPEED · BUSINESS UNITS AND PRODUCT TEAMS",
+          "title": "Go from document to a working app, backend and frontend",
+          "summary": "You need a new app but have no time to set up repos, CI and structure from scratch."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "SPEED · APPLICATION OPERATIONS TEAMS",
+          "title": "Turn new errors into fix tickets automatically",
+          "summary": "New errors pile up in monitoring until someone reports them."
+        }
+      ]
+    },
+    "id": {
+      "category": "Kecepatan",
+      "status": {
+        "variant": "b-g",
+        "text": "Teruji pada pengujian Desember 2026"
+      },
+      "audience": "Untuk: Tim kecil",
+      "title": "Mulai hari ini, bahkan tanpa tracker",
+      "photo": {
+        "base": "tim-arsitektur",
+        "alt": "Tim engineer mendiskusikan arsitektur perangkat lunak di ruang rapat"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Tim belum punya tracker yang rapi, atau tidak ingin menambah tool.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Story langsung masuk backlog bawaan NawaWork",
+        "Hubungkan Linear kapan saja"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "backlog",
+          "title": "Backlog siap kerja dalam hitungan menit, bukan hari",
+          "desc": "Story per epic dengan Given/When/Then, test case, repo, dan ukuran.",
+          "cta": "Draft backlog & story →"
+        },
+        {
+          "featureSlug": "tickets",
+          "title": "Semua permintaan masuk ke satu tempat",
+          "desc": "Dari requirement, manual, atau otomatis dari tool Anda.",
+          "cta": "Tiga jalan membuat tiket →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "small-feature-backlog",
+          "kicker": "KECEPATAN · TIM IT INTERNAL",
+          "title": "Selesaikan permintaan kecil yang selalu tertunda",
+          "summary": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar."
+        },
+        {
+          "slug": "new-internal-app",
+          "kicker": "KECEPATAN · UNIT BISNIS DAN TIM PRODUK",
+          "title": "Dari dokumen ke aplikasi jadi, backend dan frontend",
+          "summary": "Butuh aplikasi baru tapi tidak sempat menyiapkan repo, CI, dan struktur dari awal."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "KECEPATAN · TIM OPERASIONAL APLIKASI",
+          "title": "Ubah error baru jadi tiket perbaikan otomatis",
+          "summary": "Error baru menumpuk di monitoring sampai ada yang melapor."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "small-feature-backlog",
+    "category": "Speed",
+    "tested": true,
+    "enFile": "use-case-small-feature-backlog.html",
+    "idFile": "use-case-backlog.html",
+    "en": {
+      "category": "Speed",
+      "status": {
+        "variant": "b-g",
+        "text": "Tested in December 2026"
+      },
+      "audience": "For: Internal IT teams",
+      "title": "Clear the small requests your team never gets to",
+      "photo": {
+        "base": "foto-tim",
+        "alt": "Group photo of a whole team in the office"
+      },
+      "problemLabel": "The problem",
+      "problemText": "Small asks like a new endpoint or a report change keep slipping behind big projects.",
+      "outcomeLabel": "What you get",
+      "outcomePoints": [
+        "Routine tickets go from plan to staging on Autopilot",
+        "Your team keeps production releases",
+        "Tested: a simple endpoint in ~5 minutes for $0.42"
+      ],
+      "stepsHeading": "How NawaWork solves it",
+      "steps": [
+        {
+          "featureSlug": "tickets",
+          "title": "Every request lands in one place",
+          "desc": "From a requirement, by hand, or automatically from your tools.",
+          "cta": "Three ways to create tickets →"
+        },
+        {
+          "featureSlug": "plan-approval",
+          "title": "No code until your team approves the plan",
+          "desc": "The Planner reads every repository and writes a technical plan.",
+          "cta": "Plan first, team approves →"
+        },
+        {
+          "featureSlug": "test-first-build",
+          "title": "Tests fail first. Then code makes them pass.",
+          "desc": "The Builder must prove RED to GREEN on every ticket.",
+          "cta": "Test-first build →"
+        },
+        {
+          "featureSlug": "review-and-release",
+          "title": "Ready-to-review pull requests. One click to staging.",
+          "desc": "CI and the Reviewer agent check every PR. Your team decides when it ships.",
+          "cta": "AI review, CI, staging release →"
+        },
+        {
+          "featureSlug": "autopilot",
+          "title": "Routine tickets run themselves. Production stays yours.",
+          "desc": "Autopilot approves plans and releases to staging when CI is green.",
+          "cta": "Autopilot & release modes →"
+        }
+      ],
+      "relatedHeading": "Other use cases",
+      "relatedUseCases": [
+        {
+          "slug": "new-internal-app",
+          "kicker": "SPEED · BUSINESS UNITS AND PRODUCT TEAMS",
+          "title": "Go from document to a working app, backend and frontend",
+          "summary": "You need a new app but have no time to set up repos, CI and structure from scratch."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "SPEED · APPLICATION OPERATIONS TEAMS",
+          "title": "Turn new errors into fix tickets automatically",
+          "summary": "New errors pile up in monitoring until someone reports them."
+        },
+        {
+          "slug": "fix-red-ci",
+          "kicker": "SPEED · ENGINEERING LEADS",
+          "title": "Fix red CI without waiting for a developer",
+          "summary": "Builds fail on small things like lint or a test tweak, and block the release."
+        }
+      ]
+    },
+    "id": {
+      "category": "Kecepatan",
+      "status": {
+        "variant": "b-g",
+        "text": "Teruji pada pengujian Desember 2026"
+      },
+      "audience": "Untuk: Tim IT internal",
+      "title": "Selesaikan permintaan kecil yang selalu tertunda",
+      "photo": {
+        "base": "foto-tim",
+        "alt": "Foto bersama satu tim di kantor"
+      },
+      "problemLabel": "Masalahnya",
+      "problemText": "Permintaan kecil seperti endpoint baru atau perubahan laporan terus kalah oleh proyek besar.",
+      "outcomeLabel": "Yang Anda dapat",
+      "outcomePoints": [
+        "Tiket rutin jalan dari plan ke staging dengan Autopilot",
+        "Tim tetap memegang rilis produksi",
+        "Teruji: endpoint sederhana ~5 menit, biaya $0,42"
+      ],
+      "stepsHeading": "Cara NawaWork menyelesaikannya",
+      "steps": [
+        {
+          "featureSlug": "tickets",
+          "title": "Semua permintaan masuk ke satu tempat",
+          "desc": "Dari requirement, manual, atau otomatis dari tool Anda.",
+          "cta": "Tiga jalan membuat tiket →"
+        },
+        {
+          "featureSlug": "plan-approval",
+          "title": "Tidak ada kode sebelum tim menyetujui plan",
+          "desc": "Planner membaca semua repository dan menulis rencana teknis.",
+          "cta": "Plan dulu, tim menyetujui →"
+        },
+        {
+          "featureSlug": "test-first-build",
+          "title": "Tes gagal dulu. Baru kode membuatnya lulus.",
+          "desc": "Builder wajib membuktikan RED ke GREEN di setiap tiket.",
+          "cta": "Build dengan tes dulu →"
+        },
+        {
+          "featureSlug": "review-and-release",
+          "title": "Pull request siap review. Satu klik ke staging.",
+          "desc": "CI dan agen Reviewer memeriksa setiap PR. Tim memutuskan kapan rilis.",
+          "cta": "Review AI, CI, rilis staging →"
+        },
+        {
+          "featureSlug": "autopilot",
+          "title": "Tiket rutin jalan sendiri. Produksi tetap milik Anda.",
+          "desc": "Autopilot menyetujui plan dan merilis ke staging saat CI hijau.",
+          "cta": "Autopilot & mode rilis →"
+        }
+      ],
+      "relatedHeading": "Use case lain",
+      "relatedUseCases": [
+        {
+          "slug": "new-internal-app",
+          "kicker": "KECEPATAN · UNIT BISNIS DAN TIM PRODUK",
+          "title": "Dari dokumen ke aplikasi jadi, backend dan frontend",
+          "summary": "Butuh aplikasi baru tapi tidak sempat menyiapkan repo, CI, dan struktur dari awal."
+        },
+        {
+          "slug": "errors-to-tickets",
+          "kicker": "KECEPATAN · TIM OPERASIONAL APLIKASI",
+          "title": "Ubah error baru jadi tiket perbaikan otomatis",
+          "summary": "Error baru menumpuk di monitoring sampai ada yang melapor."
+        },
+        {
+          "slug": "fix-red-ci",
+          "kicker": "KECEPATAN · ENGINEERING LEAD",
+          "title": "Perbaiki CI merah tanpa menunggu developer",
+          "summary": "Build gagal karena hal kecil seperti lint atau tes, lalu menahan rilis."
+        }
+      ]
+    }
+  }
+]

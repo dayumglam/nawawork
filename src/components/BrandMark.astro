@@ -1,0 +1,69 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+  color?: string;
+}
+
+const {
+  size = 24,
+  class: className = '',
+  color = 'currentColor',
+} = Astro.props;
+
+// 7-fold chiral double-ring oval swarm matching Sample 1 geometry
+const count = 7;
+const cx = 50;
+const cy = 50;
+
+const outerOvals = Array.from({ length: count }, (_, k) => {
+  const base = -90 + k * (360 / count);
+  const theta = ((base + 14) * Math.PI) / 180;
+  const r = 34;
+  const x = Number((cx + r * Math.cos(theta)).toFixed(2));
+  const y = Number((cy + r * Math.sin(theta)).toFixed(2));
+  const rot = Number((base + 14 + 94).toFixed(1));
+  return { x, y, rot, rx: 8.6, ry: 5.5 };
+});
+
+const innerOvals = Array.from({ length: count }, (_, k) => {
+  const base = -90 + k * (360 / count);
+  const theta = ((base - 11) * Math.PI) / 180;
+  const r = 21.5;
+  const x = Number((cx + r * Math.cos(theta)).toFixed(2));
+  const y = Number((cy + r * Math.sin(theta)).toFixed(2));
+  const rot = Number((base - 11 + 62).toFixed(1));
+  return { x, y, rot, rx: 8.2, ry: 5.8 };
+});
+---
+
+<svg
+  viewBox="0 0 100 100"
+  width={size}
+  height={size}
+  fill="none"
+  class={`nw-brand-mark ${className}`.trim()}
+  aria-hidden="true"
+>
+  {outerOvals.map((o) => (
+    <ellipse
+      cx={o.x}
+      cy={o.y}
+      rx={o.rx}
+      ry={o.ry}
+      transform={`rotate(${o.rot} ${o.x} ${o.y})`}
+      fill={color}
+    />
+  ))}
+  {innerOvals.map((o) => (
+    <ellipse
+      cx={o.x}
+      cy={o.y}
+      rx={o.rx}
+      ry={o.ry}
+      transform={`rotate(${o.rot} ${o.x} ${o.y})`}
+      fill={color}
+      fill-opacity="0.92"
+    />
+  ))}
+</svg>

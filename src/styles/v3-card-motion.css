@@ -1,0 +1,204 @@
+/* ======================== UNIFIED CARD MOTION SYSTEM ======================== */
+/* Scroll-reveal poised state (only when JS is active, fail-safe visible otherwise) */
+html.v3-motion-ready .v3-cobalt-card,
+html.v3-motion-ready .v3-agents-orbit-wrap,
+html.v3-motion-ready .v3-agent-step,
+html.v3-motion-ready .v3-alur-art-img,
+html.v3-motion-ready .v3-faq-cta-frame {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+}
+
+html.v3-motion-ready .v3-cobalt-card.is-in,
+html.v3-motion-ready .v3-agents-orbit-wrap.is-in,
+html.v3-motion-ready .v3-agent-step.is-in,
+html.v3-motion-ready .v3-alur-art-img.is-in,
+html.v3-motion-ready .v3-faq-cta-frame.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 560ms var(--v3-ease-out),
+    transform 560ms var(--v3-ease-out),
+    border-color 220ms ease;
+}
+
+/* After entrance completes, keep interactive hover transitions snappy (0ms delay) */
+html.v3-motion-ready .v3-cobalt-card.is-settled,
+html.v3-motion-ready .v3-agents-orbit-wrap.is-settled,
+html.v3-motion-ready .v3-faq-cta-frame.is-settled {
+  transition:
+    transform 240ms var(--v3-ease-out),
+    border-color 220ms ease;
+}
+
+/* Skip generic sheen overlay where dedicated live UI animations run */
+#shift .v3-cobalt-art-wrap::after,
+#perbandingan .v3-cobalt-art-wrap::after,
+#agen .v3-agents-orbit-wrap::after {
+  display: none;
+}
+
+/* Ambient diagonal glass sheen sweeping slowly across remaining bento & orbit artwork */
+.v3-cobalt-art-wrap {
+  position: relative;
+}
+
+.v3-cobalt-art-wrap::after,
+.v3-agents-orbit-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(147, 197, 253, 0.05) 32%,
+    rgba(224, 242, 254, 0.14) 50%,
+    rgba(56, 189, 248, 0.06) 68%,
+    transparent 100%
+  );
+  transform: translate3d(-40%, 0, 0) skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+  animation: v3-art-sheen 8.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Organic staggered sheen offsets so neighbouring cards never flash together */
+.v3-bento-stack .v3-bento-row-2:nth-of-type(1) .v3-cobalt-card:nth-of-type(1) .v3-cobalt-art-wrap::after {
+  animation-delay: 0.4s;
+  animation-duration: 7.8s;
+}
+.v3-bento-stack .v3-bento-row-2:nth-of-type(1) .v3-cobalt-card:nth-of-type(2) .v3-cobalt-art-wrap::after {
+  animation-delay: 2.3s;
+  animation-duration: 8.6s;
+}
+.v3-bento-stack .v3-bento-row-2:nth-of-type(2) .v3-cobalt-card:nth-of-type(1) .v3-cobalt-art-wrap::after {
+  animation-delay: 4.1s;
+  animation-duration: 8.2s;
+}
+.v3-bento-stack .v3-bento-row-2:nth-of-type(2) .v3-cobalt-card:nth-of-type(2) .v3-cobalt-art-wrap::after {
+  animation-delay: 6.0s;
+  animation-duration: 9.0s;
+}
+
+.v3-agents-orbit-wrap {
+  position: relative;
+}
+
+.v3-agents-orbit-wrap::after {
+  width: 28%;
+  animation-delay: 1.2s;
+  animation-duration: 9.4s;
+}
+
+/* Pointer-tracking cobalt spotlight overlay on cards */
+.v3-cobalt-card::before,
+.v3-faq-cta-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(96, 165, 250, 0.14),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.v3-cobalt-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.v3-faq-cta-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.v3-cobalt-card .v3-step-badge {
+  z-index: 4;
+}
+
+/* Calm ambient vertical float for Section 4 illustration cards once revealed */
+html.v3-motion-ready .v3-alur-art-img.is-settled {
+  animation: v3-alur-float 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+#alur .v3-alur-row:nth-of-type(2) .v3-alur-art-img.is-settled { animation-delay: -1.6s; animation-duration: 7.8s; }
+#alur .v3-alur-row:nth-of-type(3) .v3-alur-art-img.is-settled { animation-delay: -3.2s; animation-duration: 6.9s; }
+#alur .v3-alur-row:nth-of-type(4) .v3-alur-art-img.is-settled { animation-delay: -0.9s; animation-duration: 8.1s; }
+#alur .v3-alur-row:nth-of-type(5) .v3-alur-art-img.is-settled { animation-delay: -2.5s; animation-duration: 7.4s; }
+
+/* Subtle image scale & lift only on true hover-capable pointers */
+.v3-cobalt-art-wrap img,
+.v3-agents-orbit-img {
+  transition: transform 420ms var(--v3-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v3-cobalt-card:hover::before,
+  .v3-faq-cta-frame:hover::before {
+    opacity: 1;
+  }
+  html.v3-motion-ready .v3-cobalt-card.is-settled:hover,
+  .v3-cobalt-card:hover {
+    border-color: rgba(96, 165, 250, 0.38);
+    transform: translate3d(0, -3px, 0);
+  }
+  .v3-cobalt-card:hover .v3-cobalt-art-wrap img {
+    transform: scale(1.028);
+  }
+  html.v3-motion-ready .v3-agents-orbit-wrap.is-settled:hover,
+  .v3-agents-orbit-wrap:hover {
+    border-color: rgba(96, 165, 250, 0.38);
+    transform: translate3d(0, -2px, 0);
+  }
+  .v3-agents-orbit-wrap:hover .v3-agents-orbit-img {
+    transform: scale(1.018);
+  }
+  html.v3-motion-ready .v3-faq-cta-frame.is-settled:hover,
+  .v3-faq-cta-frame:hover {
+    border-color: rgba(96, 165, 250, 0.5);
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* ======================== KEYFRAMES (GPU ONLY) ======================== */
+@keyframes v3-art-sheen {
+  0% { transform: translate3d(-40%, 0, 0) skewX(-18deg); }
+  28%, 100% { transform: translate3d(420%, 0, 0) skewX(-18deg); }
+}
+
+@keyframes v3-alur-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+/* ======================== REDUCED MOTION ======================== */
+@media (prefers-reduced-motion: reduce) {
+  html.v3-motion-ready .v3-cobalt-card,
+  html.v3-motion-ready .v3-agents-orbit-wrap,
+  html.v3-motion-ready .v3-agent-step,
+  html.v3-motion-ready .v3-alur-art-img,
+  html.v3-motion-ready .v3-faq-cta-frame {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .v3-cobalt-art-wrap::after,
+  .v3-agents-orbit-wrap::after,
+  .v3-alur-art-img.is-settled {
+    animation: none !important;
+  }
+  .v3-cobalt-card::before,
+  .v3-faq-cta-frame::before {
+    display: none;
+  }
+}

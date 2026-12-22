@@ -1,0 +1,135 @@
+---
+interface AlurRow {
+  id?: string;
+  flipped: boolean;
+  eyebrow: string;
+  titleLines: [string, string];
+  body: string;
+  bullets: string[];
+  cta: string;
+  ctaHref: string;
+  halftone: string;
+  artImg: string;
+  artAlt: string;
+}
+
+const rows: AlurRow[] = [
+  {
+    flipped: false,
+    eyebrow: 'Inside NawaWork · Traceability',
+    titleLines: ['See it. Trace it.', 'Trust every agent run.'],
+    body: 'Each run traces straight from client documents to scoped stories, isolated sandbox builds, and verified test runner metrics.',
+    bullets: [
+      '10 sections parsed into 13 scoped stories',
+      '50 Given/When/Then test cases generated upfront',
+      'Every paragraph traced straight to staging release',
+    ],
+    cta: 'Inspect workflow',
+    ctaHref: '#alur-plan',
+    halftone: '/images/v3/alur-halftone-top.png',
+    artImg: '/images/v3/latest/6187-6771.png',
+    artAlt: 'Agent trace illustration connecting parsed docs to verification, task list, and retry nodes',
+  },
+  {
+    id: 'alur-plan',
+    flipped: true,
+    eyebrow: 'Plan & Build',
+    titleLines: ['Approve the plan before', 'tests write the code'],
+    body: 'Agents map target files, test plans, and risks for sign-off before editing code, then run RED → GREEN builds in a sandbox.',
+    bullets: [
+      'No code edits until file map, tests & risks appear',
+      'Revise plan up to 3 cycles before sandbox build',
+      'RED → GREEN failure-to-pass proof on every ticket',
+    ],
+    cta: 'Inspect plan map',
+    ctaHref: '#perbandingan',
+    halftone: '/images/v3/alur-halftone-plan.png',
+    artImg: '/images/v3/latest/6187-6822.png',
+    artAlt: 'Repo Plan Map illustration showing file tree lock shield and RED to GREEN gate pipeline',
+  },
+  {
+    id: 'alur-guardrails',
+    flipped: false,
+    eyebrow: 'Fail-Safe & Guardrails',
+    titleLines: ['Even on failures,', 'main stays untouched'],
+    body: 'Every sandbox run works on an isolated branch. When a check fails after three retries, NawaWork halts cleanly and attaches the full trace.',
+    bullets: [
+      'Main branch untouched, zero partial merges',
+      'Up to 3 bounded retries, or clean halt',
+      'Full trace with Scope Lock & secret scans',
+    ],
+    cta: 'Review guardrails',
+    ctaHref: '#perbandingan',
+    halftone: '/images/v3/alur-halftone-bot.png',
+    artImg: '/images/v3/latest/6187-6886.png',
+    artAlt: 'Guardrails illustration showing central protection shield linked to branch, retry, key scan, and sandbox',
+  },
+  {
+    id: 'alur-cost',
+    flipped: true,
+    eyebrow: 'Cost & Performance',
+    titleLines: ['Every token and release', 'fully measurable'],
+    body: 'Workspace spend alerts automatically at 90% and halts at 100%, alongside ticket token logs and all four DORA metrics.',
+    bullets: [
+      'Monthly cap alerts at 90%, hard stops at 100%',
+      'Granular token consumption and spend per ticket',
+      'Four project-level DORA metrics from Low to Elite',
+    ],
+    cta: 'View spend controls',
+    ctaHref: '#perbandingan',
+    halftone: '/images/v3/alur-halftone-cost.png',
+    artImg: '/images/v3/latest/6187-6930.png',
+    artAlt: 'Budget and DORA illustration with 90 percent spend alert gauge and four metric tiles',
+  },
+  {
+    id: 'alur-verify',
+    flipped: false,
+    eyebrow: 'Verification Matrix',
+    titleLines: ['Verification proof open', 'for engineering audits'],
+    body: 'Execution telemetry links straight to real Nawatech runner logs with zero synthetic benchmarks across every suite.',
+    bullets: [
+      'API & Backend contracts and isolated DB migrations',
+      'Frontend UI layout and interaction verification',
+      'Bugfix suites traced to real runner audit logs',
+    ],
+    cta: 'Inspect audit logs',
+    ctaHref: '#perbandingan',
+    halftone: '/images/v3/alur-halftone-verify.png',
+    artImg: '/images/v3/latest/6187-6988.png',
+    artAlt: 'Verification matrix illustration showing 79 of 84 dot grid and four automated CI gate icons',
+  },
+];
+---
+
+<section id="alur" class="v3-alur">
+  {rows.map((row) => (
+    <div id={row.id} class={`v3-alur-row${row.flipped ? ' is-flipped' : ''}`}>
+      <div class="v3-alur-copy">
+        <span class="v3-eyebrow"><span class="v3-eyebrow-label">{row.eyebrow}</span></span>
+        <h2 class="v3-h2-alur">
+          {row.titleLines[0]}<br />
+          {row.titleLines[1]}
+        </h2>
+        <p class="v3-alur-body">{row.body}</p>
+        <ul class="v3-alur-bullets">
+          {row.bullets.map((b) => (
+            <li>{b}</li>
+          ))}
+        </ul>
+        <a href={row.ctaHref} class="v3-btn-primary">{row.cta}</a>
+      </div>
+
+      <div class="v3-alur-visual">
+        <img src={row.halftone} alt="" aria-hidden="true" class="v3-alur-bg" loading="lazy" />
+        <img
+          src={row.artImg}
+          alt={row.artAlt}
+          width="636"
+          height="592"
+          class="v3-alur-art-img"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  ))}
+</section>

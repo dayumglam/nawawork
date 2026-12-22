@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="nw-bg" x1="12" y1="2" x2="88" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19191d" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="24" fill="url(#nw-bg)" />
+  <rect x="1.5" y="1.5" width="97" height="97" rx="22.5" stroke="#2c2c32" stroke-width="1.25" />
+  <g transform="translate(50 50) scale(0.78) translate(-50 -50)">
+    <ellipse cx="58.23" cy="17.01" rx="8.6" ry="5.5" transform="rotate(18 58.23 17.01)" fill="#fafafa" />
+    <ellipse cx="80.92" cy="35.86" rx="8.6" ry="5.5" transform="rotate(69.4 80.92 35.86)" fill="#fafafa" />
+    <ellipse cx="80.33" cy="65.36" rx="8.6" ry="5.5" transform="rotate(120.9 80.33 65.36)" fill="#fafafa" />
+    <ellipse cx="56.9" cy="83.29" rx="8.6" ry="5.5" transform="rotate(172.3 56.9 83.29)" fill="#fafafa" />
+    <ellipse cx="28.28" cy="76.15" rx="8.6" ry="5.5" transform="rotate(223.7 28.28 76.15)" fill="#fafafa" />
+    <ellipse cx="16.01" cy="49.32" rx="8.6" ry="5.5" transform="rotate(275.1 16.01 49.32)" fill="#fafafa" />
+    <ellipse cx="29.34" cy="23" rx="8.6" ry="5.5" transform="rotate(326.6 29.34 23)" fill="#fafafa" />
+    <ellipse cx="45.9" cy="28.9" rx="8.2" ry="5.8" transform="rotate(-39 45.9 28.9)" fill="#fafafa" fill-opacity="0.92" />
+    <ellipse cx="63.94" cy="33.63" rx="8.2" ry="5.8" transform="rotate(12.4 63.94 33.63)" fill="#fafafa" fill-opacity="0.92" />
+    <ellipse cx="71.49" cy="50.7" rx="8.2" ry="5.8" transform="rotate(63.9 71.49 50.7)" fill="#fafafa" fill-opacity="0.92" />
+    <ellipse cx="62.85" cy="67.23" rx="8.2" ry="5.8" transform="rotate(115.3 62.85 67.23)" fill="#fafafa" fill-opacity="0.92" />
+    <ellipse cx="44.54" cy="70.79" rx="8.2" ry="5.8" transform="rotate(166.7 44.54 70.79)" fill="#fafafa" fill-opacity="0.92" />
+    <ellipse cx="30.34" cy="58.7" rx="8.2" ry="5.8" transform="rotate(218.1 30.34 58.7)" fill="#fafafa" fill-opacity="0.92" />
+    <ellipse cx="30.94" cy="40.05" rx="8.2" ry="5.8" transform="rotate(269.6 30.94 40.05)" fill="#fafafa" fill-opacity="0.92" />
+  </g>
+</svg>

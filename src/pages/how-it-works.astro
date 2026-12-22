@@ -1,0 +1,429 @@
+---
+import V3Layout from '../layouts/V3Layout.astro';
+import V3SubNav from '../components/v3/V3SubNav.astro';
+import V3CtaFooter from '../components/v3/V3CtaFooter.astro';
+import { FEATURES, PART_META } from '../data/catalog';
+
+const flowSteps = [
+  {
+    num: '1',
+    code: '01 · REQUIREMENT',
+    title: 'Requirement',
+    desc: 'Analyst reads specs and drafts clarification questions.',
+    actor: 'Team answers',
+    contract: 'PRD intake -> Clarification questions & locked scope boundaries',
+  },
+  {
+    num: '2',
+    code: '02 · STORY',
+    title: 'Story',
+    desc: 'Turns epics into structured stories and initial test cases.',
+    actor: 'Team pushes to backlog',
+    contract: 'Measurable acceptance criteria -> Draft stories & assertions',
+  },
+  {
+    num: '3',
+    code: '03 · PLAN',
+    title: 'Plan',
+    desc: 'Planner inspects repositories and drafts the technical plan.',
+    actor: 'Team approves',
+    contract: 'Target file map & module risk estimate approved pre-build',
+  },
+  {
+    num: '4',
+    code: '04 · BUILD',
+    title: 'Build',
+    desc: 'Writes failing tests first, then implements verified diff.',
+    actor: 'Agent (sandbox)',
+    contract: 'Container isolated execution: TDD RED -> GREEN on isolated branch',
+  },
+  {
+    num: '5',
+    code: '05 · REVIEW',
+    title: 'Review',
+    desc: 'AI reviewer checks every diff across 4 mandatory CI gates.',
+    actor: 'Team to staging',
+    contract: 'Lint, strict typecheck, tests, secret scan & compact PR audit',
+  },
+  {
+    num: '6',
+    code: '06 · STAGING',
+    title: 'Staging',
+    desc: 'Deploys clean image to staging and runs health checks.',
+    actor: 'Automatic deploy',
+    contract: 'Clean image -> Automatic staging smoke check verification',
+  },
+  {
+    num: '7',
+    code: '07 · PRODUCTION',
+    title: 'Production',
+    desc: 'Promotes staging image after explicit final lead approval.',
+    actor: 'Team lead sign-off',
+    contract: 'Audited staging image ready with final engineering lead sign-off',
+  },
+];
+
+const coreAgents = [
+  {
+    code: 'AGENT 01',
+    name: 'Analyst',
+    desc: 'Reads requirements, drafts clarifying questions and ready stories.',
+    icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  },
+  {
+    code: 'AGENT 02',
+    name: 'Triage',
+    desc: 'Sorts and classifies incoming tickets from every connected source.',
+    icon: '<path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 14l3 3-3 3"/>',
+  },
+  {
+    code: 'AGENT 03',
+    name: 'Planner',
+    desc: 'Reads every target repository and authors the implementation plan.',
+    icon: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  },
+  {
+    code: 'AGENT 04',
+    name: 'Builder',
+    desc: 'Writes failing tests first, then builds and verifies patches in sandbox.',
+    icon: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+  },
+  {
+    code: 'AGENT 05',
+    name: 'Reviewer',
+    desc: 'Inspects every pull request diff against gates and issues its verdict.',
+    icon: '<path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/>',
+  },
+  {
+    code: 'AGENT 06',
+    name: 'Fixer',
+    desc: 'Repairs red CI checks inside strict retry and attempt boundaries.',
+    icon: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>',
+  },
+];
+
+const availableIntegrations = [
+  'GitHub (App) for repositories and pull requests',
+  'Slack for tickets and team notifications',
+  'Linear as tracker (optional)',
+  'Sentry for errors to tickets',
+  'Anthropic API or Amazon Bedrock as model provider',
+  'Every core capability listed on this page',
+];
+
+const notYetIntegrations = [
+  'Microsoft Teams, Jira, Microsoft Planner and Bitbucket',
+  'Features still in design are never listed as available',
+];
+
+const roles = [
+  {
+    role: 'Workspace admin',
+    scope: 'Workspace scope',
+    rights: 'Connections, projects, members, budgets, skill approval',
+    decisions: 'Connect GitHub and Slack, set monthly budgets, approve skill versions',
+    ai: false,
+  },
+  {
+    role: 'Team lead',
+    scope: 'Project lead',
+    rights: 'Agents and members of their assigned projects',
+    decisions: 'Approve plans and releases, accept tickets on staging, release to production',
+    ai: false,
+  },
+  {
+    role: 'Engineer',
+    scope: 'Project contributor',
+    rights: 'Tickets inside their active projects',
+    decisions: 'Create tickets, approve or revise plans, release verified builds to staging',
+    ai: false,
+  },
+  {
+    role: 'Platform admin (Nawatech)',
+    scope: 'Platform guardrail',
+    rights: 'Models, per-workspace limits, platform health',
+    decisions: 'Select model providers and enforce hard caps workspaces cannot raise',
+    ai: false,
+  },
+  {
+    role: 'AI agent',
+    scope: 'Isolated branch',
+    rights: 'Works strictly on isolated branches',
+    decisions: 'Write plans, tests, code and reviews. With Autopilot: approve plans and release staging on green CI',
+    ai: true,
+  },
+];
+---
+
+<V3Layout
+  title="How It Works | NawaWork"
+  description="Explore the isolated software workflow from specification document to verified production release, backed by six core agents and team checkpoints."
+>
+  <V3SubNav active="how-it-works" />
+
+  <main id="main-content" class="v3-page">
+    <!-- Hero -->
+    <section id="top" class="v3s-hero">
+      <img src="/images/v3/cta-wave-halftone.png" alt="" aria-hidden="true" class="v3s-hero-bg" />
+      <div class="v3s-hero-inner">
+        <span class="v3-eyebrow v3-eyebrow-hero">
+          <span class="v3-eyebrow-label">NawaWork Architecture · Step by Step</span>
+        </span>
+        <h1 class="v3s-hero-title">
+          How NawaWork works,<br />
+          <span class="v3s-hero-muted">step by step</span>
+        </h1>
+        <p class="v3s-hero-sub">
+          Explore the isolated software workflow from specification document to verified production release, backed by six core agents and team checkpoints.
+        </p>
+        <div class="v3s-hero-actions">
+          <a href="#demo" class="v3-btn-primary">Request eval</a>
+          <a href="#the-flow" class="v3-btn-ghost">Explore 7-stage flow</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Phases Overview -->
+    <section id="overview" class="v3s-sec">
+      <div class="v3-container">
+        <div class="v3s-sec-head">
+          <div class="v3s-sec-head-left">
+            <span class="v3-eyebrow"><span class="v3-eyebrow-label">Overview</span></span>
+            <h2 class="v3-h2">Four phases, one verification standard</h2>
+          </div>
+          <p class="v3s-sec-head-right">
+            4 core phases, 7 flow stages, and 6 specialized agents. Drill into any phase below to browse the connected capabilities.
+          </p>
+        </div>
+
+        <div class="v3s-card-grid is-2col">
+          {PART_META.map((part) => {
+            const count = FEATURES.filter((f) => f.part === part.part).length;
+            return (
+              <a href={`/features#${part.id}`} class="v3-cobalt-card v3s-idx-card">
+                <div>
+                  <div class="v3s-idx-top">
+                    <span class="v3s-kicker">{part.code}</span>
+                    <span class="v3s-kicker is-muted">{count} features</span>
+                  </div>
+                  <h3>{part.titleEn}</h3>
+                  <p>{part.descEn}</p>
+                </div>
+                <div class="v3s-idx-foot">
+                  <span>Browse {part.code}</span>
+                  <span aria-hidden="true">↗</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-Stage Flow Stepper -->
+    <section id="the-flow" class="v3s-sec v3s-sec-alt">
+      <div class="v3-container">
+        <div class="v3s-sec-head">
+          <div class="v3s-sec-head-left">
+            <span class="v3-eyebrow"><span class="v3-eyebrow-label">The Flow</span></span>
+            <h2 class="v3-h2">One flow, from document to release</h2>
+          </div>
+          <p class="v3s-sec-head-right">
+            Agents do the technical work inside isolated sandboxes. Your team decides at every critical checkpoint.
+          </p>
+        </div>
+
+        <div class="v3s-flow-shell" data-v3-flow>
+          <div class="v3s-flow-rail" role="tablist" aria-label="7-stage NawaWork workflow">
+            {flowSteps.map((step, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class={`v3s-flow-btn${idx === 3 ? ' is-active' : ''}`}
+                aria-selected={idx === 3 ? 'true' : 'false'}
+                data-step-num={step.num}
+                data-step-contract={step.contract}
+                data-step-actor={step.actor}
+              >
+                <span class="v3s-flow-code">{step.code}</span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+                <span class="v3s-flow-actor">{step.actor}</span>
+              </button>
+            ))}
+          </div>
+          <div class="v3s-flow-readout">
+            <div class="v3s-flow-readout-left">
+              <span class="v3s-kicker is-green" data-flow-step-badge>STEP 4 OF 7</span>
+              <strong data-flow-contract>{flowSteps[3].contract}</strong>
+            </div>
+            <span class="v3s-flow-hint">Click or use ← → keys to inspect</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Agents -->
+    <section id="the-agents" class="v3s-sec">
+      <div class="v3-container">
+        <div class="v3s-sec-head">
+          <div class="v3s-sec-head-left">
+            <span class="v3-eyebrow"><span class="v3-eyebrow-label">The Agents</span></span>
+            <h2 class="v3-h2">Six core agents, one job each</h2>
+          </div>
+          <p class="v3s-sec-head-right">
+            Model, reasoning effort, and budget set per agent. Add up to 6 custom agents tailored to your workflow.
+          </p>
+        </div>
+
+        <div class="v3s-card-grid">
+          {coreAgents.map((ag) => (
+            <article class="v3-cobalt-card v3s-idx-card" style="min-height: 186px; gap: 16px;">
+              <div>
+                <div class="v3s-idx-top">
+                  <span class="v3-icon-squircle">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <Fragment set:html={ag.icon} />
+                    </svg>
+                  </span>
+                  <span class="v3s-kicker is-muted">{ag.code}</span>
+                </div>
+                <h3>{ag.name}</h3>
+                <p>{ag.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrations -->
+    <section id="integrations" class="v3s-sec v3s-sec-alt">
+      <div class="v3-container">
+        <div class="v3s-sec-head">
+          <div class="v3s-sec-head-left">
+            <span class="v3-eyebrow"><span class="v3-eyebrow-label">Integrations</span></span>
+            <h2 class="v3-h2">What is available today</h2>
+          </div>
+          <p class="v3s-sec-head-right">
+            We only list integrations and workflow capabilities that are shipping and active today.
+          </p>
+        </div>
+
+        <div class="v3s-split">
+          <div class="v3s-panel">
+            <div class="v3s-panel-stack">
+              <div>
+                <span class="v3s-kicker is-green">Production ready</span>
+                <h3 class="v3s-prose-h2">Available now</h3>
+                <p class="v3s-prose-p">Ready to wire up from day one on your workspace.</p>
+              </div>
+              <ul class="v3s-check-list">
+                {availableIntegrations.map((item) => (
+                  <li>
+                    <span class="v3s-chk-dot" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="v3s-panel" style="border-color: rgba(255,255,255,0.09);">
+            <div class="v3s-panel-stack">
+              <div>
+                <span class="v3s-kicker is-muted">Not in scope yet</span>
+                <h3 class="v3s-prose-h2">Not yet available</h3>
+                <p class="v3s-prose-p">Not supported today and never presented as ready before production verification.</p>
+              </div>
+              <ul class="v3s-check-list">
+                {notYetIntegrations.map((item) => (
+                  <li>
+                    <span class="v3s-kicker is-muted" style="height:19px;width:19px;padding:0;justify-content:center;flex-shrink:0;" aria-hidden="true">–</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <a href="#demo" class="v3-btn-ghost">Raise an integration request →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roles Matrix (Hairline Table) -->
+    <section id="roles" class="v3s-sec">
+      <div class="v3-container">
+        <div class="v3s-sec-head">
+          <div class="v3s-sec-head-left">
+            <span class="v3-eyebrow"><span class="v3-eyebrow-label">Roles &amp; Permissions</span></span>
+            <h2 class="v3-h2">Who decides what</h2>
+          </div>
+          <p class="v3s-sec-head-right">
+            Everyone acts within clear workspace rights. AI agents never release directly to production.
+          </p>
+        </div>
+
+        <div class="v3s-roles-table">
+          <div class="v3s-role-row is-head" aria-hidden="true">
+            <span>Role</span>
+            <span>Rights</span>
+            <span>Typical decisions</span>
+          </div>
+          {roles.map((r) => (
+            <div class={`v3s-role-row${r.ai ? ' is-ai' : ''}`}>
+              <div class="v3s-role-name">
+                <strong>{r.role}</strong>
+                <span class={`v3s-kicker ${r.ai ? 'is-green' : 'is-muted'}`} style="margin-top:8px;">{r.scope}</span>
+              </div>
+              <p>{r.rights}</p>
+              <p>{r.decisions}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <V3CtaFooter />
+</V3Layout>
+
+<script>
+  const root = document.querySelector('[data-v3-flow]');
+  if (root) {
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-step-num]'));
+    const badge = root.querySelector<HTMLElement>('[data-flow-step-badge]');
+    const contract = root.querySelector<HTMLElement>('[data-flow-contract]');
+
+    const select = (target: HTMLButtonElement) => {
+      btns.forEach((b) => {
+        const on = b === target;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      if (badge) badge.textContent = `STEP ${target.dataset.stepNum} OF ${btns.length}`;
+      if (contract) contract.textContent = target.dataset.stepContract || '';
+    };
+
+    btns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => select(btn));
+      btn.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (idx + 1) % btns.length;
+        if (e.key === 'ArrowLeft') next = (idx - 1 + btns.length) % btns.length;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = btns.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          select(btns[next]);
+          btns[next].focus();
+        }
+      });
+    });
+  }
+</script>

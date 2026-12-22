@@ -1,0 +1,160 @@
+---
+import V3Layout from '../../layouts/V3Layout.astro';
+import V3SubNav from '../../components/v3/V3SubNav.astro';
+import V3CtaFooter from '../../components/v3/V3CtaFooter.astro';
+import { USE_CASES, type UseCaseEntry } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return USE_CASES.map((useCase) => ({
+    params: { slug: useCase.slug },
+    props: { useCase },
+  }));
+}
+
+interface Props {
+  useCase: UseCaseEntry;
+}
+
+const { useCase } = Astro.props;
+const uc = useCase.en;
+const siblings = USE_CASES.filter((u) => u.category === useCase.category);
+---
+
+<V3Layout
+  title={`${uc.title} · NawaWork`}
+  description={`${uc.title} — ${uc.problemText}`}
+>
+  <V3SubNav active="use-cases" />
+
+  <main id="main-content" class="v3-page">
+    <section id="top" class="v3s-hero">
+      <img src="/images/v3/cta-wave-halftone.png" alt="" aria-hidden="true" class="v3s-hero-bg" />
+      <div class="v3s-hero-inner">
+        <a href={`/v3/use-cases#${useCase.category.toLowerCase()}`} class="v3-eyebrow v3-eyebrow-hero" style="text-decoration:none;">
+          <span class="v3-eyebrow-label">{uc.category} · {uc.audience}</span>
+        </a>
+        <h1 class="v3s-hero-title">{uc.title}</h1>
+        <div class="v3s-hero-actions">
+          <a href="#demo" class="v3-btn-primary">Request eval</a>
+          <a href="#solution-flow" class="v3-btn-ghost">See how NawaWork solves it</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="v3s-sec">
+      <div class="v3-container">
+        <div class="v3s-pill-strip">
+          <span class="v3s-strip-label">Use cases · {uc.category}</span>
+          <nav class="v3s-strip-pills" aria-label="Use cases in this category">
+            {siblings.map((sib) => (
+              <a
+                href={`/use-cases/${sib.slug}`}
+                class="v3s-strip-pill"
+                aria-current={sib.slug === useCase.slug ? 'page' : undefined}
+              >
+                {sib.en.title}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="v3s-split">
+          <div class="v3s-panel">
+            <div>
+              <span class="v3s-kicker is-muted">{uc.problemLabel}</span>
+              <p class="v3s-prose-p">{uc.problemText}</p>
+            </div>
+            <div class="v3s-metrics-bar" style="grid-template-columns: 1fr;">
+              <div>
+                <span class="v3s-kicker" style="margin-bottom:8px;">Audience</span>
+                <div style="color:#f1f5f9;font-size:14.5px;font-weight:500;">{uc.audience}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="v3s-panel" style="border-color: rgba(52, 211, 153, 0.28);">
+            <div class="v3s-panel-stack">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <span class="v3s-kicker is-green">{uc.outcomeLabel}</span>
+                <span class={`v3s-kicker ${useCase.tested ? 'is-green' : 'is-amber'}`}>
+                  {useCase.tested ? 'Tested' : 'Roadmap'}
+                </span>
+              </div>
+              <ul class="v3s-check-list">
+                {uc.outcomePoints.map((pt) => (
+                  <li>
+                    <span class="v3s-chk-dot" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution Flow linked directly to /v3/features/[slug] -->
+    <section id="solution-flow" class="v3s-sec v3s-sec-alt">
+      <div class="v3-container">
+        <div class="v3s-panel-head">
+          <h2>{uc.stepsHeading}</h2>
+          <a href="/features" class="v3-btn-ghost">Browse 21 features →</a>
+        </div>
+
+        <div class="v3s-steps-grid">
+          {uc.steps.map((step, idx) => (
+            step.featureSlug ? (
+              <a href={`/features/${step.featureSlug}`} class="v3-cobalt-card v3s-step-card">
+                <span class="v3s-step-num">0{idx + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+                <div class="v3s-idx-foot" style="margin-top:auto;">
+                  <span>{step.cta || 'Open feature'}</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </a>
+            ) : (
+              <article class="v3-cobalt-card v3s-step-card">
+                <span class="v3s-step-num">0{idx + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </article>
+            )
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Use Cases -->
+    {uc.relatedUseCases.length > 0 && (
+      <section class="v3s-sec">
+        <div class="v3-container">
+          <div class="v3s-panel-head">
+            <h2>{uc.relatedHeading}</h2>
+            <a href="/use-cases" class="v3-btn-ghost">All 12 scenarios</a>
+          </div>
+          <div class="v3s-card-grid">
+            {uc.relatedUseCases.map((rel) => (
+              <a href={`/use-cases/${rel.slug}`} class="v3-cobalt-card v3s-idx-card" style="min-height:190px;">
+                <div>
+                  <span class="v3s-kicker">{rel.kicker}</span>
+                  <h3 style="margin-top:12px;">{rel.title}</h3>
+                  <p>{rel.summary}</p>
+                </div>
+                <div class="v3s-idx-foot">
+                  <span>Open scenario</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+
+  <V3CtaFooter />
+</V3Layout>

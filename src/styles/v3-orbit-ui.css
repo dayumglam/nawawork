@@ -1,0 +1,366 @@
+/* ======================== SECTION 03 LIVE ORBIT BANNER ======================== */
+.orb-banner {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba(89, 173, 255, 0.24);
+  overflow: hidden;
+  padding: 58px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050d38;
+}
+
+.orb-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.orb-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 984px;
+  min-height: 422px;
+  border-radius: 18px;
+  background: radial-gradient(65% 80% at 50% 56%, rgba(28, 78, 216, 0.28) 0%, rgba(7, 15, 36, 0.94) 55%, #050914 100%);
+  border: 1px solid rgba(125, 184, 255, 0.22);
+  box-shadow: 0 28px 64px rgba(2, 6, 20, 0.62);
+  overflow: hidden;
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--v3-font-body);
+  user-select: none;
+}
+
+.orb-top-pill {
+  position: relative;
+  z-index: 4;
+  height: 30px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+  border: 1px solid rgba(224, 242, 254, 0.52);
+  box-shadow: 0 0 26px rgba(37, 99, 235, 0.56);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.orb-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 332px;
+  margin-top: 8px;
+}
+
+.orb-svg-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orb-dash {
+  fill: none;
+  stroke: rgba(96, 165, 250, 0.44);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+}
+
+.orb-dash-pulse {
+  fill: none;
+  stroke: #bae6fd;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 22 140;
+  animation: orb-flow 3.4s linear infinite;
+}
+
+.orb-dash-pulse.is-emerald { stroke: #6ee7b7; animation-delay: 0.8s; }
+.orb-dash-pulse.is-d2 { animation-delay: 1.4s; }
+
+/* Central radar & orbit assembly */
+.orb-center {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 260px;
+  height: 260px;
+  transform: translate(-50%, -50%);
+}
+
+.orb-ring-outer {
+  position: absolute;
+  inset: -42px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.14);
+}
+
+.orb-ring-dash {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px dashed rgba(96, 165, 250, 0.28);
+}
+
+.orb-arc-track {
+  position: absolute;
+  inset: 20px;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  border-bottom-color: #60a5fa;
+  border-left-color: rgba(96, 165, 250, 0.55);
+  border-right-color: rgba(96, 165, 250, 0.55);
+  transform: rotate(0deg);
+}
+
+.orb-spark-rot {
+  position: absolute;
+  inset: 20px;
+  animation: orb-spin 14s linear infinite;
+  will-change: transform;
+}
+
+.orb-spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 14px rgba(186, 230, 253, 0.95);
+}
+
+.orb-spark.is-a { left: 50%; top: -4px; margin-left: -4px; }
+.orb-spark.is-b { left: 50%; bottom: -4px; margin-left: -4px; background: #6ee7b7; box-shadow: 0 0 14px rgba(110, 231, 183, 0.9); }
+
+.orb-hub-check {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #60a5fa 0%, #2563eb 55%, #1d4ed8 100%);
+  border: 1px solid rgba(224, 242, 254, 0.56);
+  box-shadow: 0 0 48px rgba(37, 99, 235, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  animation: orb-hub-pulse 3.6s ease-in-out infinite;
+}
+
+.orb-hub-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132px;
+  height: 132px;
+  margin: -66px 0 0 -66px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.24), transparent 68%);
+}
+
+.orb-agent {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orb-agent.is-planner { left: -6px; top: 34px; flex-direction: row-reverse; }
+.orb-agent.is-verifier { right: -10px; top: 34px; }
+.orb-agent.is-builder { left: 50%; bottom: -8px; transform: translateX(-28%); }
+
+.orb-agent-box {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(20, 34, 62, 0.96), rgba(9, 16, 34, 0.98));
+  border: 1px solid rgba(125, 184, 255, 0.34);
+  box-shadow: 0 14px 28px rgba(2, 6, 18, 0.6);
+  color: #93c5fd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.orb-agent-ok {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #052e16;
+  border: 2px solid #081226;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orb-agent-label {
+  font-size: 11px;
+  color: rgba(203, 213, 225, 0.85);
+  white-space: nowrap;
+}
+
+/* 4 Radial Metric Gauges */
+.orb-gauge {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.orb-gauge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.orb-gauge-val {
+  position: relative;
+  z-index: 2;
+  font-family: var(--v3-font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.orb-gauge.g-tl { left: 4%; top: 14%; }
+.orb-gauge.g-bl { left: 4%; bottom: 10%; }
+.orb-gauge.g-tr { right: 4%; top: 14%; }
+.orb-gauge.g-br { right: 4%; bottom: 10%; }
+
+.orb-arc-emerald {
+  stroke-dasharray: 245 270;
+  stroke-dashoffset: 0;
+  animation: orb-ring-breathe 5.6s ease-in-out infinite;
+}
+
+.orb-arc-sky {
+  stroke-dasharray: 186 270;
+  stroke-dashoffset: 0;
+  animation: orb-ring-breathe 5.6s ease-in-out 1.4s infinite;
+}
+
+.orb-ticks-spin {
+  transform-origin: 48px 48px;
+  animation: orb-spin 16s linear infinite;
+}
+
+.orb-dashed-ring {
+  transform-origin: 48px 48px;
+  animation: orb-spin-rev 20s linear infinite;
+}
+
+/* Keyframes */
+@keyframes orb-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orb-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes orb-flow {
+  from { stroke-dashoffset: 162; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes orb-hub-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@keyframes orb-ring-breathe {
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
+}
+
+/* Responsive Tablet / Mobile */
+@media (max-width: 900px) {
+  .orb-banner {
+    padding: 28px 16px;
+  }
+  .orb-card {
+    padding: 24px 18px;
+    min-height: auto;
+  }
+  .orb-stage {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding-top: 12px;
+  }
+  .orb-svg-lines {
+    display: none;
+  }
+  .orb-center {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: scale(0.86);
+    margin-block: 4px;
+  }
+  .orb-gauges-mobile {
+    display: grid;
+    grid-template-columns: repeat(2, 96px);
+    gap: 18px 36px;
+    justify-content: center;
+  }
+  .orb-gauge {
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+  }
+}
+
+@media (min-width: 901px) {
+  .orb-gauges-mobile {
+    display: contents;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-card *,
+  .orb-card *::before,
+  .orb-card *::after {
+    animation: none !important;
+  }
+  .orb-dash-pulse {
+    display: none;
+  }
+}

@@ -1,0 +1,274 @@
+---
+import V3Layout from '../../layouts/V3Layout.astro';
+import V3SubNav from '../../components/v3/V3SubNav.astro';
+import V3CtaFooter from '../../components/v3/V3CtaFooter.astro';
+import { FEATURES, PART_META, type FeatureEntry } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return FEATURES.map((feature) => ({
+    params: { slug: feature.slug },
+    props: { feature },
+  }));
+}
+
+interface Props {
+  feature: FeatureEntry;
+}
+
+const { feature } = Astro.props;
+const f = feature.en;
+const groupMeta = PART_META.find((g) => g.part === feature.part) || PART_META[0];
+const siblings = FEATURES.filter((item) => item.part === feature.part);
+
+const badgeTone = (variant?: string) => {
+  if (variant === 'b-g') return 'is-green';
+  if (variant === 'b-o') return 'is-amber';
+  if (variant === 'b-d') return 'is-muted';
+  return '';
+};
+---
+
+<V3Layout
+  title={`${f.eyebrow} · NawaWork`}
+  description={`${f.title} — ${f.lead}`}
+>
+  <V3SubNav active="features" />
+
+  <main id="main-content" class="v3-page">
+    <section id="top" class="v3s-hero">
+      <img src="/images/v3/cta-wave-halftone.png" alt="" aria-hidden="true" class="v3s-hero-bg" />
+      <div class="v3s-hero-inner">
+        <a href={`/v3/features#${groupMeta.id}`} class="v3-eyebrow v3-eyebrow-hero" style="text-decoration:none;">
+          <span class="v3-eyebrow-label">{f.metaFn} · {groupMeta.titleEn}</span>
+        </a>
+        <h1 class="v3s-hero-title">{f.title}</h1>
+        <p class="v3s-hero-sub">{f.lead}</p>
+        <div class="v3s-hero-actions">
+          <a href="#demo" class="v3-btn-primary">Request eval</a>
+          <a href="#feature-steps" class="v3-btn-ghost">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="v3s-sec">
+      <div class="v3-container">
+        <div class="v3s-pill-strip">
+          <span class="v3s-strip-label">{f.metaPart}</span>
+          <nav class="v3s-strip-pills" aria-label="Features in this part">
+            {siblings.map((sib) => (
+              <a
+                href={`/features/${sib.slug}`}
+                class="v3s-strip-pill"
+                aria-current={sib.slug === feature.slug ? 'page' : undefined}
+              >
+                {sib.en.eyebrow}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="v3s-split">
+          <!-- Left: Problem / Outcome / Control / Proof -->
+          <div class="v3s-panel">
+            <div class="v3s-panel-stack">
+              <div>
+                <span class="v3s-kicker is-muted">{f.problemLabel}</span>
+                <p class="v3s-prose-p">{f.problemText}</p>
+              </div>
+
+              <div>
+                <span class="v3s-kicker is-green">{f.outcomeLabel}</span>
+                <h2 class="v3s-prose-h2">{f.outcomeText}</h2>
+              </div>
+
+              <ul class="v3s-check-list" aria-label={f.controlHeading}>
+                {f.controlPoints.map((pt) => (
+                  <li>
+                    <span class="v3s-chk-dot" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {f.controlNote && (
+                <div><span class="v3s-kicker is-amber">{f.controlNote}</span></div>
+              )}
+            </div>
+
+            {f.proofMetrics.length > 0 && (
+              <div class="v3s-metrics-bar">
+                {f.proofMetrics.map((m) => (
+                  <div class="v3s-metric">
+                    <strong>{m.value}</strong>
+                    <span>{m.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <!-- Right: Live Obsidian Product Screen Widget -->
+          <div class="v3s-screen-wrap">
+            {f.screen && (
+              <div class="v3s-screen">
+                <div class="v3s-screen-head">
+                  <span>{f.screen.headerTitle}</span>
+                  {f.screen.headerBadge && (
+                    <span class={`v3s-kicker ${badgeTone(f.screen.headerBadge.variant)}`}>
+                      {f.screen.headerBadge.text}
+                    </span>
+                  )}
+                </div>
+
+                {f.screen.rows.map((r) => (
+                  <div class="v3s-screen-row">
+                    <div>
+                      <span style="color:#e2e8f0;font-weight:500;">{r.label}</span>
+                      {r.sub && <span class="v3s-screen-row-sub">{r.sub}</span>}
+                    </div>
+                    {r.badge ? (
+                      <span class={`v3s-kicker ${badgeTone(r.badge.variant)}`}>{r.badge.text}</span>
+                    ) : (
+                      r.value && <span class="v3s-screen-val">{r.value}</span>
+                    )}
+                  </div>
+                ))}
+
+                {f.screen.bars && f.screen.bars.length > 0 && (
+                  <div class="v3s-bar-list">
+                    {f.screen.bars.map((b) => (
+                      <div>
+                        <div class="v3s-bar-meta">
+                          <span>{b.label}</span>
+                          <span>{b.value}</span>
+                        </div>
+                        <div class="v3s-bar-track">
+                          <div class="v3s-bar-fill" style={`width:${b.width};`}></div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {f.screen.terminal && f.screen.terminal.length > 0 && (
+                  <div class="v3s-terminal">
+                    {f.screen.terminal.map((line) => (
+                      <span class={`v3s-term-line is-${line.tone}`}>{line.text}</span>
+                    ))}
+                  </div>
+                )}
+
+                {f.screen.questionBoxes && f.screen.questionBoxes.map((q) => (
+                  <div class="v3s-qbox">
+                    <div class="v3s-qbox-meta">
+                      <span>{q.tag}</span>
+                      <span>{q.code}</span>
+                    </div>
+                    <div style="color:#f1f5f9;">{q.question}</div>
+                    <div style="color:#6ee7b7;font-size:11px;">{q.suggestedLabel}: {q.suggestedValue}</div>
+                  </div>
+                ))}
+
+                {f.screen.chain && f.screen.chain.length > 0 && (
+                  <div class="v3s-chain">
+                    {f.screen.chain.map((node, i) => (
+                      <>
+                        {i > 0 && <span style="color:#475569;font-size:11px;">→</span>}
+                        <span class={`v3s-chain-node${node.on ? ' is-on' : ''}`}>{node.text}</span>
+                      </>
+                    ))}
+                  </div>
+                )}
+
+                {f.screen.footNote && (
+                  <div class="v3s-screen-foot">{f.screen.footNote}</div>
+                )}
+              </div>
+            )}
+
+            {f.agentTiles && f.agentTiles.length > 0 && (
+              <div class="v3s-agent-mini-grid">
+                {f.agentTiles.map((tile) => (
+                  <div class="v3s-agent-tile">
+                    <strong>{tile.name}</strong>
+                    <span>{tile.desc}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section id="feature-steps" class="v3s-sec v3s-sec-alt">
+      <div class="v3-container">
+        <div class="v3s-sec-head">
+          <div class="v3s-sec-head-left">
+            <span class="v3-eyebrow"><span class="v3-eyebrow-label">Execution Steps</span></span>
+            <h2 class="v3-h2">{f.stepsHeading}</h2>
+          </div>
+        </div>
+
+        <div class="v3s-steps-grid">
+          {f.steps.map((s, idx) => (
+            <article class="v3-cobalt-card v3s-step-card">
+              <span class="v3s-step-num">0{idx + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Use Cases & Prev / Next -->
+    <section class="v3s-sec">
+      <div class="v3-container">
+        {f.relatedUseCases.length > 0 && (
+          <>
+            <div class="v3s-panel-head">
+              <h2>{f.relatedHeading}</h2>
+              <a href="/use-cases" class="v3-btn-ghost">All 12 use cases</a>
+            </div>
+            <div class="v3s-card-grid">
+              {f.relatedUseCases.map((uc) => (
+                <a href={`/use-cases/${uc.slug}`} class="v3-cobalt-card v3s-idx-card" style="min-height:190px;">
+                  <div>
+                    <span class="v3s-kicker">{uc.kicker}</span>
+                    <h3 style="margin-top:12px;">{uc.title}</h3>
+                    <p>{uc.summary}</p>
+                  </div>
+                  <div class="v3s-idx-foot">
+                    <span>Open scenario</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </>
+        )}
+
+        <div class="v3s-prevnext">
+          {f.prev ? (
+            <a href={`/features/${f.prev.slug}`} class="v3s-pn-link">
+              <small>← Previous · {f.prev.label}</small>
+              <strong>{f.prev.title}</strong>
+            </a>
+          ) : <div />}
+          {f.next ? (
+            <a href={`/features/${f.next.slug}`} class="v3s-pn-link is-next">
+              <small>Next · {f.next.label} →</small>
+              <strong>{f.next.title}</strong>
+            </a>
+          ) : <div />}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <V3CtaFooter />
+</V3Layout>
