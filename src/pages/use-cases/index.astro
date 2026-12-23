@@ -1,156 +1,235 @@
 ---
+import '../../styles/v3-home-motion.css';
+import '../../styles/v3-sub-motion.css';
 import V3Layout from '../../layouts/V3Layout.astro';
 import V3SubNav from '../../components/v3/V3SubNav.astro';
 import V3CtaFooter from '../../components/v3/V3CtaFooter.astro';
-import { USE_CASES, UC_CATEGORY_META } from '../../data/catalog';
+import ArtUcStacks from '../../components/v3/art/ArtUcStacks.astro';
+
+const stackLabels = [
+  { idx: 0, filter: 'speed', title: 'Get work moving', count: 5, unit: 'cases', side: 'right', x: 44, y: 113 },
+  { idx: 1, filter: 'quality', title: 'Keep standards high', count: 3, unit: 'cases', side: 'right', x: 20, y: 256 },
+  { idx: 2, filter: 'governance', title: 'Know who decided', count: 3, unit: 'cases', side: 'left', x: 1014, y: 256 },
+  { idx: 3, filter: 'cost', title: 'See spend early', count: 1, unit: 'case', side: 'left', x: 910, y: 498 },
+];
+
+const groups = [
+  {
+    id: 'speed',
+    label: 'Speed',
+    count: 5,
+    items: [
+      {
+        slug: 'small-feature-backlog',
+        title: 'Clear the small-feature backlog',
+        desc: 'Autopilot takes small tickets to staging. Your team keeps the bigger decisions.',
+      },
+      {
+        slug: 'errors-to-tickets',
+        title: 'Turn staging errors into fixes',
+        desc: 'A Sentry error opens a ticket, a test reproduces it, and the fix comes back for review.',
+      },
+      {
+        slug: 'new-internal-app',
+        title: 'Build a new internal app',
+        desc: 'Upload the requirement and get a backlog your team can start on.',
+      },
+      {
+        slug: 'fix-red-ci',
+        title: 'Fix red CI automatically',
+        desc: 'The Fixer reads the log and repairs the build, within the attempts you allow.',
+      },
+      {
+        slug: 'no-tracker',
+        title: 'Start without Jira or Linear',
+        desc: 'Use the built-in backlog from day one. No other tracker needed.',
+      },
+    ],
+  },
+  {
+    id: 'quality',
+    label: 'Quality',
+    count: 3,
+    items: [
+      {
+        slug: 'ai-code-quality',
+        title: 'Use AI code without losing quality',
+        desc: 'Tests come first. CI and an AI reviewer then check every pull request.',
+      },
+      {
+        slug: 'knowledge-retention',
+        title: 'Keep knowledge when teams change',
+        desc: 'Decisions and context stay with the project, so new people start informed.',
+      },
+      {
+        slug: 'code-standards',
+        title: 'One code standard across teams',
+        desc: 'Write the rules once. An admin approves them and every agent follows.',
+      },
+    ],
+  },
+  {
+    id: 'governance',
+    label: 'Governance',
+    count: 3,
+    items: [
+      {
+        slug: 'clarify-requirements',
+        title: 'Clarify client requirements',
+        desc: 'Gaps show up before the build, as questions with suggested answers.',
+      },
+      {
+        slug: 'audit-trail',
+        title: 'Auditable decision trail',
+        desc: 'Every approval and agent step is recorded, from paragraph to release.',
+      },
+      {
+        slug: 'delivery-reporting',
+        title: 'Report delivery with numbers',
+        desc: 'Lead time, deploys and failures per project, rated from Low to Elite.',
+      },
+    ],
+  },
+  {
+    id: 'cost',
+    label: 'Cost',
+    count: 1,
+    items: [
+      {
+        slug: 'ai-budget',
+        title: 'Control AI cost per project',
+        desc: 'Set a monthly budget. You get a warning at 90% and a hard stop at 100%.',
+      },
+    ],
+  },
+];
+
+const totalCount = groups.reduce((acc, g) => acc + g.count, 0);
 ---
 
 <V3Layout
   title="Use Cases | NawaWork"
-  description="12 real engineering and product situations solved by NawaWork workflows with transparent verification proof."
+  description="Twelve real situations across speed, quality, governance, and cost, and how NawaWork solves them."
+  bodyClass="v3-page-home v3-page-sub v3-page-uc"
 >
   <V3SubNav active="use-cases" />
 
   <main id="main-content" class="v3-page">
-    <section id="top" class="v3s-hero">
-      <img src="/images/v3/cta-wave-halftone.png" alt="" aria-hidden="true" class="v3s-hero-bg" />
-      <div class="v3s-hero-inner">
-        <span class="v3-eyebrow v3-eyebrow-hero">
-          <span class="v3-eyebrow-label">12 Real Situations · 4 Categories</span>
+    <!-- Dark Obsidian Hero + Overlapping Isometric 4 Stacks -->
+    <section id="top" class="v3s-hero-v2">
+      <div class="v3s-hero-v2-top">
+        <span class="v3-eyebrow v3-eyebrow-hero" data-nw-sub-hero="0">
+          <span class="v3-eyebrow-label">Use cases</span>
         </span>
-        <h1 class="v3s-hero-title">
-          12 real situations<br />
-          <span class="v3s-hero-muted">and how they are solved</span>
+        <h1 class="v3s-hero-v2-title" data-nw-sub-hero="1">
+          Twelve real situations, and how they get solved
         </h1>
-        <p class="v3s-hero-sub">
-          Pick a scenario matching your engineering goal to trace every connected NawaWork workflow step with tested metrics.
+        <p class="v3s-hero-v2-sub" data-nw-sub-hero="2">
+          Speed, quality, governance and cost. Start with the one that sounds like your team.
         </p>
-        <div class="v3s-hero-actions">
+        <div class="v3s-hero-v2-actions" data-nw-sub-hero="3">
           <a href="#demo" class="v3-btn-primary">Request eval</a>
-          <a href="/features" class="v3-btn-ghost">Browse 21 features</a>
+          <a href="/#agen" class="v3-hero-btn-dark">Watch demo</a>
+        </div>
+      </div>
+
+      <div class="v3s-iso-stage">
+        <div class="v3s-iso-backdrop" aria-hidden="true" data-nw-sub-hero-bg data-nw-parallax-bg>
+          <img src="/images/v3/agents-blue-halftone.png" alt="" loading="eager" />
+        </div>
+
+        <div class="nw-sub-board" data-nw-uc-board>
+          <div class="nw-sub-board-art">
+            <ArtUcStacks />
+            <div class="nw-html-layer">
+              {[
+                { idx: 0, filter: 'speed', x: 523, y: 92, w: 178, h: 202, label: 'Get work moving (5 cases)' },
+                { idx: 1, filter: 'quality', x: 316, y: 235, w: 178, h: 150, label: 'Keep standards high (3 cases)' },
+                { idx: 2, filter: 'governance', x: 730, y: 235, w: 178, h: 150, label: 'Know who decided (3 cases)' },
+                { idx: 3, filter: 'cost', x: 523, y: 377, w: 178, h: 100, label: 'See spend early (1 case)' },
+              ].map((s) => (
+                <button
+                  type="button"
+                  class="nw-hit"
+                  data-nw-uc-hit={s.idx}
+                  data-nw-uc-filter={s.filter}
+                  aria-label={`Jump to ${s.label}`}
+                  tabindex="-1"
+                  style={`left: calc(${s.x} / 1224 * 100%); top: calc(${s.y} / 565 * 100%); width: calc(${s.w} / 1224 * 100%); height: calc(${s.h} / 565 * 100%);`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div class="nw-sub-labels-wrap">
+            {stackLabels.map((l) => (
+              <button
+                type="button"
+                class={`nw-sub-label is-${l.side}`}
+                data-nw-uc-btn={l.idx}
+                data-nw-uc-filter={l.filter}
+                style={`left: calc(${l.x} / 1224 * 100%); top: calc(${l.y} / 565 * 100%); width: calc(${l.idx === 1 || l.idx === 2 ? 190 : 260} / 1224 * 100%);`}
+              >
+                <span class="nw-sub-ltitle">{l.title}</span>
+                <span class="nw-sub-lcount">
+                  <span data-nw-uc-count={l.count}>{l.count}</span> {l.unit}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="v3s-sec" data-v3-tabs-root="use-cases">
+    <section id="uc-list" class="v3s-sec" data-nw-uc-section>
       <div class="v3-container">
-        <div class="v3s-tab-bar" role="tablist" aria-label="NawaWork use case categories">
-          {UC_CATEGORY_META.map((cat, idx) => {
-            const count = USE_CASES.filter((u) => u.category === cat.category).length;
-            return (
-              <button
-                type="button"
-                role="tab"
-                class="v3s-tab-btn"
-                id={`tab-${cat.id}`}
-                aria-controls={cat.id}
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                tabindex={idx === 0 ? 0 : -1}
-                data-tab-target={cat.id}
-              >
-                <span class="v3s-tab-top">
-                  <span>{cat.kicker}</span>
-                  <span class="v3s-tab-count">{count}</span>
-                </span>
-                <span class="v3s-tab-title">{cat.titleEn}</span>
+        <div class="nw-uc-filter-wrap" data-nw-uc-filter-wrap>
+          <div class="nw-uc-filter-bar" role="group" aria-label="Filter use cases by category">
+            <span class="nw-uc-filter-ind" data-nw-uc-ind aria-hidden="true"></span>
+            <button type="button" class="nw-uc-filter-btn" aria-pressed="true" data-filter="all">
+              <span>All</span>
+              <span class="v3s-filter-count">{totalCount}</span>
+            </button>
+            {groups.map((g) => (
+              <button type="button" class="nw-uc-filter-btn" aria-pressed="false" data-filter={g.id}>
+                <span>{g.label}</span>
+                <span class="v3s-filter-count">{g.count}</span>
               </button>
-            );
-          })}
+            ))}
+          </div>
+          <span class="nw-uc-live" aria-live="polite" data-nw-uc-live>
+            Showing all {totalCount} use cases
+          </span>
         </div>
 
-        {UC_CATEGORY_META.map((cat, idx) => {
-          const items = USE_CASES.filter((u) => u.category === cat.category);
-          const gridClass = items.length === 1 ? 'v3s-card-grid is-1col' : items.length === 2 ? 'v3s-card-grid is-2col' : 'v3s-card-grid';
-          return (
-            <div
-              id={cat.id}
-              role="tabpanel"
-              aria-labelledby={`tab-${cat.id}`}
-              hidden={idx !== 0}
-              data-tab-panel={cat.id}
-            >
-              <div class="v3s-panel-head">
-                <h2>{cat.titleEn}</h2>
-                <p>{cat.descEn}</p>
+        <div class="v3s-group-stack" data-nw-uc-stack>
+          {groups.map((g) => (
+            <section id={g.id} class="v3s-uc-group" data-uc-group={g.id}>
+              <div class="v3s-group-aside">
+                <h2 data-nw-group-title>{g.label}</h2>
               </div>
 
-              <div class={gridClass}>
-                {items.map((uc) => (
-                  <a href={`/use-cases/${uc.slug}`} class="v3-cobalt-card v3s-idx-card">
-                    <div>
-                      <div class="v3s-idx-top">
-                        <span class="v3s-kicker">{uc.en.audience}</span>
-                        <span class={`v3s-kicker ${uc.tested ? 'is-green' : 'is-amber'}`}>
-                          {uc.tested ? 'Tested' : 'Roadmap'}
-                        </span>
-                      </div>
-                      <h3>{uc.en.title}</h3>
-                      <p>{uc.en.problemText}</p>
-                    </div>
-                    <div class="v3s-idx-foot">
-                      <span>Open scenario</span>
-                      <span aria-hidden="true">→</span>
-                    </div>
+              <div class="v3s-uc-rows">
+                {g.items.map((item, idx) => (
+                  <a href={`/use-cases/${item.slug}`} class="v3s-uc-row" data-nw-uc-row={idx}>
+                    {idx === 0 && <span class="v3s-uc-row-line v3s-uc-row-top" data-nw-uc-line={idx} aria-hidden="true"></span>}
+                    <strong data-nw-uc-copy>{item.title}</strong>
+                    <span class="v3s-uc-desc" data-nw-uc-copy>{item.desc}</span>
+                    <span class="v3s-uc-arrow" aria-hidden="true" data-nw-uc-copy>→</span>
+                    <span class="v3s-uc-row-line" data-nw-uc-line={idx + 1} aria-hidden="true"></span>
                   </a>
                 ))}
               </div>
-            </div>
-          );
-        })}
+            </section>
+          ))}
+        </div>
       </div>
     </section>
   </main>
 
   <V3CtaFooter />
+
+  <script>
+    import '../../scripts/v3-usecases-motion';
+  </script>
 </V3Layout>
-
-<script>
-  const root = document.querySelector<HTMLElement>('[data-v3-tabs-root="use-cases"]');
-  if (root) {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tab-target]'));
-    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-tab-panel]'));
-
-    const activate = (id: string, updateHash = false) => {
-      const safe = tabs.some((t) => t.dataset.tabTarget === id) ? id : tabs[0]?.dataset.tabTarget || '';
-      if (!safe) return;
-      tabs.forEach((b) => {
-        const on = b.dataset.tabTarget === safe;
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-        b.tabIndex = on ? 0 : -1;
-      });
-      panels.forEach((p) => {
-        p.hidden = p.dataset.tabPanel !== safe;
-      });
-      if (updateHash && window.location.hash !== `#${safe}`) {
-        history.replaceState(null, '', `#${safe}`);
-      }
-    };
-
-    const sync = () => {
-      const h = window.location.hash.replace('#', '').toLowerCase();
-      if (h && tabs.some((t) => t.dataset.tabTarget === h)) activate(h, false);
-    };
-
-    sync();
-    window.addEventListener('hashchange', sync);
-
-    tabs.forEach((btn, idx) => {
-      btn.addEventListener('click', () => btn.dataset.tabTarget && activate(btn.dataset.tabTarget, true));
-      btn.addEventListener('keydown', (e) => {
-        let next = -1;
-        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-        if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-        if (e.key === 'Home') next = 0;
-        if (e.key === 'End') next = tabs.length - 1;
-        if (next >= 0) {
-          e.preventDefault();
-          const t = tabs[next];
-          if (t?.dataset.tabTarget) {
-            activate(t.dataset.tabTarget, true);
-            t.focus();
-          }
-        }
-      });
-    });
-  }
-</script>

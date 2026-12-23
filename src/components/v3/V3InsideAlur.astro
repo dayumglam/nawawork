@@ -1,6 +1,13 @@
 ---
+import ArtAgentTrace from './art/ArtAgentTrace.astro';
+import ArtRepoPlanMap from './art/ArtRepoPlanMap.astro';
+import ArtGuardrails from './art/ArtGuardrails.astro';
+import ArtBudgetDora from './art/ArtBudgetDora.astro';
+import ArtVerification from './art/ArtVerification.astro';
+
 interface AlurRow {
   id?: string;
+  cardKey: 'trace' | 'planmap' | 'guardrails' | 'budget' | 'verify';
   flipped: boolean;
   eyebrow: string;
   titleLines: [string, string];
@@ -9,12 +16,11 @@ interface AlurRow {
   cta: string;
   ctaHref: string;
   halftone: string;
-  artImg: string;
-  artAlt: string;
 }
 
 const rows: AlurRow[] = [
   {
+    cardKey: 'trace',
     flipped: false,
     eyebrow: 'Inside NawaWork · Traceability',
     titleLines: ['See it. Trace it.', 'Trust every agent run.'],
@@ -27,11 +33,10 @@ const rows: AlurRow[] = [
     cta: 'Inspect workflow',
     ctaHref: '#alur-plan',
     halftone: '/images/v3/alur-halftone-top.png',
-    artImg: '/images/v3/latest/6187-6771.png',
-    artAlt: 'Agent trace illustration connecting parsed docs to verification, task list, and retry nodes',
   },
   {
     id: 'alur-plan',
+    cardKey: 'planmap',
     flipped: true,
     eyebrow: 'Plan & Build',
     titleLines: ['Approve the plan before', 'tests write the code'],
@@ -44,11 +49,10 @@ const rows: AlurRow[] = [
     cta: 'Inspect plan map',
     ctaHref: '#perbandingan',
     halftone: '/images/v3/alur-halftone-plan.png',
-    artImg: '/images/v3/latest/6187-6822.png',
-    artAlt: 'Repo Plan Map illustration showing file tree lock shield and RED to GREEN gate pipeline',
   },
   {
     id: 'alur-guardrails',
+    cardKey: 'guardrails',
     flipped: false,
     eyebrow: 'Fail-Safe & Guardrails',
     titleLines: ['Even on failures,', 'main stays untouched'],
@@ -61,11 +65,10 @@ const rows: AlurRow[] = [
     cta: 'Review guardrails',
     ctaHref: '#perbandingan',
     halftone: '/images/v3/alur-halftone-bot.png',
-    artImg: '/images/v3/latest/6187-6886.png',
-    artAlt: 'Guardrails illustration showing central protection shield linked to branch, retry, key scan, and sandbox',
   },
   {
     id: 'alur-cost',
+    cardKey: 'budget',
     flipped: true,
     eyebrow: 'Cost & Performance',
     titleLines: ['Every token and release', 'fully measurable'],
@@ -78,11 +81,10 @@ const rows: AlurRow[] = [
     cta: 'View spend controls',
     ctaHref: '#perbandingan',
     halftone: '/images/v3/alur-halftone-cost.png',
-    artImg: '/images/v3/latest/6187-6930.png',
-    artAlt: 'Budget and DORA illustration with 90 percent spend alert gauge and four metric tiles',
   },
   {
     id: 'alur-verify',
+    cardKey: 'verify',
     flipped: false,
     eyebrow: 'Verification Matrix',
     titleLines: ['Verification proof open', 'for engineering audits'],
@@ -95,16 +97,14 @@ const rows: AlurRow[] = [
     cta: 'Inspect audit logs',
     ctaHref: '#perbandingan',
     halftone: '/images/v3/alur-halftone-verify.png',
-    artImg: '/images/v3/latest/6187-6988.png',
-    artAlt: 'Verification matrix illustration showing 79 of 84 dot grid and four automated CI gate icons',
   },
 ];
 ---
 
 <section id="alur" class="v3-alur">
   {rows.map((row) => (
-    <div id={row.id} class={`v3-alur-row${row.flipped ? ' is-flipped' : ''}`}>
-      <div class="v3-alur-copy">
+    <div id={row.id} class={`v3-alur-row${row.flipped ? ' is-flipped' : ''}`} data-nw-alur-row>
+      <div class="v3-alur-copy" data-nw-alur-copy>
         <span class="v3-eyebrow"><span class="v3-eyebrow-label">{row.eyebrow}</span></span>
         <h2 class="v3-h2-alur">
           {row.titleLines[0]}<br />
@@ -120,15 +120,254 @@ const rows: AlurRow[] = [
       </div>
 
       <div class="v3-alur-visual">
-        <img src={row.halftone} alt="" aria-hidden="true" class="v3-alur-bg" loading="lazy" />
-        <img
-          src={row.artImg}
-          alt={row.artAlt}
-          width="636"
-          height="592"
-          class="v3-alur-art-img"
-          loading="lazy"
-        />
+        <img src={row.halftone} alt="" aria-hidden="true" class="v3-alur-bg" data-nw-parallax-bg loading="lazy" />
+
+        {row.cardKey === 'trace' && (
+          <div class="nw-card-alur" data-nw-card="trace">
+            <ArtAgentTrace />
+            <div class="nw-html-layer">
+              <h3 class="nw-alur-card-title">Agent trace</h3>
+
+              <button
+                type="button"
+                class="nw-hit nw-dimmable"
+                data-nw-hit
+                data-nw-group-btn="0"
+                aria-label="Highlight 13 Stories"
+                style="left: calc(50 / 540 * 100%); top: calc(366 / 496 * 100%); width: calc(120 / 540 * 100%); height: calc(96 / 496 * 100%);"
+              />
+              <span
+                class="nw-lbl nw-dimmable"
+                data-nw-group="0"
+                data-nw-el="num-0"
+                style="left: calc(55 / 540 * 100%); top: calc(392 / 496 * 100%); text-align: left; font-size: clamp(22px, 6.3cqw, 34px); font-weight: 600; line-height: 1; color: #FFFFFF;"
+              >
+                <span data-nw-count="13" data-nw-dec="0">13</span>
+              </span>
+              <span
+                class="nw-lbl nw-dimmable"
+                data-nw-group="0"
+                data-nw-el="lbl-0"
+                style="left: calc(55 / 540 * 100%); top: calc(430 / 496 * 100%); text-align: left; font-size: clamp(10px, 2.6cqw, 14px); color: #8F9BB3;"
+              >
+                Stories
+              </span>
+
+              <button
+                type="button"
+                class="nw-hit nw-dimmable"
+                data-nw-hit
+                data-nw-group-btn="1"
+                aria-label="Highlight 50 Test cases"
+                style="left: calc(210 / 540 * 100%); top: calc(366 / 496 * 100%); width: calc(120 / 540 * 100%); height: calc(96 / 496 * 100%);"
+              />
+              <span
+                class="nw-lbl nw-dimmable"
+                data-nw-group="1"
+                data-nw-el="num-1"
+                style="left: calc(215 / 540 * 100%); top: calc(392 / 496 * 100%); text-align: left; font-size: clamp(22px, 6.3cqw, 34px); font-weight: 600; line-height: 1; color: #FFFFFF;"
+              >
+                <span data-nw-count="50" data-nw-dec="0">50</span>
+              </span>
+              <span
+                class="nw-lbl nw-dimmable"
+                data-nw-group="1"
+                data-nw-el="lbl-1"
+                style="left: calc(215 / 540 * 100%); top: calc(430 / 496 * 100%); text-align: left; font-size: clamp(10px, 2.6cqw, 14px); color: #8F9BB3;"
+              >
+                Test cases
+              </span>
+
+              <button
+                type="button"
+                class="nw-hit nw-dimmable"
+                data-nw-hit
+                data-nw-group-btn="2"
+                aria-label="Highlight On staging"
+                style="left: calc(370 / 540 * 100%); top: calc(366 / 496 * 100%); width: calc(120 / 540 * 100%); height: calc(96 / 496 * 100%);"
+              />
+              <span
+                class="nw-lbl nw-dimmable"
+                data-nw-group="2"
+                data-nw-el="lbl-2"
+                style="left: calc(375 / 540 * 100%); top: calc(430 / 496 * 100%); text-align: left; font-size: clamp(10px, 2.6cqw, 14px); color: #8F9BB3;"
+              >
+                On staging
+              </span>
+            </div>
+          </div>
+        )}
+
+        {row.cardKey === 'planmap' && (
+          <div class="nw-card-alur" data-nw-card="planmap">
+            <ArtRepoPlanMap />
+            <div class="nw-html-layer">
+              <h3 class="nw-alur-card-title">Repo plan map</h3>
+              {[
+                { idx: 0, y: 154, h: 48, label: 'Approved plan file 1' },
+                { idx: 1, y: 208, h: 38, label: 'Plan file 2' },
+                { idx: 2, y: 246, h: 38, label: 'Plan file 3' },
+                { idx: 3, y: 284, h: 38, label: 'Plan file 4' },
+              ].map((r) => (
+                <button
+                  type="button"
+                  class="nw-hit"
+                  data-nw-hit
+                  data-nw-row-btn={r.idx}
+                  aria-label={r.label}
+                  style={`left: 0; top: calc(${r.y} / 496 * 100%); width: calc(326 / 540 * 100%); height: calc(${r.h} / 496 * 100%);`}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {row.cardKey === 'guardrails' && (
+          <div class="nw-card-alur" data-nw-card="guardrails">
+            <ArtGuardrails />
+            <div class="nw-html-layer">
+              <h3 class="nw-alur-card-title">Guardrails</h3>
+              <span
+                class="nw-lbl nw-lbl-mono"
+                style="left: calc(30 / 540 * 100%); top: calc(380 / 496 * 100%); font-size: clamp(10px, 2.5cqw, 13.5px); font-weight: 500; color: #C7CFD9;"
+              >
+                main
+              </span>
+              {[
+                { idx: 0, x: 54, y: 112, label: 'Test branch guard' },
+                { idx: 1, x: 410, y: 112, label: 'Retry cap guard' },
+                { idx: 2, x: 54, y: 262, label: 'Secret scan guard' },
+                { idx: 3, x: 410, y: 262, label: 'Sandbox isolation guard' },
+              ].map((ic) => (
+                <button
+                  type="button"
+                  class="nw-hit"
+                  data-nw-hit
+                  data-nw-icon-btn={ic.idx}
+                  aria-label={ic.label}
+                  style={`left: calc(${ic.x} / 540 * 100%); top: calc(${ic.y} / 496 * 100%); width: calc(76 / 540 * 100%); height: calc(76 / 496 * 100%); border-radius: 14px;`}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {row.cardKey === 'budget' && (
+          <div class="nw-card-alur" data-nw-card="budget">
+            <ArtBudgetDora />
+            <div class="nw-html-layer">
+              <h3 class="nw-alur-card-title">Budget &amp; DORA</h3>
+              <div
+                class="nw-lbl"
+                data-nw-el="budget-num-wrap"
+                style="left: calc(28 / 540 * 100%); top: calc(150 / 496 * 100%); font-size: clamp(46px, 15.8cqw, 86px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: #FFFFFF;"
+              >
+                <span data-nw-el="budget-val" data-nw-count="90" data-nw-dec="0">90</span><span style="color: #8A90A3; font-size: 0.72em;">%</span>
+              </div>
+              <span
+                class="nw-lbl"
+                data-nw-el="budget-label"
+                style="left: calc(34 / 540 * 100%); top: calc(264 / 496 * 100%); font-size: clamp(11px, 2.7cqw, 14.5px); color: #8F9BB3;"
+              >
+                Monthly budget alert
+              </span>
+
+              <div
+                class="nw-hit nw-budget-scrub"
+                data-nw-hit
+                data-nw-el="budget-scrub"
+                role="slider"
+                tabindex="0"
+                aria-label="Simulated monthly budget usage"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="90"
+                style="left: calc(290 / 540 * 100%); top: calc(108 / 496 * 100%); width: calc(222 / 540 * 100%); height: calc(208 / 496 * 100%); cursor: ew-resize;"
+              ></div>
+            </div>
+          </div>
+        )}
+
+        {row.cardKey === 'verify' && (
+          <div class="nw-card-alur" data-nw-card="verify">
+            <ArtVerification />
+            <div class="nw-html-layer">
+              <h3 class="nw-alur-card-title">Verification</h3>
+
+              <div
+                class="nw-lbl"
+                data-nw-el="verify-main"
+                style="left: calc(28 / 540 * 100%); top: calc(78 / 496 * 100%); font-size: clamp(40px, 14.2cqw, 78px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: #FFFFFF;"
+              >
+                <span data-nw-count="79" data-nw-dec="0">79</span><span style="color: #8A90A3; font-size: 0.7em;">/84</span>
+              </div>
+              <span
+                class="nw-lbl"
+                style="left: calc(34 / 540 * 100%); top: calc(166 / 496 * 100%); font-size: clamp(11px, 2.7cqw, 14.5px); color: #8F9BB3;"
+              >
+                Tickets to staging
+              </span>
+
+              <span
+                class="nw-lbl nw-lbl-mono"
+                data-nw-el="ticket-lbl"
+                style="left: calc(26 / 540 * 100%); top: calc(320 / 496 * 100%); font-size: clamp(8.5px, 2.15cqw, 11.5px); font-weight: 500; color: #FFFFFF;"
+              >
+                84 TICKETS
+              </span>
+
+              <button
+                type="button"
+                class="nw-hit nw-dimmable"
+                data-nw-hit
+                data-nw-group-btn="staging"
+                aria-label="Highlight 79 On staging"
+                style="left: calc(213 / 540 * 100%); top: calc(220 / 496 * 100%); width: calc(312 / 540 * 100%); height: calc(134 / 496 * 100%);"
+              />
+              <span
+                class="nw-lbl nw-dimmable"
+                data-nw-group="staging"
+                data-nw-el="st-num"
+                style="left: calc(424 / 540 * 100%); top: calc(250 / 496 * 100%); font-size: clamp(22px, 6.3cqw, 34px); font-weight: 600; line-height: 1; color: #FFFFFF;"
+              >
+                <span data-nw-count="79" data-nw-dec="0">79</span>
+              </span>
+              <span
+                class="nw-lbl nw-dimmable"
+                data-nw-group="staging"
+                data-nw-el="st-lbl"
+                style="left: calc(424 / 540 * 100%); top: calc(296 / 496 * 100%); font-size: clamp(10px, 2.5cqw, 13.5px); color: #8F9BB3;"
+              >
+                On staging
+              </span>
+
+              <button
+                type="button"
+                class="nw-hit nw-dimmable"
+                data-nw-hit
+                data-nw-group-btn="other"
+                aria-label="Highlight 5 Not on staging"
+                style="left: calc(213 / 540 * 100%); top: calc(384 / 496 * 100%); width: calc(312 / 540 * 100%); height: calc(74 / 496 * 100%);"
+              />
+              <span
+                class="nw-lbl nw-dimmable"
+                data-nw-group="other"
+                data-nw-el="ot-num"
+                style="left: calc(424 / 540 * 100%); top: calc(398 / 496 * 100%); font-size: clamp(20px, 5.2cqw, 28px); font-weight: 600; line-height: 1; color: #9CA3AF;"
+              >
+                <span data-nw-count="5" data-nw-dec="0">5</span>
+              </span>
+              <span
+                class="nw-lbl nw-dimmable"
+                data-nw-group="other"
+                data-nw-el="ot-lbl"
+                style="left: calc(424 / 540 * 100%); top: calc(432 / 496 * 100%); font-size: clamp(9.5px, 2.4cqw, 13px); color: #8F9BB3;"
+              >
+                Not on staging
+              </span>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   ))}

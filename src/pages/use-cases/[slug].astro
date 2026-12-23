@@ -1,8 +1,26 @@
 ---
+import '../../styles/v3-home-motion.css';
+import '../../styles/v3-uc-detail.css';
 import V3Layout from '../../layouts/V3Layout.astro';
 import V3SubNav from '../../components/v3/V3SubNav.astro';
 import V3CtaFooter from '../../components/v3/V3CtaFooter.astro';
 import { USE_CASES, type UseCaseEntry } from '../../data/catalog';
+import { USE_CASE_DETAILS, type StepOwner } from '../../data/useCaseDetails';
+import ArtUc01 from '../../components/v3/art/uc/ArtUc01.astro';
+import ArtUc02 from '../../components/v3/art/uc/ArtUc02.astro';
+import ArtUc03 from '../../components/v3/art/uc/ArtUc03.astro';
+import ArtUc04 from '../../components/v3/art/uc/ArtUc04.astro';
+import ArtUc05 from '../../components/v3/art/uc/ArtUc05.astro';
+import ArtUc06 from '../../components/v3/art/uc/ArtUc06.astro';
+import ArtUc07 from '../../components/v3/art/uc/ArtUc07.astro';
+import ArtUc08 from '../../components/v3/art/uc/ArtUc08.astro';
+import ArtUc09 from '../../components/v3/art/uc/ArtUc09.astro';
+import ArtUc10 from '../../components/v3/art/uc/ArtUc10.astro';
+import ArtUc11 from '../../components/v3/art/uc/ArtUc11.astro';
+import ArtUc12 from '../../components/v3/art/uc/ArtUc12.astro';
+import arrowLeftRaw from 'remixicon/icons/Arrows/arrow-left-line.svg?raw';
+import closeLineRaw from 'remixicon/icons/System/close-line.svg?raw';
+import checkLineRaw from 'remixicon/icons/System/check-line.svg?raw';
 
 export function getStaticPaths() {
   return USE_CASES.map((useCase) => ({
@@ -16,145 +34,373 @@ interface Props {
 }
 
 const { useCase } = Astro.props;
-const uc = useCase.en;
-const siblings = USE_CASES.filter((u) => u.category === useCase.category);
+const detail = USE_CASE_DETAILS[useCase.slug];
+
+if (!detail) {
+  throw new Error(`Missing USE_CASE_DETAILS entry for slug "${useCase.slug}"`);
+}
+
+const ART_MAP = {
+  'small-feature-backlog': ArtUc01,
+  'errors-to-tickets': ArtUc02,
+  'new-internal-app': ArtUc03,
+  'fix-red-ci': ArtUc04,
+  'no-tracker': ArtUc05,
+  'ai-code-quality': ArtUc06,
+  'knowledge-retention': ArtUc07,
+  'code-standards': ArtUc08,
+  'clarify-requirements': ArtUc09,
+  'audit-trail': ArtUc10,
+  'delivery-reporting': ArtUc11,
+  'ai-budget': ArtUc12,
+} as const;
+
+const KEY_STEPS: Record<string, string> = {
+  'small-feature-backlog': 'Approve the plan',
+  'errors-to-tickets': 'Reproduce, then fix',
+  'new-internal-app': 'Answer the questions',
+  'fix-red-ci': 'The Fixer repairs it',
+  'no-tracker': 'Follow it on the board',
+  'ai-code-quality': 'AI review',
+  'knowledge-retention': 'Read before work',
+  'code-standards': 'Approve the version',
+  'clarify-requirements': 'Decide with the client',
+  'audit-trail': 'Release with a name',
+  'delivery-reporting': 'Rate the result',
+  'ai-budget': 'Stop at the limit',
+};
+
+const ArtComponent = ART_MAP[useCase.slug as keyof typeof ART_MAP];
+const keyStepTitle = KEY_STEPS[useCase.slug] || '';
+
+const whoClass: Record<StepOwner, string> = {
+  'Your team': 'is-team',
+  Agents: 'is-agents',
+  Automatic: 'is-auto',
+};
+
+/** Parse fact value per spec: count up ONLY if numeric value >= 10 OR decimal. */
+function parseFact(raw: string): { animate: boolean; prefix: string; target: number; decimals: number; suffix: string } {
+  const m = raw.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!m) return { animate: false, prefix: '', target: 0, decimals: 0, suffix: raw };
+  const [, prefix, numStr, suffix] = m;
+  const target = parseFloat(numStr);
+  const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+  const animate = target >= 10 || decimals > 0;
+  return { animate, prefix, target, decimals, suffix };
+}
+
+// Per-case interactive hit rectangles (percentages of 1440 x 520 viewBox)
+interface HitDef {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  level?: string;
+}
+
+const HITS_BY_SLUG: Record<string, HitDef[]> = {
+  'small-feature-backlog': [
+    { id: 's0', label: 'Small ticket 1', x: 108, y: 58, w: 190, h: 55 },
+    { id: 's1', label: 'Small ticket 2', x: 108, y: 135, w: 190, h: 55 },
+    { id: 's2', label: 'Small ticket 3', x: 108, y: 211, w: 190, h: 55 },
+    { id: 's3', label: 'Small ticket 4', x: 108, y: 287, w: 190, h: 55 },
+    { id: 'big', label: 'Bigger ticket for your team', x: 108, y: 381, w: 263, h: 71 },
+  ],
+  'errors-to-tickets': [
+    { id: 'b0', label: 'Ticket', x: 407, y: 276, w: 127, h: 170 },
+    { id: 'b1', label: 'Repro test', x: 656, y: 276, w: 128, h: 170 },
+    { id: 'b2', label: 'Fix', x: 906, y: 276, w: 127, h: 170 },
+  ],
+  'new-internal-app': [
+    { id: 'col0', label: '13 Stories', x: 800, y: 82, w: 162, h: 346 },
+    { id: 'col1', label: '50 Test cases', x: 976, y: 82, w: 162, h: 346 },
+    { id: 'col2', label: '7 Client questions', x: 1152, y: 82, w: 162, h: 346 },
+  ],
+  'fix-red-ci': [
+    { id: 'fixer', label: 'The Fixer — replay attempt arrow', x: 554, y: 140, w: 186, h: 280 },
+    { id: 'ai', label: 'AI review', x: 1055, y: 74, w: 104, h: 132 },
+    { id: 'sec', label: 'Secret scan', x: 1055, y: 310, w: 104, h: 136 },
+  ],
+  'no-tracker': [
+    { id: 'col0', label: 'To do column', x: 478, y: 66, w: 168, h: 374 },
+    { id: 'col1', label: 'Building column', x: 650, y: 66, w: 168, h: 374 },
+    { id: 'col2', label: 'On staging column', x: 822, y: 66, w: 168, h: 374 },
+    { id: 'repo', label: 'Your repository', x: 1180, y: 180, w: 150, h: 192 },
+  ],
+  'ai-code-quality': [
+    { id: 'g0', label: 'Tests first gate', x: 129, y: 74, w: 184, h: 374 },
+    { id: 'g1', label: 'CI gate', x: 407, y: 74, w: 184, h: 374 },
+    { id: 'g2', label: 'AI review gate', x: 685, y: 74, w: 184, h: 374 },
+    { id: 'g3', label: 'Your team gate', x: 962, y: 74, w: 184, h: 374 },
+  ],
+  'knowledge-retention': [
+    { id: 'leaves', label: 'Someone leaves', x: 104, y: 192, w: 142, h: 180 },
+    { id: 'memory', label: 'Project memory', x: 622, y: 155, w: 210, h: 260 },
+  ],
+  'code-standards': [
+    { id: 'doc', label: 'Approved rule document — pulse to agents', x: 108, y: 75, w: 288, h: 392 },
+    { id: 'a0', label: 'Planner', x: 1148, y: 58, w: 180, h: 74 },
+    { id: 'a1', label: 'Builder', x: 1148, y: 168, w: 180, h: 74 },
+    { id: 'a2', label: 'Reviewer', x: 1148, y: 276, w: 180, h: 74 },
+    { id: 'a3', label: 'Fixer', x: 1148, y: 386, w: 180, h: 74 },
+  ],
+  'clarify-requirements': [
+    { id: 'q', label: 'Client question card', x: 795, y: 103, w: 519, h: 106 },
+    { id: 's', label: 'Suggested answer card', x: 795, y: 276, w: 538, h: 118 },
+  ],
+  'audit-trail': [
+    { id: '0', label: 'Paragraph § 3.2', x: 90, y: 80, w: 126, h: 185 },
+    { id: '1', label: 'Story S-14', x: 373, y: 257, w: 126, h: 185 },
+    { id: '2', label: 'Test cases TC-01..06', x: 657, y: 80, w: 126, h: 185 },
+    { id: '3', label: 'Ticket #119', x: 940, y: 257, w: 126, h: 185 },
+    { id: '4', label: 'Staging / Release', x: 1224, y: 80, w: 126, h: 185 },
+  ],
+  'delivery-reporting': [
+    // 12 individual bars (Low, Medium, High, Elite)
+    { id: 'bar-0-0', label: 'Deploys per week: Low', x: 141, y: 256, w: 42, h: 154, level: 'Low' },
+    { id: 'bar-0-1', label: 'Deploys per week: Medium', x: 198, y: 256, w: 42, h: 154, level: 'Medium' },
+    { id: 'bar-0-2', label: 'Deploys per week: High', x: 255, y: 256, w: 42, h: 154, level: 'High' },
+    { id: 'bar-0-3', label: 'Deploys per week: Elite', x: 313, y: 256, w: 42, h: 154, level: 'Elite' },
+    { id: 'bar-1-0', label: 'Lead time: Low', x: 559, y: 256, w: 42, h: 154, level: 'Low' },
+    { id: 'bar-1-1', label: 'Lead time: Medium', x: 617, y: 256, w: 42, h: 154, level: 'Medium' },
+    { id: 'bar-1-2', label: 'Lead time: High', x: 674, y: 256, w: 42, h: 154, level: 'High' },
+    { id: 'bar-1-3', label: 'Lead time: Elite', x: 731, y: 256, w: 42, h: 154, level: 'Elite' },
+    { id: 'bar-2-0', label: 'Failed deploys: Low', x: 978, y: 256, w: 42, h: 154, level: 'Low' },
+    { id: 'bar-2-1', label: 'Failed deploys: Medium', x: 1035, y: 256, w: 42, h: 154, level: 'Medium' },
+    { id: 'bar-2-2', label: 'Failed deploys: High', x: 1092, y: 256, w: 42, h: 154, level: 'High' },
+    { id: 'bar-2-3', label: 'Failed deploys: Elite', x: 1149, y: 256, w: 42, h: 154, level: 'Elite' },
+  ],
+  'ai-budget': [
+    { id: 'track', label: 'Monthly budget track ($0 to $80)', x: 108, y: 244, w: 1224, h: 114 },
+  ],
+};
+
+const hits = HITS_BY_SLUG[useCase.slug] || [];
+const plainTitle = detail.heading.replace(/\s*\n\s*/g, ' ').trim();
+const plainDesc = detail.desc.replace(/\s*\n\s*/g, ' ').trim();
 ---
 
 <V3Layout
-  title={`${uc.title} · NawaWork`}
-  description={`${uc.title} — ${uc.problemText}`}
+  title={`${plainTitle} | NawaWork`}
+  description={plainDesc}
+  bodyClass="v3-page-home v3-page-ucd"
 >
   <V3SubNav active="use-cases" />
 
-  <main id="main-content" class="v3-page">
-    <section id="top" class="v3s-hero">
-      <img src="/images/v3/cta-wave-halftone.png" alt="" aria-hidden="true" class="v3s-hero-bg" />
-      <div class="v3s-hero-inner">
-        <a href={`/v3/use-cases#${useCase.category.toLowerCase()}`} class="v3-eyebrow v3-eyebrow-hero" style="text-decoration:none;">
-          <span class="v3-eyebrow-label">{uc.category} · {uc.audience}</span>
-        </a>
-        <h1 class="v3s-hero-title">{uc.title}</h1>
-        <div class="v3s-hero-actions">
-          <a href="#demo" class="v3-btn-primary">Request eval</a>
-          <a href="#solution-flow" class="v3-btn-ghost">See how NawaWork solves it</a>
+  <main id="main-content" class="v3-page" data-uc-case={useCase.slug}>
+    <!-- 1. Detail Header Copy -->
+    <section id="top" class="v3-ucd-head">
+      <div class="v3s-ucd-container">
+        <nav class="v3-ucd-crumb" aria-label="Breadcrumb" data-nw-ucd-hero="0">
+          <a href="/use-cases" class="v3-ucd-crumb-link" data-nw-ucd-nav>
+            <Fragment set:html={arrowLeftRaw} />
+            <span>Use cases</span>
+          </a>
+          <span class="v3-ucd-crumb-slash" aria-hidden="true">/</span>
+          <span class="v3-ucd-crumb-cat">{detail.category}</span>
+        </nav>
+
+        <div class="v3-ucd-title-row">
+          <h1 class="v3-ucd-h1" data-nw-ucd-hero="1">{detail.heading}</h1>
+          <div class="v3-ucd-summary" data-nw-ucd-hero="2">
+            <p class="v3-ucd-desc">{detail.desc}</p>
+            <div class="v3-ucd-actions" data-nw-ucd-hero="3">
+              <a href="#demo" class="v3-btn-primary">Request eval</a>
+              <a href="/#agen" class="v3-hero-btn-dark">Watch demo</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="v3s-sec">
-      <div class="v3-container">
-        <div class="v3s-pill-strip">
-          <span class="v3s-strip-label">Use cases · {uc.category}</span>
-          <nav class="v3s-strip-pills" aria-label="Use cases in this category">
-            {siblings.map((sib) => (
-              <a
-                href={`/use-cases/${sib.slug}`}
-                class="v3s-strip-pill"
-                aria-current={sib.slug === useCase.slug ? 'page' : undefined}
-              >
-                {sib.en.title}
-              </a>
+    <!-- 2. Full-Bleed Inline SVG Illustration Band -->
+    <section class="v3-ucd-art-band" aria-label={`${plainTitle} diagram`} data-nw-ucd-band>
+      <div class="v3-ucd-art-scroll">
+        <div class="v3-ucd-art-inner" data-nw-ucd-stage={useCase.slug}>
+          <ArtComponent />
+          <div class="nw-ucd-overlay">
+            {hits.map((h) => (
+              <button
+                type="button"
+                class="nw-ucd-hit"
+                data-nw-uc-hit={h.id}
+                data-nw-level={h.level}
+                aria-label={h.label}
+                style={`left: calc(${h.x} / 1440 * 100%); top: calc(${h.y} / 520 * 100%); width: calc(${h.w} / 1440 * 100%); height: calc(${h.h} / 520 * 100%);`}
+              />
             ))}
-          </nav>
-        </div>
 
-        <div class="v3s-split">
-          <div class="v3s-panel">
-            <div>
-              <span class="v3s-kicker is-muted">{uc.problemLabel}</span>
-              <p class="v3s-prose-p">{uc.problemText}</p>
-            </div>
-            <div class="v3s-metrics-bar" style="grid-template-columns: 1fr;">
-              <div>
-                <span class="v3s-kicker" style="margin-bottom:8px;">Audience</span>
-                <div style="color:#f1f5f9;font-size:14.5px;font-weight:500;">{uc.audience}</div>
-              </div>
-            </div>
-          </div>
+            {useCase.slug === 'new-internal-app' && (
+              <>
+                <span class="nw-ucd-live-num" data-nw-live="0" aria-hidden="true" style="left:calc(808/1440*100%);top:calc(91/520*100%);font-size:2.4cqw;">13</span>
+                <span class="nw-ucd-live-num" data-nw-live="1" aria-hidden="true" style="left:calc(984/1440*100%);top:calc(91/520*100%);font-size:2.4cqw;">50</span>
+                <span class="nw-ucd-live-num" data-nw-live="2" aria-hidden="true" style="left:calc(1159/1440*100%);top:calc(91/520*100%);font-size:2.4cqw;">7</span>
+              </>
+            )}
 
-          <div class="v3s-panel" style="border-color: rgba(52, 211, 153, 0.28);">
-            <div class="v3s-panel-stack">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                <span class="v3s-kicker is-green">{uc.outcomeLabel}</span>
-                <span class={`v3s-kicker ${useCase.tested ? 'is-green' : 'is-amber'}`}>
-                  {useCase.tested ? 'Tested' : 'Roadmap'}
-                </span>
-              </div>
-              <ul class="v3s-check-list">
-                {uc.outcomePoints.map((pt) => (
-                  <li>
-                    <span class="v3s-chk-dot" aria-hidden="true">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
-                    </span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {useCase.slug === 'delivery-reporting' && (
+              <>
+                <span class="nw-ucd-live-num" data-nw-live="0" aria-hidden="true" style="left:calc(142/1440*100%);top:calc(119/520*100%);font-size:4.6cqw;">5.6</span>
+                <span class="nw-ucd-live-num" data-nw-live="1" aria-hidden="true" style="left:calc(559/1440*100%);top:calc(119/520*100%);font-size:4.6cqw;">1.6 h</span>
+              </>
+            )}
+
+            {useCase.slug === 'ai-budget' && (
+              <span class="nw-ucd-live-num" data-nw-live="budget" aria-hidden="true" style="left:calc(108/1440*100%);top:calc(106/520*100%);font-size:8.6cqw;">$62</span>
+            )}
+
+            <div class="nw-ucd-tooltip" data-nw-ucd-tooltip role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Solution Flow linked directly to /v3/features/[slug] -->
-    <section id="solution-flow" class="v3s-sec v3s-sec-alt">
-      <div class="v3-container">
-        <div class="v3s-panel-head">
-          <h2>{uc.stepsHeading}</h2>
-          <a href="/features" class="v3-btn-ghost">Browse 21 features →</a>
+    <!-- 3. Situation: Without vs With NawaWork -->
+    <section class="v3-ucd-sec" data-nw-ucd-sit>
+      <div class="v3s-ucd-container">
+        <div class="v3-ucd-sit-head" data-nw-ucd-sit-head>
+          <h2 class="v3-ucd-sit-h2" data-nw-ucd-sit-h>{detail.situationHeading}</h2>
+          <p class="v3-ucd-sit-desc" data-nw-ucd-sit-d>{detail.situationDesc}</p>
         </div>
 
-        <div class="v3s-steps-grid">
-          {uc.steps.map((step, idx) => (
-            step.featureSlug ? (
-              <a href={`/features/${step.featureSlug}`} class="v3-cobalt-card v3s-step-card">
-                <span class="v3s-step-num">0{idx + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-                <div class="v3s-idx-foot" style="margin-top:auto;">
-                  <span>{step.cta || 'Open feature'}</span>
-                  <span aria-hidden="true">→</span>
+        <div class="v3-ucd-compare">
+          <article class="v3-ucd-card is-without" data-nw-ucd-card="without">
+            <h3 class="v3-ucd-card-title">Without NawaWork</h3>
+            <ul class="v3-ucd-points">
+              {detail.withoutPoints.map((pt, i) => (
+                <li class="v3-ucd-point" data-nw-cmp-row={i} data-nw-without-row={i}>
+                  <span class="v3-ucd-badge" aria-hidden="true">
+                    <Fragment set:html={closeLineRaw} />
+                  </span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article class="v3-ucd-card is-with" data-nw-ucd-card="with">
+            <h3 class="v3-ucd-card-title">With NawaWork</h3>
+            <ul class="v3-ucd-points">
+              {detail.withPoints.map((pt, i) => (
+                <li class="v3-ucd-point" data-nw-cmp-row={i} data-nw-with-row={i}>
+                  <span class="v3-ucd-badge" data-nw-with-check={i} aria-hidden="true">
+                    <Fragment set:html={checkLineRaw} />
+                  </span>
+                  <span data-nw-with-text={i}>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Goes -->
+    <section class="v3-ucd-sec" data-nw-ucd-steps>
+      <div class="v3s-ucd-container">
+        <div class="v3-ucd-steps-wrap">
+          <h2 class="v3-ucd-section-h2" data-nw-ucd-steps-h>How it goes</h2>
+          <ol class="v3-ucd-steps-list">
+            {detail.steps.map((step, i) => {
+              const isKey = step.title === keyStepTitle;
+              return (
+                <li
+                  class="v3-ucd-step"
+                  data-nw-ucd-step={i}
+                  data-nw-step-owner={step.who}
+                  data-nw-key-step={isKey ? '1' : undefined}
+                >
+                  <span class="v3-ucd-step-line" data-nw-ucd-line={i} aria-hidden="true"></span>
+                  <h3 class="v3-ucd-step-title" data-nw-step-copy={i}>{step.title}</h3>
+                  <p class="v3-ucd-step-desc" data-nw-step-copy={i}>{step.desc}</p>
+                  <button
+                    type="button"
+                    class="v3-ucd-who-btn"
+                    data-nw-owner-btn={step.who}
+                    aria-pressed="false"
+                  >
+                    <span class="v3-ucd-who-dot-wrap" aria-hidden="true">
+                      <span class={`v3-ucd-who-dot ${whoClass[step.who]}`} data-nw-step-dot={i}></span>
+                      {isKey && <span class={`v3-ucd-who-ring ${whoClass[step.who]}`} data-nw-key-ring></span>}
+                    </span>
+                    <span>{step.who}</span>
+                  </button>
+                  {i === detail.steps.length - 1 && (
+                    <span class="v3-ucd-step-line is-bottom" data-nw-ucd-line={i + 1} aria-hidden="true"></span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Facts -->
+    <section class="v3-ucd-sec" data-nw-ucd-facts>
+      <div class="v3s-ucd-container">
+        <div class="v3-ucd-facts-grid">
+          {detail.facts.map((fact) => {
+            const p = parseFact(fact.value);
+            return (
+              <div class="v3-ucd-fact" data-nw-ucd-fact>
+                <div class="v3-ucd-fact-val">
+                  {p.animate ? (
+                    <>
+                      <span class="v3-ucd-sr-only">{fact.value}</span>
+                      <span
+                        aria-hidden="true"
+                        data-nw-fact-count={JSON.stringify({
+                          prefix: p.prefix,
+                          target: p.target,
+                          decimals: p.decimals,
+                          suffix: p.suffix,
+                        })}
+                      >
+                        {fact.value}
+                      </span>
+                    </>
+                  ) : (
+                    fact.value
+                  )}
                 </div>
-              </a>
-            ) : (
-              <article class="v3-cobalt-card v3s-step-card">
-                <span class="v3s-step-num">0{idx + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-              </article>
-            )
+                <div class="v3-ucd-fact-label">{fact.label}</div>
+              </div>
+            );
+          })}
+        </div>
+        <p class="v3-ucd-footnote" data-nw-ucd-footnote>{detail.footnote}</p>
+      </div>
+    </section>
+
+    <!-- 6. More Use Cases -->
+    <section class="v3-ucd-more-sec" data-nw-ucd-more>
+      <div class="v3s-ucd-container">
+        <h2 class="v3-ucd-section-h2" data-nw-ucd-more-h>More use cases</h2>
+        <div class="v3-ucd-more-grid">
+          {detail.more.map((rel) => (
+            <a
+              href={`/use-cases/${rel.slug}`}
+              class="v3-ucd-more-card"
+              data-nw-ucd-more-card
+              data-nw-ucd-nav
+            >
+              <span class="v3-ucd-more-cat">{rel.category}</span>
+              <h3 class="v3-ucd-more-title">{rel.title}</h3>
+              <p class="v3-ucd-more-desc">{rel.desc}</p>
+            </a>
           ))}
         </div>
       </div>
     </section>
-
-    <!-- Related Use Cases -->
-    {uc.relatedUseCases.length > 0 && (
-      <section class="v3s-sec">
-        <div class="v3-container">
-          <div class="v3s-panel-head">
-            <h2>{uc.relatedHeading}</h2>
-            <a href="/use-cases" class="v3-btn-ghost">All 12 scenarios</a>
-          </div>
-          <div class="v3s-card-grid">
-            {uc.relatedUseCases.map((rel) => (
-              <a href={`/use-cases/${rel.slug}`} class="v3-cobalt-card v3s-idx-card" style="min-height:190px;">
-                <div>
-                  <span class="v3s-kicker">{rel.kicker}</span>
-                  <h3 style="margin-top:12px;">{rel.title}</h3>
-                  <p>{rel.summary}</p>
-                </div>
-                <div class="v3s-idx-foot">
-                  <span>Open scenario</span>
-                  <span aria-hidden="true">→</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
   </main>
 
   <V3CtaFooter />
+
+  <script>
+    import '../../scripts/v3-uc-detail-motion';
+  </script>
 </V3Layout>

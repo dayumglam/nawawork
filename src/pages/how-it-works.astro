@@ -1,388 +1,368 @@
 ---
+import '../styles/v3-home-motion.css';
+import '../styles/v3-hiw-motion.css';
 import V3Layout from '../layouts/V3Layout.astro';
 import V3SubNav from '../components/v3/V3SubNav.astro';
 import V3CtaFooter from '../components/v3/V3CtaFooter.astro';
-import { FEATURES, PART_META } from '../data/catalog';
+import ArtHiwBoard from '../components/v3/art/ArtHiwBoard.astro';
+import ArtHiwDocSplit from '../components/v3/art/ArtHiwDocSplit.astro';
+import ArtHiwTools from '../components/v3/art/ArtHiwTools.astro';
+import ArtHiwPlan from '../components/v3/art/ArtHiwPlan.astro';
+import ArtHiwDecisions from '../components/v3/art/ArtHiwDecisions.astro';
+import ArtHiwTests from '../components/v3/art/ArtHiwTests.astro';
+import ArtHiwCost from '../components/v3/art/ArtHiwCost.astro';
 
-const flowSteps = [
-  {
-    num: '1',
-    code: '01 · REQUIREMENT',
-    title: 'Requirement',
-    desc: 'Analyst reads specs and drafts clarification questions.',
-    actor: 'Team answers',
-    contract: 'PRD intake -> Clarification questions & locked scope boundaries',
-  },
-  {
-    num: '2',
-    code: '02 · STORY',
-    title: 'Story',
-    desc: 'Turns epics into structured stories and initial test cases.',
-    actor: 'Team pushes to backlog',
-    contract: 'Measurable acceptance criteria -> Draft stories & assertions',
-  },
-  {
-    num: '3',
-    code: '03 · PLAN',
-    title: 'Plan',
-    desc: 'Planner inspects repositories and drafts the technical plan.',
-    actor: 'Team approves',
-    contract: 'Target file map & module risk estimate approved pre-build',
-  },
-  {
-    num: '4',
-    code: '04 · BUILD',
-    title: 'Build',
-    desc: 'Writes failing tests first, then implements verified diff.',
-    actor: 'Agent (sandbox)',
-    contract: 'Container isolated execution: TDD RED -> GREEN on isolated branch',
-  },
-  {
-    num: '5',
-    code: '05 · REVIEW',
-    title: 'Review',
-    desc: 'AI reviewer checks every diff across 4 mandatory CI gates.',
-    actor: 'Team to staging',
-    contract: 'Lint, strict typecheck, tests, secret scan & compact PR audit',
-  },
-  {
-    num: '6',
-    code: '06 · STAGING',
-    title: 'Staging',
-    desc: 'Deploys clean image to staging and runs health checks.',
-    actor: 'Automatic deploy',
-    contract: 'Clean image -> Automatic staging smoke check verification',
-  },
-  {
-    num: '7',
-    code: '07 · PRODUCTION',
-    title: 'Production',
-    desc: 'Promotes staging image after explicit final lead approval.',
-    actor: 'Team lead sign-off',
-    contract: 'Audited staging image ready with final engineering lead sign-off',
-  },
+const boardLabels = [
+  { idx: 0, eyebrow: '01  AGENTS', isTeam: false, title: 'Agents read the requirement', side: 'right', x: 44, y: 56 },
+  { idx: 1, eyebrow: '02  YOUR TEAM', isTeam: true, title: 'Your team approves the plan', side: 'left', x: 910, y: 36 },
+  { idx: 2, eyebrow: '03  AGENTS', isTeam: false, title: 'Agents build, tests first', side: 'right', x: 44, y: 458 },
+  { idx: 3, eyebrow: '04  YOUR TEAM', isTeam: true, title: 'Your team releases', side: 'left', x: 910, y: 458 },
 ];
 
-const coreAgents = [
-  {
-    code: 'AGENT 01',
-    name: 'Analyst',
-    desc: 'Reads requirements, drafts clarifying questions and ready stories.',
-    icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
-  },
-  {
-    code: 'AGENT 02',
-    name: 'Triage',
-    desc: 'Sorts and classifies incoming tickets from every connected source.',
-    icon: '<path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 14l3 3-3 3"/>',
-  },
-  {
-    code: 'AGENT 03',
-    name: 'Planner',
-    desc: 'Reads every target repository and authors the implementation plan.',
-    icon: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
-  },
-  {
-    code: 'AGENT 04',
-    name: 'Builder',
-    desc: 'Writes failing tests first, then builds and verifies patches in sandbox.',
-    icon: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
-  },
-  {
-    code: 'AGENT 05',
-    name: 'Reviewer',
-    desc: 'Inspects every pull request diff against gates and issues its verdict.',
-    icon: '<path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/>',
-  },
-  {
-    code: 'AGENT 06',
-    name: 'Fixer',
-    desc: 'Repairs red CI checks inside strict retry and attempt boundaries.',
-    icon: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>',
-  },
+const stagingErrorSteps = [
+  'Sentry finds an error',
+  'Triage opens a ticket',
+  'Planner writes a fix plan',
+  'Autopilot or your team approves',
+  'A test reproduces it, then the fix',
+  'Your team releases to staging',
 ];
 
-const availableIntegrations = [
-  'GitHub (App) for repositories and pull requests',
-  'Slack for tickets and team notifications',
-  'Linear as tracker (optional)',
-  'Sentry for errors to tickets',
-  'Anthropic API or Amazon Bedrock as model provider',
-  'Every core capability listed on this page',
+const redCiSteps = [
+  'A pull request is opened',
+  'CI fails',
+  'The Fixer repairs it',
+  'CI turns green',
+  'AI review and secret scan',
+  'Your team releases to staging',
 ];
 
-const notYetIntegrations = [
-  'Microsoft Teams, Jira, Microsoft Planner and Bitbucket',
-  'Features still in design are never listed as available',
-];
-
-const roles = [
+const limits = [
   {
-    role: 'Workspace admin',
-    scope: 'Workspace scope',
-    rights: 'Connections, projects, members, budgets, skill approval',
-    decisions: 'Connect GitHub and Slack, set monthly budgets, approve skill versions',
-    ai: false,
+    title: 'Main stays untouched',
+    desc: 'A failed ticket stops at that stage and waits for you.',
   },
   {
-    role: 'Team lead',
-    scope: 'Project lead',
-    rights: 'Agents and members of their assigned projects',
-    decisions: 'Approve plans and releases, accept tickets on staging, release to production',
-    ai: false,
+    title: 'Production needs a person',
+    desc: 'Autopilot never releases there. A team lead or admin does.',
   },
   {
-    role: 'Engineer',
-    scope: 'Project contributor',
-    rights: 'Tickets inside their active projects',
-    decisions: 'Create tickets, approve or revise plans, release verified builds to staging',
-    ai: false,
+    title: 'Models in your cloud',
+    desc: 'Run through your own AWS Bedrock. Keys are never shown.',
   },
   {
-    role: 'Platform admin (Nawatech)',
-    scope: 'Platform guardrail',
-    rights: 'Models, per-workspace limits, platform health',
-    decisions: 'Select model providers and enforce hard caps workspaces cannot raise',
-    ai: false,
-  },
-  {
-    role: 'AI agent',
-    scope: 'Isolated branch',
-    rights: 'Works strictly on isolated branches',
-    decisions: 'Write plans, tests, code and reviews. With Autopilot: approve plans and release staging on green CI',
-    ai: true,
+    title: 'Every step recorded',
+    desc: 'Approvals, rule versions and agent context, ready for audit.',
   },
 ];
 ---
 
 <V3Layout
   title="How It Works | NawaWork"
-  description="Explore the isolated software workflow from specification document to verified production release, backed by six core agents and team checkpoints."
+  description="From client document to tested code on staging. Agents do the work in between while the plan and the release stay with your team."
+  bodyClass="v3-page-home v3-page-hiw"
 >
   <V3SubNav active="how-it-works" />
 
   <main id="main-content" class="v3-page">
-    <!-- Hero -->
-    <section id="top" class="v3s-hero">
-      <img src="/images/v3/cta-wave-halftone.png" alt="" aria-hidden="true" class="v3s-hero-bg" />
-      <div class="v3s-hero-inner">
-        <span class="v3-eyebrow v3-eyebrow-hero">
-          <span class="v3-eyebrow-label">NawaWork Architecture · Step by Step</span>
+    <!-- Dark Obsidian Hero + Overlapping Isometric Flow Board -->
+    <section id="top" class="v3s-hero-v2">
+      <div class="v3s-hero-v2-top">
+        <span class="v3-eyebrow v3-eyebrow-hero" data-nw-hiw-hero="0">
+          <span class="v3-eyebrow-label">How it works</span>
         </span>
-        <h1 class="v3s-hero-title">
-          How NawaWork works,<br />
-          <span class="v3s-hero-muted">step by step</span>
+        <h1 class="v3s-hero-v2-title" data-nw-hiw-hero="1">
+          From client document to tested code on staging
         </h1>
-        <p class="v3s-hero-sub">
-          Explore the isolated software workflow from specification document to verified production release, backed by six core agents and team checkpoints.
+        <p class="v3s-hero-v2-sub" data-nw-hiw-hero="2">
+          Agents do the work in between. The two decisions that matter, the plan and the release, stay with your team.
         </p>
-        <div class="v3s-hero-actions">
+        <div class="v3s-hero-v2-actions" data-nw-hiw-hero="3">
           <a href="#demo" class="v3-btn-primary">Request eval</a>
-          <a href="#the-flow" class="v3-btn-ghost">Explore 7-stage flow</a>
+          <a href="/#agen" class="v3-hero-btn-dark">Watch demo</a>
         </div>
       </div>
-    </section>
 
-    <!-- 4 Phases Overview -->
-    <section id="overview" class="v3s-sec">
-      <div class="v3-container">
-        <div class="v3s-sec-head">
-          <div class="v3s-sec-head-left">
-            <span class="v3-eyebrow"><span class="v3-eyebrow-label">Overview</span></span>
-            <h2 class="v3-h2">Four phases, one verification standard</h2>
+      <div class="v3s-iso-stage">
+        <div class="v3s-iso-backdrop" aria-hidden="true" data-nw-hiw-hero-bg data-nw-parallax-bg>
+          <img src="/images/v3/agents-blue-halftone.png" alt="" loading="eager" />
+        </div>
+
+        <div class="nw-hiw-board" data-nw-hiw-card="board">
+          <div class="nw-hiw-board-art">
+            <ArtHiwBoard />
+            <div class="nw-html-layer">
+              {[
+                { idx: 0, x: 301, y: 183, label: '01 Agents read the requirement' },
+                { idx: 1, x: 511, y: 91, label: '02 Your team approves the plan' },
+                { idx: 2, x: 511, y: 297, label: '03 Agents build, tests first' },
+                { idx: 3, x: 721, y: 205, label: '04 Your team releases' },
+              ].map((b) => (
+                <button
+                  type="button"
+                  class="nw-hit"
+                  data-nw-board-hit={b.idx}
+                  aria-label={b.label}
+                  tabindex="-1"
+                  style={`left: calc(${b.x} / 1224 * 100%); top: calc(${b.y} / 531 * 100%); width: calc(202 / 1224 * 100%); height: calc(126 / 531 * 100%);`}
+                />
+              ))}
+            </div>
           </div>
-          <p class="v3s-sec-head-right">
-            4 core phases, 7 flow stages, and 6 specialized agents. Drill into any phase below to browse the connected capabilities.
-          </p>
-        </div>
 
-        <div class="v3s-card-grid is-2col">
-          {PART_META.map((part) => {
-            const count = FEATURES.filter((f) => f.part === part.part).length;
-            return (
-              <a href={`/features#${part.id}`} class="v3-cobalt-card v3s-idx-card">
-                <div>
-                  <div class="v3s-idx-top">
-                    <span class="v3s-kicker">{part.code}</span>
-                    <span class="v3s-kicker is-muted">{count} features</span>
-                  </div>
-                  <h3>{part.titleEn}</h3>
-                  <p>{part.descEn}</p>
-                </div>
-                <div class="v3s-idx-foot">
-                  <span>Browse {part.code}</span>
-                  <span aria-hidden="true">↗</span>
-                </div>
-              </a>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-
-    <!-- 7-Stage Flow Stepper -->
-    <section id="the-flow" class="v3s-sec v3s-sec-alt">
-      <div class="v3-container">
-        <div class="v3s-sec-head">
-          <div class="v3s-sec-head-left">
-            <span class="v3-eyebrow"><span class="v3-eyebrow-label">The Flow</span></span>
-            <h2 class="v3-h2">One flow, from document to release</h2>
-          </div>
-          <p class="v3s-sec-head-right">
-            Agents do the technical work inside isolated sandboxes. Your team decides at every critical checkpoint.
-          </p>
-        </div>
-
-        <div class="v3s-flow-shell" data-v3-flow>
-          <div class="v3s-flow-rail" role="tablist" aria-label="7-stage NawaWork workflow">
-            {flowSteps.map((step, idx) => (
+          <div class="nw-hiw-labels-wrap">
+            {boardLabels.map((l) => (
               <button
                 type="button"
-                role="tab"
-                class={`v3s-flow-btn${idx === 3 ? ' is-active' : ''}`}
-                aria-selected={idx === 3 ? 'true' : 'false'}
-                data-step-num={step.num}
-                data-step-contract={step.contract}
-                data-step-actor={step.actor}
+                class={`nw-hiw-label is-${l.side}`}
+                data-nw-board-btn={l.idx}
+                style={`left: calc(${l.x} / 1224 * 100%); top: calc(${l.y} / 531 * 100%); width: calc(270 / 1224 * 100%);`}
               >
-                <span class="v3s-flow-code">{step.code}</span>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-                <span class="v3s-flow-actor">{step.actor}</span>
+                <span class={`nw-hiw-eyebrow${l.isTeam ? ' is-team' : ''}`}>{l.eyebrow}</span>
+                <span class="nw-hiw-ltitle">{l.title}</span>
               </button>
             ))}
           </div>
-          <div class="v3s-flow-readout">
-            <div class="v3s-flow-readout-left">
-              <span class="v3s-kicker is-green" data-flow-step-badge>STEP 4 OF 7</span>
-              <strong data-flow-contract>{flowSteps[3].contract}</strong>
-            </div>
-            <span class="v3s-flow-hint">Click or use ← → keys to inspect</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6 Core Agents -->
-    <section id="the-agents" class="v3s-sec">
+    <!-- Asymmetric Bento Diagram (6 inline SVG animated cards) -->
+    <section id="inside-ticket" class="v3s-sec">
       <div class="v3-container">
-        <div class="v3s-sec-head">
+        <div class="v3s-sec-head" data-nw-hiw-head>
           <div class="v3s-sec-head-left">
-            <span class="v3-eyebrow"><span class="v3-eyebrow-label">The Agents</span></span>
-            <h2 class="v3-h2">Six core agents, one job each</h2>
+            <h2 class="v3-h2">What happens inside a ticket</h2>
           </div>
-          <p class="v3s-sec-head-right">
-            Model, reasoning effort, and budget set per agent. Add up to 6 custom agents tailored to your workflow.
-          </p>
         </div>
 
-        <div class="v3s-card-grid">
-          {coreAgents.map((ag) => (
-            <article class="v3-cobalt-card v3s-idx-card" style="min-height: 186px; gap: 16px;">
-              <div>
-                <div class="v3s-idx-top">
-                  <span class="v3-icon-squircle">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <Fragment set:html={ag.icon} />
-                    </svg>
+        <div class="v3s-hiw-bento-upper">
+          <div class="v3s-hiw-col">
+            <!-- 01 / Document to work -->
+            <article class="nw-hiw-card nw-hiw-card-doc" data-nw-hiw-card="docsplit">
+              <div class="nw-hiw-head">
+                <h3 class="nw-hiw-head-title">One document, split into work</h3>
+                <p class="nw-hiw-head-desc">
+                  Agents read every section. Unclear parts become questions, the rest becomes stories and tests.
+                </p>
+              </div>
+              <div class="nw-hiw-card-art">
+                <ArtHiwDocSplit />
+                <div class="nw-html-layer">
+                  <span
+                    class="nw-lbl nw-lbl-mono"
+                    data-nw-el="source-lbl"
+                    style="left: calc(30 / 744 * 100%); top: calc(253 / 440 * 100%); font-size: clamp(7.5px, 1.88cqw, 14px); font-weight: 500; color: #FFFFFF;"
+                  >
+                    REQUIREMENT
                   </span>
-                  <span class="v3s-kicker is-muted">{ag.code}</span>
+
+                  {[
+                    { key: '0', num: 7, label: 'Client questions', ny: 132, ly: 164 },
+                    { key: '1', num: 13, label: 'Stories', ny: 235, ly: 267 },
+                    { key: '2', num: 50, label: 'Test cases', ny: 338, ly: 370 },
+                  ].map((r) => (
+                    <>
+                      <button
+                        type="button"
+                        class="nw-hit nw-dimmable"
+                        data-nw-hit
+                        data-nw-group-btn={r.key}
+                        aria-label={`Highlight ${r.num} ${r.label}`}
+                        style={`left: calc(239 / 744 * 100%); top: calc(${r.ny - 12} / 440 * 100%); width: calc(490 / 744 * 100%); height: calc(82 / 440 * 100%);`}
+                      />
+                      <span
+                        class="nw-lbl nw-dimmable"
+                        data-nw-group={r.key}
+                        data-nw-el={`out-${r.key}`}
+                        style={`left: calc(592 / 744 * 100%); top: calc(${r.ny} / 440 * 100%); font-family: var(--v3-font-display); font-size: clamp(13px, 3.2cqw, 24px); font-weight: 600; line-height: 1.25; color: #FFFFFF;`}
+                      >
+                        <span data-nw-count={r.num} data-nw-dec="0">{r.num}</span>
+                      </span>
+                      <span
+                        class="nw-lbl nw-dimmable"
+                        data-nw-group={r.key}
+                        data-nw-el={`lbl-${r.key}`}
+                        style={`left: calc(592 / 744 * 100%); top: calc(${r.ly} / 440 * 100%); font-size: clamp(8px, 1.88cqw, 14px); color: #8B8F99;`}
+                      >
+                        {r.label}
+                      </span>
+                    </>
+                  ))}
                 </div>
-                <h3>{ag.name}</h3>
-                <p>{ag.desc}</p>
               </div>
             </article>
-          ))}
+
+            <!-- 02 / Tools -->
+            <article class="nw-hiw-card nw-hiw-card-tools" data-nw-hiw-card="tools">
+              <div class="nw-hiw-head">
+                <h3 class="nw-hiw-head-title">Works with the tools you use</h3>
+                <p class="nw-hiw-head-desc">
+                  GitHub, Slack, Linear and Sentry today. There is a built-in backlog if you have no tracker.
+                </p>
+              </div>
+              <div class="nw-hiw-card-art">
+                <ArtHiwTools />
+              </div>
+            </article>
+          </div>
+
+          <div class="v3s-hiw-col">
+            <!-- 03 / Plan -->
+            <article class="nw-hiw-card nw-hiw-card-plan" data-nw-hiw-card="plan" tabindex="0" aria-label="A plan before any code">
+              <div class="nw-hiw-head">
+                <h3 class="nw-hiw-head-title">A plan before any code</h3>
+                <p class="nw-hiw-head-desc">
+                  Files, tests and risks are listed first, so you can approve or ask for changes.
+                </p>
+              </div>
+              <ArtHiwPlan />
+              <div class="nw-html-layer">
+                <div
+                  class="nw-lbl"
+                  data-nw-el="bubble-text"
+                  style="left: calc(256 / 460 * 100%); top: calc(168 / 250 * 100%); width: calc(148 / 460 * 100%); text-align: center; font-size: clamp(10px, 3.2cqw, 15px); font-weight: 500; color: #FFFFFF; transform-origin: 100% 100%;"
+                >
+                  Plan ready in <span data-nw-el="plan-num" style="display: inline-block; min-width: 2ch; text-align: right;">29</span> s
+                </div>
+              </div>
+            </article>
+
+            <!-- 04 / Decisions -->
+            <article class="nw-hiw-card nw-hiw-card-dec" data-nw-hiw-card="decisions">
+              <div class="nw-hiw-head">
+                <h3 class="nw-hiw-head-title">Your team decides</h3>
+                <p class="nw-hiw-head-desc">
+                  Two decisions stay with people: the plan and the release. Agents handle the steps in between.
+                </p>
+              </div>
+              <ArtHiwDecisions />
+              <div class="nw-html-layer">
+                {[
+                  { idx: 0, x: 0, y: 216, label: 'Spec document' },
+                  { idx: 1, x: 0, y: 342, label: 'Plan document' },
+                  { idx: 2, x: 348, y: 216, label: 'PR review document' },
+                  { idx: 3, x: 348, y: 342, label: 'Release document' },
+                ].map((d) => (
+                  <button
+                    type="button"
+                    class="nw-hit"
+                    data-nw-hit
+                    data-nw-dec-btn={d.idx}
+                    aria-label={d.label}
+                    style={`left: calc(${d.x} / 460 * 100%); top: calc(${d.y} / 490 * 100%); width: calc(112 / 460 * 100%); height: calc(92 / 490 * 100%); border-radius: 10px;`}
+                  />
+                ))}
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="v3s-hiw-bento-lower">
+          <!-- 05 / Tests -->
+          <article class="nw-hiw-card nw-hiw-card-tests" data-nw-hiw-card="tests" tabindex="0" aria-label="Tests come before the code">
+            <div class="nw-hiw-head">
+              <h3 class="nw-hiw-head-title">Tests come before the code</h3>
+              <p class="nw-hiw-head-desc">
+                Tests fail first, then the code makes them pass. RED to GREEN on every ticket.
+              </p>
+            </div>
+            <ArtHiwTests />
+            <div class="nw-html-layer">
+              <span
+                class="nw-lbl nw-lbl-mono"
+                data-nw-el="scan-lbl"
+                style="left: calc(96 / 624 * 100%); top: calc(237 / 360 * 100%); font-size: clamp(9px, 2.25cqw, 14px); font-weight: 500; color: #FFFFFF;"
+              >
+                TESTING…
+              </span>
+            </div>
+          </article>
+
+          <!-- 06 / Cost -->
+          <article class="nw-hiw-card nw-hiw-card-cost" data-nw-hiw-card="cost" tabindex="0" aria-label="You see what each ticket costs">
+            <div class="nw-hiw-head">
+              <h3 class="nw-hiw-head-title">
+                You see what<br />each ticket costs
+              </h3>
+              <p class="nw-hiw-head-desc">Tokens and spend, down to every stage.</p>
+            </div>
+            <ArtHiwCost />
+            <div class="nw-html-layer">
+              <div
+                class="nw-lbl nw-hiw-cost-num"
+                data-nw-el="cost-num"
+                style="left: calc(30 / 580 * 100%); top: calc(222 / 360 * 100%); font-family: var(--v3-font-display); font-size: clamp(28px, 10.3cqw, 60px); font-weight: 600; line-height: 1.13; letter-spacing: -0.04em;"
+              >
+                $0.65
+              </div>
+              <span
+                class="nw-lbl"
+                style="left: calc(32 / 580 * 100%); top: calc(298 / 360 * 100%); font-size: clamp(9.5px, 2.4cqw, 14px); color: #8B8F99;"
+              >
+                AI cost for the first ticket
+              </span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Integrations -->
-    <section id="integrations" class="v3s-sec v3s-sec-alt">
+    <!-- Other Starting Points -->
+    <section id="starting-points" class="v3s-sec v3s-sec-alt" data-nw-hiw-starts>
       <div class="v3-container">
-        <div class="v3s-sec-head">
-          <div class="v3s-sec-head-left">
-            <span class="v3-eyebrow"><span class="v3-eyebrow-label">Integrations</span></span>
-            <h2 class="v3-h2">What is available today</h2>
-          </div>
-          <p class="v3s-sec-head-right">
-            We only list integrations and workflow capabilities that are shipping and active today.
-          </p>
+        <div class="v3s-sec-head-left" data-nw-starts-head style="max-width: 680px;">
+          <span class="v3-eyebrow"><span class="v3-eyebrow-label">Other starting points</span></span>
+          <h2 class="v3-h2">A ticket can also start from an error or a red build</h2>
         </div>
 
-        <div class="v3s-split">
-          <div class="v3s-panel">
-            <div class="v3s-panel-stack">
-              <div>
-                <span class="v3s-kicker is-green">Production ready</span>
-                <h3 class="v3s-prose-h2">Available now</h3>
-                <p class="v3s-prose-p">Ready to wire up from day one on your workspace.</p>
-              </div>
-              <ul class="v3s-check-list">
-                {availableIntegrations.map((item) => (
-                  <li>
-                    <span class="v3s-chk-dot" aria-hidden="true">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div class="v3s-starts-grid">
+          <div class="v3s-starts-col">
+            <h3 data-nw-starts-head>Staging error to fix</h3>
+            <ol class="v3s-starts-list">
+              {stagingErrorSteps.map((text, idx) => (
+                <li data-nw-starts-row={idx}>
+                  {idx === 0 && <span class="v3s-starts-line v3s-starts-row-top" data-nw-starts-line={idx} aria-hidden="true"></span>}
+                  <span class="v3s-starts-num" data-nw-starts-content={idx}>{idx + 1}</span>
+                  <span class="v3s-starts-text" data-nw-starts-content={idx}>{text}</span>
+                  <span class="v3s-starts-line" data-nw-starts-line={idx + 1} aria-hidden="true"></span>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <div class="v3s-panel" style="border-color: rgba(255,255,255,0.09);">
-            <div class="v3s-panel-stack">
-              <div>
-                <span class="v3s-kicker is-muted">Not in scope yet</span>
-                <h3 class="v3s-prose-h2">Not yet available</h3>
-                <p class="v3s-prose-p">Not supported today and never presented as ready before production verification.</p>
-              </div>
-              <ul class="v3s-check-list">
-                {notYetIntegrations.map((item) => (
-                  <li>
-                    <span class="v3s-kicker is-muted" style="height:19px;width:19px;padding:0;justify-content:center;flex-shrink:0;" aria-hidden="true">–</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <a href="#demo" class="v3-btn-ghost">Raise an integration request →</a>
-            </div>
+          <div class="v3s-starts-col">
+            <h3 data-nw-starts-head>Red CI fixed automatically</h3>
+            <ol class="v3s-starts-list">
+              {redCiSteps.map((text, idx) => (
+                <li data-nw-starts-row={idx}>
+                  {idx === 0 && <span class="v3s-starts-line v3s-starts-row-top" data-nw-starts-line={idx} aria-hidden="true"></span>}
+                  <span class="v3s-starts-num" data-nw-starts-content={idx}>{idx + 1}</span>
+                  <span class="v3s-starts-text" data-nw-starts-content={idx}>{text}</span>
+                  <span class="v3s-starts-line" data-nw-starts-line={idx + 1} aria-hidden="true"></span>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Roles Matrix (Hairline Table) -->
-    <section id="roles" class="v3s-sec">
+    <!-- Limits -->
+    <section id="limits" class="v3s-sec" data-nw-hiw-limits>
       <div class="v3-container">
-        <div class="v3s-sec-head">
-          <div class="v3s-sec-head-left">
-            <span class="v3-eyebrow"><span class="v3-eyebrow-label">Roles &amp; Permissions</span></span>
-            <h2 class="v3-h2">Who decides what</h2>
-          </div>
-          <p class="v3s-sec-head-right">
-            Everyone acts within clear workspace rights. AI agents never release directly to production.
-          </p>
+        <div class="v3s-sec-head-left" data-nw-hiw-head style="max-width: 640px;">
+          <span class="v3-eyebrow"><span class="v3-eyebrow-label">Limits</span></span>
+          <h2 class="v3-h2">Fast work, inside your limits</h2>
         </div>
 
-        <div class="v3s-roles-table">
-          <div class="v3s-role-row is-head" aria-hidden="true">
-            <span>Role</span>
-            <span>Rights</span>
-            <span>Typical decisions</span>
-          </div>
-          {roles.map((r) => (
-            <div class={`v3s-role-row${r.ai ? ' is-ai' : ''}`}>
-              <div class="v3s-role-name">
-                <strong>{r.role}</strong>
-                <span class={`v3s-kicker ${r.ai ? 'is-green' : 'is-muted'}`} style="margin-top:8px;">{r.scope}</span>
-              </div>
-              <p>{r.rights}</p>
-              <p>{r.decisions}</p>
-            </div>
+        <div class="v3s-limits-grid">
+          {limits.map((item, idx) => (
+            <article class="v3s-limit-item" data-nw-limit-col={idx}>
+              <span class="v3s-limit-line" data-nw-limit-line aria-hidden="true"></span>
+              <h3 data-nw-limit-copy>{item.title}</h3>
+              <p data-nw-limit-copy>{item.desc}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -390,40 +370,8 @@ const roles = [
   </main>
 
   <V3CtaFooter />
+
+  <script>
+    import '../scripts/v3-hiw-motion';
+  </script>
 </V3Layout>
-
-<script>
-  const root = document.querySelector('[data-v3-flow]');
-  if (root) {
-    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-step-num]'));
-    const badge = root.querySelector<HTMLElement>('[data-flow-step-badge]');
-    const contract = root.querySelector<HTMLElement>('[data-flow-contract]');
-
-    const select = (target: HTMLButtonElement) => {
-      btns.forEach((b) => {
-        const on = b === target;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-        b.tabIndex = on ? 0 : -1;
-      });
-      if (badge) badge.textContent = `STEP ${target.dataset.stepNum} OF ${btns.length}`;
-      if (contract) contract.textContent = target.dataset.stepContract || '';
-    };
-
-    btns.forEach((btn, idx) => {
-      btn.addEventListener('click', () => select(btn));
-      btn.addEventListener('keydown', (e) => {
-        let next = -1;
-        if (e.key === 'ArrowRight') next = (idx + 1) % btns.length;
-        if (e.key === 'ArrowLeft') next = (idx - 1 + btns.length) % btns.length;
-        if (e.key === 'Home') next = 0;
-        if (e.key === 'End') next = btns.length - 1;
-        if (next >= 0) {
-          e.preventDefault();
-          select(btns[next]);
-          btns[next].focus();
-        }
-      });
-    });
-  }
-</script>

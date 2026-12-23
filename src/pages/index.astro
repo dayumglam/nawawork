@@ -9,6 +9,7 @@ import '@fontsource/geist-mono/400.css';
 import '@fontsource/geist-mono/500.css';
 import '../styles/v3.css';
 import '../styles/v3-card-motion.css';
+import '../styles/v3-home-motion.css';
 import V3Hero from '../components/v3/V3Hero.astro';
 import V3ShiftBento from '../components/v3/V3ShiftBento.astro';
 import V3Agents from '../components/v3/V3Agents.astro';
@@ -31,7 +32,7 @@ import V3CtaFooter from '../components/v3/V3CtaFooter.astro';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>NawaWork — The Software Factory Built for Modern Engineering Teams</title>
   </head>
-  <body class="v3-body">
+  <body class="v3-body v3-page-home">
     <V3Hero />
     <main id="main-content" class="v3-page">
       <V3ShiftBento />
@@ -42,67 +43,8 @@ import V3CtaFooter from '../components/v3/V3CtaFooter.astro';
     </main>
     <V3CtaFooter />
 
-    <script is:inline>
-      (() => {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const targets = document.querySelectorAll(
-          '.v3-cobalt-card, .v3-agents-orbit-wrap, .v3-agent-step, .v3-alur-art-img, .v3-faq-cta-frame'
-        );
-
-        if (reduced || !('IntersectionObserver' in window)) {
-          targets.forEach((el) => el.classList.add('is-in', 'is-settled'));
-          return;
-        }
-
-        document.documentElement.classList.add('v3-motion-ready');
-
-        // Non-uniform shrinking stagger offsets per group container
-        const delays = [0, 75, 135, 185];
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              const el = entry.target;
-              const parent = el.parentElement;
-              const siblings = parent
-                ? Array.from(parent.children).filter((c) => c.matches(el.tagName + '.' + Array.from(el.classList)[0]))
-                : [el];
-              const idx = Math.max(0, siblings.indexOf(el));
-              const d = delays[Math.min(idx, delays.length - 1)];
-              el.style.transitionDelay = d + 'ms';
-              el.classList.add('is-in');
-              io.unobserve(el);
-              setTimeout(() => {
-                el.style.transitionDelay = '';
-                el.classList.add('is-settled');
-              }, d + 620);
-            });
-          },
-          { threshold: 0.14, rootMargin: '0px 0px -36px 0px' }
-        );
-
-        targets.forEach((el) => io.observe(el));
-
-        // Pointer spotlight (hover-capable fine pointers only, rAF-throttled)
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          document.querySelectorAll('.v3-cobalt-card, .v3-faq-cta-frame').forEach((card) => {
-            let raf = 0;
-            let lastX = 0;
-            let lastY = 0;
-            card.addEventListener('pointermove', (e) => {
-              const rect = card.getBoundingClientRect();
-              lastX = e.clientX - rect.left;
-              lastY = e.clientY - rect.top;
-              if (raf) return;
-              raf = requestAnimationFrame(() => {
-                card.style.setProperty('--mx', lastX + 'px');
-                card.style.setProperty('--my', lastY + 'px');
-                raf = 0;
-              });
-            });
-          });
-        }
-      })();
+    <script>
+      import '../scripts/v3-home-motion';
     </script>
   </body>
 </html>

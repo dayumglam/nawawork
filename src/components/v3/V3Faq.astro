@@ -36,7 +36,7 @@ const faqs = [
 <section id="faq" class="v3-band">
   <div class="v3-container v3-faq-grid">
     <div class="v3-faq-left">
-      <div class="v3-faq-copy">
+      <div class="v3-faq-copy" data-nw-section-head>
         <span class="v3-eyebrow"><span class="v3-eyebrow-label">FAQ</span></span>
         <h2 class="v3-h2-alur">
           What engineering<br />
@@ -54,14 +54,17 @@ const faqs = [
             <h3>Still evaluating fit?</h3>
             <p>A 15-minute call covers the rest.</p>
           </div>
-          <a href="#demo" class="v3-btn-primary">Book a walkthrough &nbsp;→</a>
+          <a href="#demo" class="v3-btn-primary v3-faq-walkthrough">
+            <span>Book a walkthrough</span>
+            <span class="nw-btn-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>
 
-    <div class="v3-faq-list" data-v3-faq>
+    <div class="v3-faq-list" data-nw-faq>
       {faqs.map((item, idx) => (
-        <div class={`v3-faq-item${item.open ? ' is-open' : ''}`}>
+        <div class={`v3-faq-item${item.open ? ' is-open' : ''}`} data-nw-faq-item={idx}>
           <button
             type="button"
             class="v3-faq-trigger"
@@ -72,25 +75,12 @@ const faqs = [
             <span class="v3-faq-icon" aria-hidden="true"></span>
           </button>
           <div id={`v3-faq-panel-${idx}`} class="v3-faq-panel" role="region">
-            <p class="v3-faq-answer">{item.a}</p>
+            <div class="v3-faq-panel-inner">
+              <p class="v3-faq-answer">{item.a}</p>
+            </div>
           </div>
         </div>
       ))}
     </div>
   </div>
 </section>
-
-<script>
-  const faqRoot = document.querySelector('[data-v3-faq]');
-  if (faqRoot) {
-    faqRoot.querySelectorAll<HTMLButtonElement>('.v3-faq-trigger').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.v3-faq-item');
-        if (!item) return;
-        const willOpen = !item.classList.contains('is-open');
-        item.classList.toggle('is-open', willOpen);
-        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-      });
-    });
-  }
-</script>

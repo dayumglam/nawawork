@@ -1,5 +1,6 @@
 ---
 import BrandMark from '../BrandMark.astro';
+import ArtFooterWatermark from './art/ArtFooterWatermark.astro';
 
 const cols = [
   {
@@ -36,24 +37,26 @@ const cols = [
 ];
 ---
 
-<section id="demo" class="v3-cta-band">
+<section id="demo" class="v3-cta-band" data-nw-cta>
   <img
     src="/images/v3/cta-wave-halftone.png"
     alt=""
     aria-hidden="true"
     class="v3-cta-bg"
+    data-nw-parallax-bg
     loading="lazy"
   />
   <div class="v3-cta-inner">
-    <span class="v3-cta-eyebrow">ARCHITECTURE EVALUATION</span>
+    <span class="v3-cta-eyebrow" data-nw-cta-item>ARCHITECTURE EVALUATION</span>
     <h2 class="v3-cta-h2">
-      Build Faster. Verify<br />
-      Every Patch. Ship With Proof.
+      <span class="nw-cta-line" data-nw-cta-item style="display: block;">Build Faster.</span>
+      <span class="nw-cta-line" data-nw-cta-item style="display: block;">Verify Every Patch.</span>
+      <span class="nw-cta-line" data-nw-cta-item style="display: block;">Ship With Proof.</span>
     </h2>
-    <p class="v3-cta-sub">
+    <p class="v3-cta-sub" data-nw-cta-item>
       From structured backlog specs to linted, typechecked, and build-verified PRs inside isolated containers.
     </p>
-    <a href="#demo" class="v3-btn-primary">Request technical eval</a>
+    <a href="/demo" class="v3-btn-primary" data-nw-cta-item>Request technical eval</a>
   </div>
 </section>
 
@@ -96,10 +99,7 @@ const cols = [
   </div>
 
   <div class="v3-footer-watermark" aria-hidden="true">
-    <div class="v3-wm-stage">
-      <img src="/images/v3/svg/6160-6765.svg" alt="" width="1122" height="184" loading="lazy" />
-      <span class="v3-wm-sweep"></span>
-    </div>
+    <ArtFooterWatermark />
   </div>
 
   <div class="v3-footer-legal">

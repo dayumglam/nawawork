@@ -1,35 +1,37 @@
 ---
-import '../../styles/v3-orbit-ui.css';
+import ArtAgentExecFlow from './art/ArtAgentExecFlow.astro';
 
 const steps = [
   {
+    key: 'planner',
     icon: '/images/v3/svg/6146-21711.svg',
     title: '01 · Planner',
     desc: 'Reads ticket specs, maps target files, and locks write boundaries before any code edits.',
   },
   {
+    key: 'builder',
     icon: '/images/v3/svg/6146-21715.svg',
     title: '02 · Builder',
     desc: 'Implements tests and patches cleanly inside a disposable container on a temp branch.',
   },
   {
+    key: 'verifier',
     icon: '/images/v3/svg/6146-21719.svg',
     title: '03 · Verifier',
     desc: 'Scans for secret leaks, then runs lint, strict typecheck, regression tests, and build.',
   },
   {
+    key: 'pr',
     icon: '/images/v3/svg/6146-21722.svg',
     title: '04 · Reviewer',
     desc: 'Attaches diff reasoning and green CI proof so engineers review and merge cleanly.',
   },
 ];
-
-const ticks = Array.from({ length: 24 }, (_, i) => i * 15);
 ---
 
 <section id="agen" class="v3-band">
   <div class="v3-container">
-    <div class="v3-agents-header">
+    <div class="v3-agents-header" data-nw-section-head>
       <div class="v3-agents-header-left">
         <span class="v3-eyebrow"><span class="v3-eyebrow-label">People + Agents</span></span>
         <h2 class="v3-h2">
@@ -42,128 +44,89 @@ const ticks = Array.from({ length: 24 }, (_, i) => i * 15);
       </p>
     </div>
 
-    <div class="orb-banner v3-agents-orbit-wrap" role="img" aria-label="Animated Agent Execution Flow orbit linking Planner, Builder, and Verifier with 79/84 staging tickets, 1.6 h lead time, ~$1 AI spend, and ~70% cache hit">
+    <div class="nw-agents-stage">
       <img
         src="/images/v3/agents-blue-halftone.png"
         alt=""
         aria-hidden="true"
-        class="orb-banner-bg"
+        class="nw-agents-stage-bg"
         loading="lazy"
       />
-      <div class="orb-card" aria-hidden="true">
-        <div class="orb-top-pill">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><circle cx="12" cy="12" r="10" /><path d="M8.5 12.2l2.3 2.3 4.8-4.8" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
-          <span>Agent Execution Flow</span>
+
+      <div class="nw-card-flow" data-nw-card="flow">
+        <div class="nw-flow-art-frame">
+          <ArtAgentExecFlow />
+          <div class="nw-html-layer">
+            <h3 class="nw-flow-card-title">Agent Execution Flow</h3>
+
+            <span
+              class="nw-lbl nw-lbl-mono nw-flow-ticket-lbl"
+              data-nw-el="ticket-lbl"
+              style="left: calc(46 / 980 * 100%); top: calc(156 / 432 * 100%); font-size: clamp(6px, 1.3cqw, 12.5px); font-weight: 500; color: #FFFFFF;"
+            >
+              TICKET
+            </span>
+
+            {[
+              { key: 'planner', label: 'Planner', x: 300, boxX: 312 },
+              { key: 'builder', label: 'Builder', x: 490, boxX: 502 },
+              { key: 'verifier', label: 'Verifier', x: 680, boxX: 692 },
+              { key: 'pr', label: 'Pull request', x: 826, boxX: 836 },
+            ].map((s) => (
+              <>
+                <button
+                  type="button"
+                  class="nw-lbl nw-lbl-btn nw-dimmable nw-flow-stage-lbl"
+                  data-nw-hit
+                  data-nw-stage-btn={s.key}
+                  style={`left: calc(${s.x} / 980 * 100%); top: calc(228 / 432 * 100%); width: calc(128 / 980 * 100%); text-align: center; font-size: clamp(6.2px, 1.43cqw, 14px); font-weight: 500; color: #E5EAF2;`}
+                >
+                  {s.label}
+                </button>
+                <button
+                  type="button"
+                  class="nw-hit"
+                  data-nw-stage-btn={s.key}
+                  aria-label={`Highlight ${s.label} stage`}
+                  tabindex="-1"
+                  style={`left: calc(${s.boxX} / 980 * 100%); top: calc(112 / 432 * 100%); width: calc(108 / 980 * 100%); height: calc(112 / 432 * 100%);`}
+                />
+              </>
+            ))}
+          </div>
         </div>
 
-        <div class="orb-stage">
-          <svg class="orb-svg-lines" viewBox="0 0 912 332" fill="none" preserveAspectRatio="none">
-            <!-- Top-left 79/84 -> Planner -->
-            <path class="orb-dash" d="M138 92 H214 Q232 92 232 108 V114 Q232 126 248 126 H318" />
-            <path class="orb-dash-pulse is-emerald" d="M138 92 H214 Q232 92 232 108 V114 Q232 126 248 126 H318" />
-            <!-- Bottom-left 1.6 h -> Orbit arc -->
-            <path class="orb-dash" d="M138 250 H252 Q272 250 272 232 V188 Q272 170 290 170 H352" />
-            <path class="orb-dash-pulse is-d2" d="M138 250 H252 Q272 250 272 232 V188 Q272 170 290 170 H352" />
-            <!-- Verifier -> Top-right ~$1 -->
-            <path class="orb-dash" d="M594 126 H664 Q680 126 680 114 V108 Q680 92 698 92 H774" />
-            <path class="orb-dash-pulse" d="M594 126 H664 Q680 126 680 114 V108 Q680 92 698 92 H774" />
-            <!-- Orbit arc -> Bottom-right ~70% -->
-            <path class="orb-dash" d="M560 170 H622 Q640 170 640 188 V232 Q640 250 660 250 H774" />
-            <path class="orb-dash-pulse is-d2" d="M560 170 H622 Q640 170 640 188 V232 Q640 250 660 250 H774" />
-            <!-- Center check -> Verifier emerald link -->
-            <path class="orb-dash" d="M498 158 L544 134" style="stroke: rgba(52,211,153,0.72);" />
-          </svg>
-
-          <!-- Central Orbit Hub -->
-          <div class="orb-center">
-            <span class="orb-ring-outer"></span>
-            <span class="orb-ring-dash"></span>
-            <span class="orb-arc-track"></span>
-            <span class="orb-spark-rot">
-              <span class="orb-spark is-a"></span>
-              <span class="orb-spark is-b"></span>
-            </span>
-            <span class="orb-hub-halo"></span>
-            <span class="orb-hub-check">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
-            </span>
-
-            <div class="orb-agent is-planner">
-              <span class="orb-agent-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12" /></svg>
-                <span class="orb-agent-ok"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg></span>
-              </span>
-              <span class="orb-agent-label">Planner</span>
-            </div>
-
-            <div class="orb-agent is-verifier">
-              <span class="orb-agent-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z" /><path d="M9 12l2 2 4-4" /></svg>
-                <span class="orb-agent-ok"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg></span>
-              </span>
-              <span class="orb-agent-label">Verifier</span>
-            </div>
-
-            <div class="orb-agent is-builder">
-              <span class="orb-agent-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" /></svg>
-                <span class="orb-agent-ok"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg></span>
-              </span>
-              <span class="orb-agent-label">Builder</span>
-            </div>
+        <div class="nw-flow-metrics">
+          <div class="nw-flow-metric-item" data-nw-el="metric-0" style="--mx: 58;">
+            <span class="nw-flow-metric-num"><span data-nw-count="79" data-nw-dec="0">79</span><span style="color: #8A90A3;">/84</span></span>
+            <span class="nw-flow-metric-sub">Tickets to staging</span>
           </div>
 
-          <!-- 4 Metric Gauges -->
-          <div class="orb-gauges-mobile">
-            <div class="orb-gauge g-tl">
-              <svg viewBox="0 0 96 96">
-                <circle cx="48" cy="48" r="41" fill="rgba(10,20,42,0.72)" stroke="rgba(52,211,153,0.18)" stroke-width="7" />
-                <circle class="orb-arc-emerald" cx="48" cy="48" r="41" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round" transform="rotate(-90 48 48)" />
-              </svg>
-              <span class="orb-gauge-val">79/84</span>
-            </div>
+          <div class="nw-flow-metric-item" data-nw-el="metric-1" style="--mx: 294;">
+            <span class="nw-flow-metric-num"><span data-nw-count="1.6" data-nw-dec="1">1.6</span><span style="color: #8A90A3;"> h</span></span>
+            <span class="nw-flow-metric-sub">Median lead time</span>
+          </div>
 
-            <div class="orb-gauge g-bl">
-              <svg viewBox="0 0 96 96">
-                <circle cx="48" cy="48" r="42" fill="rgba(10,20,42,0.72)" />
-                <g class="orb-ticks-spin">
-                  {ticks.map((deg, idx) => (
-                    <line
-                      x1="48" y1="9" x2="48" y2="16"
-                      stroke={idx < 4 ? '#60a5fa' : 'rgba(96,165,250,0.32)'}
-                      stroke-width={idx < 4 ? '2.2' : '1.4'}
-                      stroke-linecap="round"
-                      transform={`rotate(${deg} 48 48)`}
-                    />
-                  ))}
-                </g>
-              </svg>
-              <span class="orb-gauge-val">1.6 h</span>
-            </div>
+          <div class="nw-flow-metric-item" data-nw-el="metric-2" style="--mx: 530;">
+            <span class="nw-flow-metric-num"><span style="color: #8A90A3;">~$</span><span data-nw-count="1" data-nw-dec="0">1</span></span>
+            <span class="nw-flow-metric-sub">Avg AI spend</span>
+          </div>
 
-            <div class="orb-gauge g-tr">
-              <svg viewBox="0 0 96 96">
-                <circle cx="48" cy="48" r="42" fill="rgba(16,32,68,0.58)" stroke="#60a5fa" stroke-width="2" />
-                <circle class="orb-dashed-ring" cx="48" cy="48" r="35" fill="none" stroke="rgba(147,197,253,0.5)" stroke-width="1.4" stroke-dasharray="3 4" />
-              </svg>
-              <span class="orb-gauge-val">~$1</span>
-            </div>
-
-            <div class="orb-gauge g-br">
-              <svg viewBox="0 0 96 96">
-                <circle cx="48" cy="48" r="41" fill="rgba(10,20,42,0.72)" stroke="rgba(96,165,250,0.18)" stroke-width="7" />
-                <circle class="orb-arc-sky" cx="48" cy="48" r="41" fill="none" stroke="#60a5fa" stroke-width="7" stroke-linecap="round" transform="rotate(-10 48 48)" />
-              </svg>
-              <span class="orb-gauge-val">~70%</span>
-            </div>
+          <div class="nw-flow-metric-item" data-nw-el="metric-3" style="--mx: 766;">
+            <span class="nw-flow-metric-num"><span style="color: #8A90A3;">~</span><span data-nw-count="70" data-nw-dec="0">70</span><span style="color: #8A90A3;">%</span></span>
+            <span class="nw-flow-metric-sub">Prompt-cache hit</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="v3-agents-steps">
+    <div class="v3-agents-steps" data-nw-agent-cols>
       {steps.map((s) => (
-        <article class="v3-agent-step">
+        <article
+          class="v3-agent-step nw-agent-col"
+          tabindex="0"
+          data-nw-col={s.key}
+        >
           <span class="v3-icon-squircle">
             <img src={s.icon} alt="" aria-hidden="true" width="18" height="18" />
           </span>

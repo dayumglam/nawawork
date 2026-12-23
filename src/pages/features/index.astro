@@ -1,153 +1,177 @@
 ---
+import '../../styles/v3-home-motion.css';
+import '../../styles/v3-sub-motion.css';
 import V3Layout from '../../layouts/V3Layout.astro';
 import V3SubNav from '../../components/v3/V3SubNav.astro';
 import V3CtaFooter from '../../components/v3/V3CtaFooter.astro';
-import { FEATURES, PART_META } from '../../data/catalog';
+import ArtFeatLayers from '../../components/v3/art/ArtFeatLayers.astro';
+
+const layerLabels = [
+  { idx: 3, target: 'control-visibility', title: 'Control and visibility', count: 5, side: 'left', x: 944, y: 170 },
+  { idx: 2, target: 'agents-context', title: 'Agents that know your context', count: 6, side: 'right', x: 30, y: 238 },
+  { idx: 1, target: 'ticket-to-staging', title: 'From ticket to staging', count: 7, side: 'left', x: 944, y: 306 },
+  { idx: 0, target: 'document-to-backlog', title: 'From document to backlog', count: 3, side: 'right', x: 30, y: 374 },
+];
+
+const groups = [
+  {
+    id: 'document-to-backlog',
+    title: 'From document to backlog',
+    desc: 'Client documents become a backlog your team can build from.',
+    items: [
+      { slug: 'requirements', title: 'Requirement analysis', desc: 'Every section read, unclear parts flagged.' },
+      { slug: 'client-questions', title: 'Client questions & decisions', desc: 'Each question comes with a suggested answer.' },
+      { slug: 'backlog', title: 'Backlog & story drafts', desc: 'Stories with Given/When/Then criteria.' },
+    ],
+  },
+  {
+    id: 'ticket-to-staging',
+    title: 'From ticket to staging',
+    desc: 'Your team approves the plan and the release. Agents handle the steps in between.',
+    items: [
+      { slug: 'tickets', title: 'Three ways to create tickets', desc: 'From a document, an error, or by hand.' },
+      { slug: 'plan-approval', title: 'Plan first, team approves', desc: 'Files, tests and risks before any code.' },
+      { slug: 'test-first-build', title: 'Test-first build', desc: 'RED to GREEN proof on every ticket.' },
+      { slug: 'review-and-release', title: 'AI review, CI, staging release', desc: 'Diff, checks and verdict in one panel.' },
+      { slug: 'safe-failures', title: 'Safe, visible failures', desc: 'Main unchanged. Retry up to 3 times.' },
+      { slug: 'autopilot', title: 'Autopilot & release modes', desc: 'Small tickets run themselves to staging.' },
+      { slug: 'production-release', title: 'Staging acceptance & production', desc: 'Production needs a team lead or admin.' },
+    ],
+  },
+  {
+    id: 'agents-context',
+    title: 'Agents that know your context',
+    desc: 'They work from your standards, your repositories and your past decisions.',
+    items: [
+      { slug: 'agents', title: 'Six agents & live office', desc: 'Watch who does what, while it happens.' },
+      { slug: 'project-knowledge', title: 'Project knowledge', desc: 'Reference material agents read before they work.' },
+      { slug: 'project-memory', title: 'Project memory & context graph', desc: 'Context carried from one ticket to the next.' },
+      { slug: 'skills', title: 'Skills: team standards', desc: 'Versioned rules, approved by an admin.' },
+      { slug: 'multi-repo', title: 'Multi-repo & golden path', desc: 'Backend first, then frontend, in order.' },
+      { slug: 'quality-gates', title: 'Add-on quality gates', desc: 'Extra checks, such as an optional ZAP scan.' },
+    ],
+  },
+  {
+    id: 'control-visibility',
+    title: 'Control and visibility',
+    desc: 'See what was done, what it cost and who approved it.',
+    items: [
+      { slug: 'traceability', title: 'Paragraph-to-release trace', desc: 'Follow a requirement to its release.' },
+      { slug: 'cost-control', title: 'Cost control per ticket', desc: 'Tokens and spend, down to each stage.' },
+      { slug: 'dora-metrics', title: 'Delivery metrics (DORA)', desc: 'Four metrics per project, Low to Elite.' },
+      { slug: 'roles-and-audit', title: 'Roles, notifications & audit', desc: 'Every approval stays on record.' },
+      { slug: 'models-and-data', title: 'Models & data in your cloud', desc: 'Run through your own AWS Bedrock.' },
+    ],
+  },
+];
 ---
 
 <V3Layout
   title="Features | NawaWork"
-  description="Browse all 21 NawaWork capabilities across spec intake, sandboxed execution, project memory, DORA telemetry, and private VPC deployment."
+  description="21 features in four groups, from the first client document to staging, with cost and audit in view."
+  bodyClass="v3-page-home v3-page-sub v3-page-feat"
 >
   <V3SubNav active="features" />
 
   <main id="main-content" class="v3-page">
-    <section id="top" class="v3s-hero">
-      <img src="/images/v3/cta-wave-halftone.png" alt="" aria-hidden="true" class="v3s-hero-bg" />
-      <div class="v3s-hero-inner">
-        <span class="v3-eyebrow v3-eyebrow-hero">
-          <span class="v3-eyebrow-label">21 Core Capabilities · Parts A–D</span>
+    <!-- Dark Obsidian Hero + Overlapping Isometric 4 Layers -->
+    <section id="top" class="v3s-hero-v2">
+      <div class="v3s-hero-v2-top">
+        <span class="v3-eyebrow v3-eyebrow-hero" data-nw-sub-hero="0">
+          <span class="v3-eyebrow-label">Features</span>
         </span>
-        <h1 class="v3s-hero-title">
-          All NawaWork features,<br />
-          <span class="v3s-hero-muted">document to release</span>
+        <h1 class="v3s-hero-v2-title" data-nw-sub-hero="1">
+          Every step from first document to release
         </h1>
-        <p class="v3s-hero-sub">
-          Browse every architectural stage across spec intake, sandboxed execution, project context, and production cost visibility.
+        <p class="v3s-hero-v2-sub" data-nw-sub-hero="2">
+          21 features in four groups, from the first client document to staging, with cost and audit in view.
         </p>
-        <div class="v3s-hero-actions">
+        <div class="v3s-hero-v2-actions" data-nw-sub-hero="3">
           <a href="#demo" class="v3-btn-primary">Request eval</a>
-          <a href="/use-cases" class="v3-btn-ghost">Browse 12 use cases</a>
+          <a href="/#agen" class="v3-hero-btn-dark">Watch demo</a>
+        </div>
+      </div>
+
+      <div class="v3s-iso-stage">
+        <div class="v3s-iso-backdrop" aria-hidden="true" data-nw-sub-hero-bg data-nw-parallax-bg>
+          <img src="/images/v3/agents-blue-halftone.png" alt="" loading="eager" />
+        </div>
+
+        <div class="nw-sub-board" data-nw-feat-board>
+          <div class="nw-sub-board-art">
+            <ArtFeatLayers />
+            <div class="nw-html-layer">
+              {[
+                { idx: 3, target: 'control-visibility', y: 56, h: 162, label: 'Control and visibility (5 features)' },
+                { idx: 2, target: 'agents-context', y: 218, h: 68, label: 'Agents that know your context (6 features)' },
+                { idx: 1, target: 'ticket-to-staging', y: 286, h: 68, label: 'From ticket to staging (7 features)' },
+                { idx: 0, target: 'document-to-backlog', y: 354, h: 100, label: 'From document to backlog (3 features)' },
+              ].map((s) => (
+                <button
+                  type="button"
+                  class="nw-hit"
+                  data-nw-layer-hit={s.idx}
+                  data-nw-layer-target={s.target}
+                  aria-label={`Jump to ${s.label}`}
+                  tabindex="-1"
+                  style={`left: calc(352 / 1224 * 100%); top: calc(${s.y} / 558 * 100%); width: calc(520 / 1224 * 100%); height: calc(${s.h} / 558 * 100%);`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div class="nw-sub-labels-wrap">
+            {layerLabels.map((l) => (
+              <button
+                type="button"
+                class={`nw-sub-label is-${l.side}`}
+                data-nw-layer-btn={l.idx}
+                data-nw-layer-target={l.target}
+                style={`left: calc(${l.x} / 1224 * 100%); top: calc(${l.y} / 558 * 100%); width: calc(250 / 1224 * 100%);`}
+              >
+                <span class="nw-sub-ltitle">{l.title}</span>
+                <span class="nw-sub-lcount">
+                  <span data-nw-feat-count={l.count}>{l.count}</span> features
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="v3s-sec" data-v3-tabs-root="features">
+    <section class="v3s-sec">
       <div class="v3-container">
-        <div class="v3s-tab-bar" role="tablist" aria-label="NawaWork feature parts">
-          {PART_META.map((group, idx) => {
-            const count = FEATURES.filter((f) => f.part === group.part).length;
-            return (
-              <button
-                type="button"
-                role="tab"
-                class="v3s-tab-btn"
-                id={`tab-${group.id}`}
-                aria-controls={group.id}
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                tabindex={idx === 0 ? 0 : -1}
-                data-tab-target={group.id}
-              >
-                <span class="v3s-tab-top">
-                  <span>{group.code}</span>
-                  <span class="v3s-tab-count">{count}</span>
-                </span>
-                <span class="v3s-tab-title">{group.titleEn}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {PART_META.map((group, idx) => {
-          const items = FEATURES.filter((f) => f.part === group.part);
-          return (
-            <div
-              id={group.id}
-              role="tabpanel"
-              aria-labelledby={`tab-${group.id}`}
-              hidden={idx !== 0}
-              data-tab-panel={group.id}
-            >
-              <div class="v3s-panel-head">
-                <h2>{group.titleEn}</h2>
-                <p>{group.descEn}</p>
+        <div class="v3s-group-stack">
+          {groups.map((group) => (
+            <section id={group.id} class="v3s-feat-group" data-nw-feat-group={group.id}>
+              <div class="v3s-group-aside" data-nw-feat-aside>
+                <h2 data-nw-feat-heading>{group.title}</h2>
+                <p>{group.desc}</p>
               </div>
 
-              <div class="v3s-card-grid">
-                {items.map((feat) => (
-                  <a href={`/features/${feat.slug}`} class="v3-cobalt-card v3s-idx-card">
-                    <div>
-                      <div class="v3s-idx-top">
-                        <span class="v3s-kicker is-green">{feat.en.metaFn}</span>
-                        <span class="v3s-kicker is-muted">Part {feat.part}</span>
-                      </div>
-                      <h3>{feat.en.eyebrow}</h3>
-                      <p>{feat.en.title.replace(/\.+$/, '')}. {feat.en.lead}</p>
-                    </div>
-                    <div class="v3s-idx-foot">
-                      <span>Open feature</span>
-                      <span aria-hidden="true">→</span>
-                    </div>
+              <div class="v3s-feat-grid" data-nw-feat-grid>
+                {group.items.map((item, idx) => (
+                  <a href={`/features/${item.slug}`} class="v3s-feat-item" data-nw-feat-item={idx}>
+                    <span class="v3s-feat-row-line" data-nw-feat-line={Math.floor(idx / 2)} aria-hidden="true"></span>
+                    <span>
+                      <span class="v3s-feat-title">{item.title}</span>
+                      <span class="v3s-feat-desc">{item.desc}</span>
+                    </span>
+                    <span class="v3s-uc-arrow" aria-hidden="true">→</span>
                   </a>
                 ))}
               </div>
-            </div>
-          );
-        })}
+            </section>
+          ))}
+        </div>
       </div>
     </section>
   </main>
 
   <V3CtaFooter />
+
+  <script>
+    import '../../scripts/v3-features-motion';
+  </script>
 </V3Layout>
-
-<script>
-  const root = document.querySelector<HTMLElement>('[data-v3-tabs-root="features"]');
-  if (root) {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tab-target]'));
-    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-tab-panel]'));
-
-    const activate = (id: string, updateHash = false) => {
-      const safe = tabs.some((t) => t.dataset.tabTarget === id) ? id : tabs[0]?.dataset.tabTarget || '';
-      if (!safe) return;
-      tabs.forEach((b) => {
-        const on = b.dataset.tabTarget === safe;
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-        b.tabIndex = on ? 0 : -1;
-      });
-      panels.forEach((p) => {
-        p.hidden = p.dataset.tabPanel !== safe;
-      });
-      if (updateHash && window.location.hash !== `#${safe}`) {
-        history.replaceState(null, '', `#${safe}`);
-      }
-    };
-
-    const sync = () => {
-      const h = window.location.hash.replace('#', '').toLowerCase();
-      if (h && tabs.some((t) => t.dataset.tabTarget === h)) activate(h, false);
-    };
-
-    sync();
-    window.addEventListener('hashchange', sync);
-
-    tabs.forEach((btn, idx) => {
-      btn.addEventListener('click', () => btn.dataset.tabTarget && activate(btn.dataset.tabTarget, true));
-      btn.addEventListener('keydown', (e) => {
-        let next = -1;
-        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-        if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-        if (e.key === 'Home') next = 0;
-        if (e.key === 'End') next = tabs.length - 1;
-        if (next >= 0) {
-          e.preventDefault();
-          const t = tabs[next];
-          if (t?.dataset.tabTarget) {
-            activate(t.dataset.tabTarget, true);
-            t.focus();
-          }
-        }
-      });
-    });
-  }
-</script>

@@ -1,10 +1,13 @@
 ---
-import '../../styles/v3-shift-ui.css';
+import ArtTestingReview from './art/ArtTestingReview.astro';
+import ArtHumanLoop from './art/ArtHumanLoop.astro';
+import ArtMultiAgent from './art/ArtMultiAgent.astro';
+import ArtAuditTrail from './art/ArtAuditTrail.astro';
 ---
 
 <section id="shift" class="v3-band">
   <div class="v3-container">
-    <div class="v3-section-header-center">
+    <div class="v3-section-header-center" data-nw-section-head>
       <span class="v3-eyebrow"><span class="v3-eyebrow-label">The Shift</span></span>
       <h2 class="v3-h2">
         From Assembling<br />
@@ -16,200 +19,130 @@ import '../../styles/v3-shift-ui.css';
     </div>
 
     <div class="v3-bento-stack">
-      <div class="v3-bento-row-2">
-        <!-- 01 · Testing & Code Review Otomatis -->
-        <article class="v3-cobalt-card">
-          <div class="v3-cobalt-art-wrap v3-cobalt-art-2x2">
-            <div class="b2-scene" role="img" aria-label="Animated scanning preview connecting Code to verified Test">
-              <div class="b2-scan-pill" aria-hidden="true">
-                <svg class="b2-spinner" viewBox="0 0 16 16" fill="none">
-                  <circle cx="8" cy="8" r="6" stroke="rgba(191,219,254,0.85)" stroke-width="1.8" stroke-dasharray="2.4 3.1" stroke-linecap="round" />
-                </svg>
-                <span>Scanning...</span>
-              </div>
-
-              <div class="b2-sel-outer" aria-hidden="true">
-                <span class="b2-handle is-l"></span>
-                <span class="b2-handle is-r"></span>
-              </div>
-
-              <div class="b2-scan-frame" aria-hidden="true">
-                <span class="b2-scan-beam"></span>
-                <div class="b2-code-test">
-                  <div class="b2-ct-item">
-                    <span class="b2-ct-box">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg>
-                    </span>
-                    <span class="b2-ct-label">CODE</span>
-                  </div>
-                  <span class="b2-ct-link"></span>
-                  <div class="b2-ct-item">
-                    <span class="b2-ct-box">
-                      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31L4.68 18.6A2 2 0 0 0 6.4 21.5h11.2a2 2 0 0 0 1.72-2.9L14 9.31V2" /><path d="M8.5 2h7" /><path d="M7 15h10" /></svg>
-                      <span class="b2-mini-ok">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
-                      </span>
-                    </span>
-                    <span class="b2-ct-label">TEST</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <div class="v3-bento-row-2" data-nw-row>
+        <article class="nw-card" data-nw-card="testing" tabindex="0" aria-label="Testing & Code Review Otomatis">
+          <div class="nw-card-head">
+            <h3 class="nw-card-title">Testing &amp; Code Review Otomatis</h3>
+            <p class="nw-card-desc">
+              Setiap perubahan dibuatkan test, dijalankan, lalu direview agen sebelum sampai ke engineer Anda.
+            </p>
           </div>
-          <span class="v3-step-badge">01</span>
-          <div class="v3-cobalt-copy">
-            <h3 class="v3-cobalt-title">Testing &amp; Code Review Otomatis</h3>
-            <p class="v3-cobalt-desc">Setiap perubahan dibuatkan test, dijalankan, lalu direview agen sebelum sampai ke engineer Anda.</p>
+          <div class="nw-card-art-frame">
+            <ArtTestingReview />
+            <div class="nw-html-layer">
+              <div
+                class="nw-lbl"
+                data-nw-el="scan-label"
+                style="left: calc(158.5 / 602 * 100%); top: calc(274 / 468 * 100%); transform: translate(-50%, -50%); font-size: clamp(8.5px, 2.15cqw, 13px); font-weight: 600; letter-spacing: 0.04em; color: #FFFFFF;"
+              >
+                SCANNING…
+              </div>
+              <div
+                class="nw-hit"
+                data-nw-el="scan-zone"
+                style="left: 0; top: calc(196 / 468 * 100%); width: calc(336 / 602 * 100%); height: calc(272 / 468 * 100%);"
+                aria-hidden="true"
+              ></div>
+            </div>
           </div>
         </article>
 
-        <!-- 02 · Human-in-the-Loop -->
-        <article class="v3-cobalt-card">
-          <div class="v3-cobalt-art-wrap v3-cobalt-art-2x2">
-            <div class="b2-scene" role="img" aria-label="Animated PR approval UI with engineer sign-off badge">
-              <div class="b2-hitl-pill" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><circle cx="12" cy="12" r="10" /><path d="M8.5 12.2l2.3 2.3 4.8-4.8" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
-                <span>PR disetujui</span>
-              </div>
-
-              <div class="b2-hitl-dash" aria-hidden="true"></div>
-
-              <div class="b2-diff-win" aria-hidden="true">
-                <div class="b2-diff-rail">
-                  <span class="b2-rail-row"><i></i><b></b></span>
-                  <span class="b2-rail-row"><i></i><b></b></span>
-                  <span class="b2-rail-row"><i></i><b></b></span>
-                  <span class="b2-rail-row"><i></i><b></b></span>
-                </div>
-                <div class="b2-diff-body">
-                  <div class="b2-diff-block is-add b2-diff-1"><i></i><i></i></div>
-                  <div class="b2-diff-block is-del b2-diff-2"><i></i><i></i></div>
-                  <div class="b2-diff-block is-add b2-diff-3"><i></i><i></i></div>
-                </div>
-              </div>
-
-              <div class="b2-reviewer-stack" aria-hidden="true">
-                <span class="b2-avatar-card">
-                  <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
-                    <path d="M8 38c0-7.2 5.8-12 13-12s13 4.8 13 12" fill="#3b82f6" />
-                    <circle cx="21" cy="16" r="7.2" fill="#fbcfe8" />
-                    <path d="M13.5 15.5c0-5 3.4-8.5 7.5-8.5s7.5 3.5 7.5 8.5c-1.8-2.2-4.2-3.2-7.5-3.2s-5.7 1-7.5 3.2z" fill="#1e293b" />
-                  </svg>
-                  <span class="b2-avatar-dot">
-                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
-                  </span>
-                </span>
-                <span class="b2-zap-mini">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" /></svg>
-                </span>
+        <article class="nw-card" data-nw-card="human" tabindex="0" aria-label="Human-in-the-Loop">
+          <div class="nw-card-head">
+            <h3 class="nw-card-title">Human-in-the-Loop</h3>
+            <p class="nw-card-desc">
+              Engineer menyetujui spesifikasi, arsitektur, dan pull request. Agen bekerja cepat, keputusan tetap di tangan tim.
+            </p>
+          </div>
+          <div class="nw-card-art-frame">
+            <ArtHumanLoop />
+            <div class="nw-html-layer">
+              <div
+                class="nw-lbl"
+                data-nw-el="bubble-label"
+                style="left: calc(301 / 602 * 100%); top: calc(195 / 468 * 100%); transform: translate(-50%, -50%); width: calc(164 / 602 * 100%); text-align: center; font-size: clamp(8.5px, 2.35cqw, 14px); font-weight: 600; color: #FFFFFF; transform-origin: 50% 100%;"
+              >
+                PR disetujui
               </div>
             </div>
-          </div>
-          <span class="v3-step-badge">02</span>
-          <div class="v3-cobalt-copy">
-            <h3 class="v3-cobalt-title">Human-in-the-Loop</h3>
-            <p class="v3-cobalt-desc">Engineer menyetujui spesifikasi, arsitektur, dan pull request. Agen bekerja cepat, keputusan tetap di tangan tim.</p>
           </div>
         </article>
       </div>
 
-      <div class="v3-bento-row-2">
-        <!-- 03 · Orkestrasi Multi-Agen -->
-        <article class="v3-cobalt-card">
-          <div class="v3-cobalt-art-wrap v3-cobalt-art-2x2">
-            <div class="b2-scene" role="img" aria-label="Animated multi-agent orchestration connecting Planner, Architect, Coder, and QA through central hub">
-              <div class="b2-orch-wrap" aria-hidden="true">
-                <svg class="b2-orch-svg" viewBox="0 0 430 150" fill="none">
-                  <path class="b2-orch-base" d="M110 42 H152 Q168 42 168 58 V75 H182" />
-                  <path class="b2-orch-base" d="M110 108 H152 Q168 108 168 92 V75 H182" />
-                  <path class="b2-orch-base" d="M248 75 H262 Q262 42 278 42 H320" />
-                  <path class="b2-orch-base" d="M248 75 H262 Q262 108 278 108 H320" />
-                  <path class="b2-orch-pulse" d="M110 42 H152 Q168 42 168 58 V75 H182" />
-                  <path class="b2-orch-pulse" d="M110 108 H152 Q168 108 168 92 V75 H182" />
-                  <path class="b2-orch-pulse is-out" d="M248 75 H262 Q262 42 278 42 H320" />
-                  <path class="b2-orch-pulse is-out" d="M248 75 H262 Q262 108 278 108 H320" />
-                </svg>
-
-                <div class="b2-orch-grid">
-                  <div class="b2-orch-col is-left">
-                    <span class="b2-role-pill is-in">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
-                      <span>Planner</span>
-                    </span>
-                    <span class="b2-role-pill is-in">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1" /><rect x="3" y="16" width="6" height="5" rx="1" /><rect x="15" y="16" width="6" height="5" rx="1" /><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" /></svg>
-                      <span>Architect</span>
-                    </span>
-                  </div>
-
-                  <span class="b2-hub-zap">
-                    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" /></svg>
-                  </span>
-
-                  <div class="b2-orch-col is-right">
-                    <span class="b2-role-pill is-out">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg>
-                      <span>Coder</span>
-                    </span>
-                    <span class="b2-role-pill is-out">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M9 12l2 2 4-4" /></svg>
-                      <span>QA</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <div class="v3-bento-row-2" data-nw-row>
+        <article class="nw-card" data-nw-card="multi">
+          <div class="nw-card-head">
+            <h3 class="nw-card-title">Orkestrasi Multi-Agen</h3>
+            <p class="nw-card-desc">
+              Agen dengan peran khusus (planner, architect, coder, QA, reviewer) bekerja paralel dan saling serah-terima konteks.
+            </p>
           </div>
-          <span class="v3-step-badge">03</span>
-          <div class="v3-cobalt-copy">
-            <h3 class="v3-cobalt-title">Orkestrasi Multi-Agen</h3>
-            <p class="v3-cobalt-desc">Agen dengan peran khusus (planner, architect, coder, QA, reviewer) bekerja paralel dan saling serah-terima konteks.</p>
+          <div class="nw-card-art-frame">
+            <ArtMultiAgent />
+            <div class="nw-html-layer">
+              <span
+                class="nw-lbl nw-lbl-mono"
+                data-nw-el="ticket-lbl"
+                style="left: calc(36 / 602 * 100%); top: calc(297 / 468 * 100%); font-size: clamp(8px, 1.9cqw, 11.5px); font-weight: 500; color: #FFFFFF;"
+              >
+                TICKET
+              </span>
+              {[
+                { key: 'planner', label: 'Planner', y: 175, ry: 161 },
+                { key: 'architect', label: 'Architect', y: 251, ry: 237 },
+                { key: 'coder', label: 'Coder', y: 327, ry: 313 },
+                { key: 'qa', label: 'QA', y: 403, ry: 389 },
+              ].map((item) => (
+                <>
+                  <button
+                    type="button"
+                    class="nw-lbl nw-lbl-btn nw-dimmable"
+                    data-nw-hit
+                    data-nw-group-btn={item.key}
+                    style={`left: calc(452 / 602 * 100%); top: calc(${item.y} / 468 * 100%); font-size: clamp(10px, 2.7cqw, 16px); font-weight: 500; color: #FFFFFF;`}
+                  >
+                    {item.label}
+                  </button>
+                  <button
+                    type="button"
+                    class="nw-hit"
+                    data-nw-group-btn={item.key}
+                    aria-label={`Highlight ${item.label}`}
+                    tabindex="-1"
+                    style={`left: calc(196 / 602 * 100%); top: calc(${item.ry} / 468 * 100%); width: calc(250 / 602 * 100%); height: calc(50 / 468 * 100%);`}
+                  />
+                </>
+              ))}
+            </div>
           </div>
         </article>
 
-        <!-- 04 · Audit Trail Lengkap -->
-        <article class="v3-cobalt-card">
-          <div class="v3-cobalt-art-wrap v3-cobalt-art-2x2">
-            <div class="b2-scene" role="img" aria-label="Animated audit trail orbit and sequential verification checks">
-              <div class="b2-audit-wrap" aria-hidden="true">
-                <div class="b2-orbit-zone">
-                  <span class="b2-ring"></span>
-                  <span class="b2-ring is-inner"></span>
-                  <div class="b2-orbit-track">
-                    <span class="b2-orbit-chip is-top">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6z" /></svg>
-                    </span>
-                    <span class="b2-orbit-chip is-bot">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg>
-                    </span>
-                  </div>
-                  <span class="b2-doc-hub">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" /><path d="M8 12h8M8 16h5" stroke-linecap="round" /></svg>
-                  </span>
-                </div>
-
-                <div class="b2-audit-card">
-                  <div class="b2-audit-title">Audit trail</div>
-                  <div class="b2-audit-row b2-aud-1">
-                    <span class="b2-chk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg></span>
-                    <span>Keputusan agen</span>
-                  </div>
-                  <div class="b2-audit-row b2-aud-2">
-                    <span class="b2-chk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg></span>
-                    <span>Perubahan kode</span>
-                  </div>
-                  <div class="b2-audit-row b2-aud-3">
-                    <span class="b2-chk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg></span>
-                    <span>Hasil test</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <article class="nw-card" data-nw-card="audit">
+          <div class="nw-card-head">
+            <h3 class="nw-card-title">Audit Trail Lengkap</h3>
+            <p class="nw-card-desc">
+              Setiap keputusan agen, perubahan kode, dan hasil test tercatat dan bisa ditelusuri kapan saja.
+            </p>
           </div>
-          <span class="v3-step-badge">04</span>
-          <div class="v3-cobalt-copy">
-            <h3 class="v3-cobalt-title">Audit Trail Lengkap</h3>
-            <p class="v3-cobalt-desc">Setiap keputusan agen, perubahan kode, dan hasil test tercatat dan bisa ditelusuri kapan saja.</p>
+          <div class="nw-card-art-frame">
+            <ArtAuditTrail />
+            <div class="nw-html-layer">
+              {[
+                { key: '0', label: 'Keputusan agen', y: 206, hy: 194 },
+                { key: '1', label: 'Perubahan kode', y: 284, hy: 272 },
+                { key: '2', label: 'Hasil test', y: 362, hy: 350 },
+              ].map((item) => (
+                <button
+                  type="button"
+                  class="nw-lbl nw-lbl-btn nw-dimmable"
+                  data-nw-hit
+                  data-nw-group-btn={item.key}
+                  style={`left: calc(366 / 602 * 100%); top: calc(${item.y} / 468 * 100%); font-size: clamp(10px, 2.6cqw, 15.5px); font-weight: 500; color: #FFFFFF;`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
           </div>
         </article>
       </div>

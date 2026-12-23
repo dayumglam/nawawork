@@ -14,9 +14,10 @@ import '../styles/v3-subpages.css';
 interface Props {
   title: string;
   description: string;
+  bodyClass?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, bodyClass = '' } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,14 +30,14 @@ const { title, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="v3-body">
+  <body class={`v3-body${bodyClass ? ` ${bodyClass}` : ''}`}>
     <slot />
 
     <script is:inline>
       (() => {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const targets = document.querySelectorAll(
-          '.v3-cobalt-card, .v3-agents-orbit-wrap, .v3-agent-step, .v3-alur-art-img, .v3-faq-cta-frame'
+          '.v3-cobalt-card, .v3b-card, .v3-agents-orbit-wrap, .v3-agent-step, .v3-alur-art-img, .v3-faq-cta-frame'
         );
 
         if (reduced || !('IntersectionObserver' in window)) {
@@ -73,7 +74,7 @@ const { title, description } = Astro.props;
         targets.forEach((el) => io.observe(el));
 
         if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          document.querySelectorAll('.v3-cobalt-card, .v3-faq-cta-frame').forEach((card) => {
+          document.querySelectorAll('.v3-cobalt-card, .v3b-card, .v3-faq-cta-frame').forEach((card) => {
             let raf = 0;
             let lastX = 0;
             let lastY = 0;

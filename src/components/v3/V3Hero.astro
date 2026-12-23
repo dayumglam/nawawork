@@ -1,42 +1,57 @@
 ---
 import BrandMark from '../BrandMark.astro';
+import ArtHeroFactory from './art/ArtHeroFactory.astro';
 ---
 
-<header id="top" class="v3-hero">
-  <div class="v3-hero-left">
-    <nav class="v3-hero-nav-left" aria-label="Primary navigation">
-      <a href="#top" class="v3-wordmark">
-        <BrandMark size={24} color="#FFFFFF" />
-        <span>nawa<span class="v3-wordmark-slash">/work</span></span>
-      </a>
-      <div class="v3-nav-links">
-        <span class="v3-nav-link is-disabled" aria-disabled="true" title="Coming soon">How it works</span>
-        <span class="v3-nav-link is-disabled" aria-disabled="true" title="Coming soon">Features</span>
-        <span class="v3-nav-link is-disabled" aria-disabled="true" title="Coming soon">Use cases</span>
-        <span class="v3-nav-link is-disabled" aria-disabled="true" title="Coming soon">Demo</span>
-        <a href="#faq" class="v3-nav-link">FAQ</a>
+<header id="top" class="v3-hero v3-hero-iso nw-hero-root" data-nw-hero-root>
+  <div class="v3-hero-iso-stage nw-hero-art-wrap" aria-hidden="true">
+    <div class="nw-hero-parallax" data-nw-hero-parallax>
+      <ArtHeroFactory />
+    </div>
+    <div class="v3-hero-iso-scrim"></div>
+  </div>
+
+  <div class="v3-hero-iso-inner">
+    <div class="v3-hero-topbar">
+      <nav class="v3-hero-nav-left" aria-label="Primary navigation">
+        <a href="#top" class="v3-wordmark">
+          <BrandMark size={24} color="#FFFFFF" />
+          <span>nawa<span class="v3-wordmark-slash">/work</span></span>
+        </a>
+        <div class="v3-nav-links">
+          <a href="/how-it-works" class="v3-nav-link">How it works</a>
+          <a href="/features" class="v3-nav-link">Features</a>
+          <a href="/use-cases" class="v3-nav-link">Use cases</a>
+          <span class="v3-nav-link is-disabled" aria-disabled="true" title="Coming soon">Demo</span>
+          <a href="#faq" class="v3-nav-link">FAQ</a>
+        </div>
+      </nav>
+
+      <div class="v3-hero-nav-right is-iso">
+        <a href="#agen" class="v3-hero-btn-dark">Watch demo</a>
+        <a href="#demo" class="v3-hero-btn-white">Request eval</a>
       </div>
-    </nav>
+    </div>
 
     <div class="v3-hero-content">
-      <span class="v3-eyebrow v3-eyebrow-hero">
+      <span class="v3-eyebrow v3-eyebrow-hero" data-nw-hero-copy="0">
         <span class="v3-eyebrow-label">v1.0 · Built by Nawatech</span>
       </span>
-      <h1 class="v3-h1">
+      <h1 class="v3-h1" data-nw-hero-copy="1">
         The Software Factory<br />
         Built for Modern<br />
         Engineering Teams
       </h1>
-      <p class="v3-hero-sub">
+      <p class="v3-hero-sub" data-nw-hero-copy="2">
         NawaWork breaks specs into isolated tasks, builds in disposable sandboxes, and enforces 4 CI gates before every PR.
       </p>
-      <div class="v3-hero-actions">
+      <div class="v3-hero-actions" data-nw-hero-copy="3">
         <a href="#demo" class="v3-btn-primary">Request eval</a>
         <a href="#alur" class="v3-btn-ghost">Explore workflow</a>
       </div>
     </div>
 
-    <div class="v3-hero-proof">
+    <div class="v3-hero-proof" data-nw-hero-copy="4">
       <p class="v3-hero-proof-line">
         79/84 tickets to staging &nbsp;·&nbsp; 1.6 h median lead time &nbsp;·&nbsp; ~$1 avg AI spend &nbsp;·&nbsp; ~70% cache savings
       </p>
@@ -44,30 +59,9 @@ import BrandMark from '../BrandMark.astro';
         src="/images/v3/svg/6143-20487.svg"
         alt="Supported stack: GitHub, GitLab, AWS Bedrock, Linear"
         class="v3-hero-logos"
-        width="397"
+        width="398"
         height="18"
       />
     </div>
-  </div>
-
-  <div class="v3-hero-right">
-    <img
-      src="/images/v3/hero-blue-halftone.png"
-      alt=""
-      aria-hidden="true"
-      class="v3-hero-halftone"
-      fetchpriority="high"
-    />
-    <div class="v3-hero-nav-right">
-      <a href="#agen" class="v3-hero-btn-glass">Watch demo</a>
-      <a href="#demo" class="v3-hero-btn-white">Request eval</a>
-    </div>
-    <img
-      src="/images/v3/svg/6139-20319.svg"
-      alt="NawaWork workflow hub connecting specs, sandboxes, CI gates, GitHub, and GitLab"
-      class="v3-hero-hub"
-      width="720"
-      height="420"
-    />
   </div>
 </header>
